@@ -78,7 +78,7 @@ img,svg{display:block;max-width:100%}
 .logo-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--indigo),var(--violet));display:grid;place-items:center;flex:none;box-shadow:0 8px 18px -8px rgba(118,87,246,.8)}
 .logo small{display:block;white-space:nowrap;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .nav-links{display:flex;gap:4px;margin-left:auto}
-.nav-links a{padding:10px 13px;border-radius:999px;color:var(--indigo);font-weight:600;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+.nav-links a{white-space:nowrap;padding:10px 12px;border-radius:999px;color:var(--indigo);font-weight:600;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
 .nav-links a:hover{background:var(--light-violet);color:var(--violet-hover)}
 .nav-links a.on{background:var(--light-violet);color:var(--violet-hover)}
 .nav-actions{display:flex;align-items:center;gap:10px}
@@ -293,7 +293,7 @@ tr:last-child td{border-bottom:0}
 .toast.show{transform:translate(-50%,0)}
 /* ---------- Footer ---------- */
 footer{background:var(--indigo);color:#B9BBE0;margin-top:0}
-.foot-grid{display:grid;grid-template-columns:1.5fr .8fr 1fr .8fr .8fr;gap:34px;padding:64px 20px 44px}
+.foot-grid{display:grid;grid-template-columns:1.4fr .75fr 1.35fr .8fr .8fr;gap:34px;padding:64px 20px 44px}
 .social-row{display:flex;gap:9px;margin-top:18px}
 .social-row button{width:42px;height:42px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.07);color:#fff;font-weight:800;font-size:13px}
 .social-row button:hover{background:var(--violet)}
@@ -303,6 +303,23 @@ footer a{display:flex;align-items:center;min-height:38px;color:#B9BBE0;font-size
 footer a:hover{color:var(--mint)}
 .foot-brand{color:#fff;font-weight:800;font-size:19px;display:flex;gap:11px;align-items:center;margin-bottom:14px}
 .foot-bottom{border-top:1px solid rgba(255,255,255,.13);padding:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;max-width:var(--wrap);margin:0 auto}
+.skip-link{position:absolute;left:16px;top:-60px;z-index:100;background:var(--indigo);color:#fff;font-weight:800;padding:11px 18px;border-radius:999px;transition:top .18s}
+.skip-link:focus{top:12px;color:#fff}
+.faq-wrap{max-width:820px;margin:0 auto;padding-bottom:80px}
+.faq-group{margin-top:38px}
+.faq-group h2{font-size:22px;margin-bottom:16px}
+.faq-list{display:grid;gap:12px}
+.faq-item{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:16px 20px;font-weight:800;color:var(--indigo);font-size:16px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:hover{color:var(--violet-hover)}
+.faq-item summary .faq-plus{flex:none;width:30px;height:30px;border-radius:999px;background:var(--light-violet);color:var(--violet-hover);display:grid;place-items:center;font-size:19px;font-weight:800;transition:transform .18s}
+.faq-item[open] summary .faq-plus{transform:rotate(45deg);background:var(--violet);color:#fff}
+.faq-item .faq-a{padding:0 20px 20px;color:#3D4657;font-size:15.5px}
+.faq-item .faq-a p{margin-bottom:10px}
+.faq-item .faq-a p:last-child{margin-bottom:0}
+.foot-cats{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.mobile-menu .mm-label{display:block;padding:14px 6px 4px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .demo-strip{background:#FFF4E0;color:#7A520D;font-size:13px;font-weight:600;text-align:center;padding:9px 18px}
 .demo-strip a{color:#7A520D;text-decoration:underline}
 /* ---------- Admin dashboard ---------- */
@@ -312,6 +329,24 @@ footer a:hover{color:var(--mint)}
 .admin-side a{display:flex;align-items:center;gap:10px;min-height:44px;padding:9px 12px;border-radius:12px;color:#C9CBE8;font-weight:700;font-size:14.5px}
 .admin-side a:hover{background:rgba(255,255,255,.09);color:#fff}
 .admin-side a.on{background:var(--violet);color:#fff}
+.admin-lock{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:9px 12px;border:0;border-radius:12px;background:transparent;color:#C9CBE8;font-weight:700;font-size:14.5px;text-align:left;margin-top:8px}
+.admin-lock:hover{background:rgba(255,255,255,.09);color:#fff}
+.gate-wrap{max-width:480px;margin:0 auto;padding:64px 20px 84px}
+.gate-card{background:var(--white);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow-lg);padding:36px 34px}
+.gate-ico{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--indigo),var(--violet));display:grid;place-items:center;margin-bottom:20px}
+.gate-card h1{font-size:27px;margin-bottom:10px}
+.gate-card .gate-sub{color:var(--muted);font-size:15px;margin-bottom:24px}
+.gate-card .field{margin-bottom:16px}
+#changePwForm .field{margin-bottom:16px;max-width:520px}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:104px}
+.pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:38px;padding:6px 12px;border:0;border-radius:999px;background:var(--light-violet);color:var(--violet-hover);font-weight:800;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.recovery-code{width:100%;font:inherit;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:21px;font-weight:800;letter-spacing:.14em;text-align:center;color:var(--indigo);background:var(--mint-bg);border:1.5px dashed var(--mint);border-radius:var(--radius-sm);padding:16px 12px;margin-bottom:16px}
+.gate-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;border:0;background:none;color:var(--violet);font-weight:800;font-size:14.5px}
+.gate-link:hover{color:var(--violet-hover);text-decoration:underline}
+.pw-toggle:hover{background:#E2DAFF}
+.gate-note{font-size:13px;color:var(--muted);line-height:1.6;margin-top:20px;background:var(--cloud);border:1px solid var(--border);border-radius:var(--radius-sm);padding:13px 15px}
+@media(max-width:520px){.gate-wrap{padding:36px 14px 60px}.gate-card{padding:28px 22px}}
 .admin-main{min-width:0}
 .admin-main h2{font-size:24px;margin-bottom:6px}
 .activity{list-style:none;margin:0;padding:0}
@@ -326,8 +361,9 @@ footer a:hover{color:var(--mint)}
 @media(max-width:900px){.admin{grid-template-columns:1fr}.admin-side{position:static;display:flex;flex-wrap:wrap;gap:6px}.admin-side h3{width:100%}.admin-side a{min-height:40px}}
 /* ---------- Responsive ---------- */
 @media(max-width:1240px){
-  .nav-in{gap:16px}
-  .nav-links a{padding:10px 10px}
+  .nav-in{gap:12px}
+  .nav-links a{padding:10px 8px;font-size:14px}
+  .logo small{display:none}
   .nav-cta{display:none}
 }
 @media(max-width:1020px){
@@ -402,6 +438,7 @@ footer a:hover{color:var(--mint)}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#app" onclick="document.getElementById('app').focus();return false;">Skip to content</a>
 <div class="demo-strip">Demo preview — listings, sellers, ratings and prices are sample content. Replace them with your approved affiliate listings before launch. <a href="#/setup">Setup guide</a></div>
 <header class="nav">
   <div class="wrap nav-in">
@@ -414,6 +451,7 @@ footer a:hover{color:var(--mint)}
       <a href="#/explore" data-route="explore">Explore Services</a>
       <a href="#/explore" data-route="categories" id="navCats">Categories</a>
       <a href="#/blog" data-route="blog">Blog/Guides</a>
+      <a href="#/faq" data-route="faq">FAQ</a>
       <a href="#/about" data-route="about">About Us</a>
       <a href="#/contact" data-route="contact">Contact</a>
     </nav>
@@ -425,7 +463,12 @@ footer a:hover{color:var(--mint)}
     </div>
   </div>
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
-    <a href="#/">Home</a><a href="#/explore">Explore Services</a><a href="#/blog">Blog/Guides</a><a href="#/about">About Us</a><a href="#/contact">Contact</a><a href="#/admin">Admin dashboard</a>
+    <span class="mm-label">Discover</span>
+    <a href="#/">Home</a><a href="#/explore">Explore Services</a><a href="#/explore?filter=featured">Featured picks</a><a href="#/explore?filter=trending">Trending now</a><a href="#/blog">Blog/Guides</a>
+    <span class="mm-label">Categories</span>
+    <a href="#/explore?cat=logo-branding">Logo &amp; Branding</a><a href="#/explore?cat=web-development">Website Development</a><a href="#/explore?cat=video-editing">Video Editing</a><a href="#/explore?cat=seo">SEO</a><a href="#/explore?cat=ai-services">AI Services</a><a href="#/explore">All categories</a>
+    <span class="mm-label">Company &amp; support</span>
+    <a href="#/faq">FAQ</a><a href="#/about">About Us</a><a href="#/contact">Contact</a><a href="#/privacy">Privacy policy</a><a href="#/terms">Terms of use</a><a href="#/disclosure">Affiliate disclosure</a><a href="#/admin">Admin dashboard</a>
   </nav>
 </header>
 <main id="app" tabindex="-1"></main>
@@ -435,16 +478,17 @@ footer a:hover{color:var(--mint)}
       <div class="foot-brand"><span class="logo-mark" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z" fill="#35D6B0" stroke="none"/></svg></span><span data-brand>FindFreelancer</span></div>
       <p style="font-size:14.5px;max-width:320px">An independent discovery platform that helps you find, compare and shortlist freelance services — then book safely on Fiverr.</p>
       <p style="font-size:13px;margin-top:16px">findfreelancer.com</p>
+      <p style="font-size:13px;margin-top:6px">Contact email: hello@findfreelancer.com <span style="opacity:.75">(mailbox to be created with the domain)</span></p>
       <p style="font-size:13px;margin-top:6px">Not affiliated with or endorsed by Fiverr International Ltd.</p>
       <div class="social-row" aria-label="Social links"><button data-social="X" aria-label="X (Twitter) profile">X</button><button data-social="Instagram" aria-label="Instagram profile">IG</button><button data-social="LinkedIn" aria-label="LinkedIn profile">in</button><button data-social="YouTube" aria-label="YouTube channel">YT</button></div>
       <p class="foot-disclosure"><b style="color:#fff">Affiliate disclosure:</b> links to Fiverr on this site may be affiliate links. If you order through one, we may earn a commission at no extra cost to you. <a href="#/disclosure" style="display:inline;min-height:0;color:var(--mint);text-decoration:underline">Read the full disclosure</a>.</p>
     </div>
-    <nav aria-label="Discover"><h4>Discover</h4><a href="#/explore">Explore services</a><a href="#/explore?filter=featured">Featured picks</a><a href="#/explore?filter=trending">Trending now</a><a href="#/blog">Guides &amp; blog</a></nav>
-    <nav aria-label="Categories"><h4>Categories</h4><a href="#/explore?cat=logo-branding">Logo &amp; Branding</a><a href="#/explore?cat=web-development">Website Development</a><a href="#/explore?cat=video-editing">Video Editing</a><a href="#/explore?cat=seo">SEO</a><a href="#/explore?cat=ai-services">AI Services</a><a href="#/explore">All categories</a></nav>
-    <nav aria-label="Company"><h4>Company</h4><a href="#/about">About us</a><a href="#/contact">Contact us</a><a href="#/admin">Admin dashboard</a><a href="#/setup">Setup &amp; launch guide</a></nav>
-    <nav aria-label="Legal"><h4>Legal</h4><a href="#/privacy">Privacy policy</a><a href="#/terms">Terms of use</a><a href="#/disclosure">Affiliate disclosure</a></nav>
+    <nav aria-label="Discover"><h4>Discover</h4><a href="#/explore">Explore services</a><a href="#/explore?filter=featured">Featured picks</a><a href="#/explore?filter=trending">Trending now</a><a href="#/explore?sort=newest">Recently added</a><a href="#/blog">Guides &amp; blog</a><a href="#/faq">FAQ</a></nav>
+    <nav aria-label="Categories"><h4>Categories</h4><div class="foot-cats"><a href="#/explore?cat=logo-branding">Logo &amp; Branding</a><a href="#/explore?cat=graphic-design">Graphic Design</a><a href="#/explore?cat=web-development">Website Development</a><a href="#/explore?cat=wordpress">WordPress</a><a href="#/explore?cat=video-editing">Video Editing</a><a href="#/explore?cat=animation">Animation</a><a href="#/explore?cat=digital-marketing">Digital Marketing</a><a href="#/explore?cat=seo">SEO</a><a href="#/explore?cat=content-writing">Content Writing</a><a href="#/explore?cat=ai-services">AI Services</a><a href="#/explore?cat=social-media">Social Media</a><a href="#/explore?cat=business">Business Services</a></div><a href="#/explore" style="color:var(--mint);font-weight:700">All categories</a></nav>
+    <nav aria-label="Company"><h4>Company</h4><a href="#/about">About us</a><a href="#/faq">FAQ</a><a href="#/contact">Contact us</a><a href="#/admin">Admin dashboard</a><a href="#/setup">Setup &amp; launch guide</a></nav>
+    <nav aria-label="Legal"><h4>Legal</h4><a href="#/privacy">Privacy policy</a><a href="#/terms">Terms of use</a><a href="#/disclosure">Affiliate disclosure</a><a href="#/faq">Buying FAQ</a></nav>
   </div>
-  <div class="foot-bottom"><span>© <span id="year"></span> <span data-brand>FindFreelancer</span>. All rights reserved.</span><span>Demo catalog — sample listings for design preview.</span></div>
+  <div class="foot-bottom"><span>© <span id="year"></span> <span data-brand>FindFreelancer</span>. All rights reserved.</span><span style="display:flex;gap:18px;flex-wrap:wrap"><a href="#/privacy" style="display:inline;min-height:0">Privacy</a><a href="#/terms" style="display:inline;min-height:0">Terms</a><a href="#/disclosure" style="display:inline;min-height:0">Disclosure</a><a href="#/faq" style="display:inline;min-height:0">FAQ</a><a href="#/contact" style="display:inline;min-height:0">Contact</a></span><span>Demo catalog — sample listings for design preview.</span></div>
 </footer>
 <div class="compare-bar" id="compareBar" role="region" aria-label="Comparison tray">
   <b id="compareText">0 to compare</b>
@@ -738,6 +782,22 @@ function viewHome(){
      .map(function(s){return '<div class="step"><b class="num">'+s[0]+'</b><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div>';}).join("")
    +'</div></div></section>';
 
+  html+='<section class="section" style="padding-top:8px"><div class="wrap">'
+   +sectionHead("Guides & blog","Hire smarter, brief better","Practical guides on choosing sellers, writing briefs and budgeting for freelance services.","#/blog","All guides")
+   +'<div class="blog-grid" style="padding-bottom:0">'+GUIDES.slice(0,3).map(function(g,i){
+     return '<article class="blog-card"><a class="thumb" href="#/guide/'+g.id+'" aria-label="Read: '+esc(g.title)+'">'+guideThumb(g,i)+'</a>'
+      +'<div class="blog-body"><span class="badge badge-cat" style="align-self:flex-start">'+esc(g.cat)+'</span>'
+      +'<h3><a href="#/guide/'+g.id+'" style="color:var(--indigo)">'+esc(g.title)+'</a></h3><p>'+esc(g.excerpt)+'</p>'
+      +'<div class="blog-meta"><span>'+g.date+' · '+g.mins+' min read</span><a href="#/guide/'+g.id+'">Read More →</a></div></div></article>';
+   }).join("")+'</div></div></section>';
+
+  html+='<section class="section" style="padding-top:8px"><div class="wrap">'
+   +sectionHead("FAQ","Questions, answered","How discovery, comparing and ordering through Fiverr works — the short version.","#/faq","All questions")
+   +'<div class="faq-list" style="max-width:820px">'
+   +[FAQ_GROUPS[0].items[0],FAQ_GROUPS[0].items[1],FAQ_GROUPS[1].items[1],FAQ_GROUPS[2].items[0],FAQ_GROUPS[2].items[2]]
+     .map(function(it,i){return faqItem(it[0],it[1],i===0);}).join("")
+   +'</div></div></section>';
+
   html+='<section class="section" style="padding-top:8px"><div class="wrap"><div class="cta"><div>'
    +'<h2>Your next project deserves the right expert.</h2><p>Browse the demo catalog, try the filters and comparison, and see how quickly a shortlist comes together.</p></div>'
    +'<a class="btn btn-mint" href="#/explore">Explore services '+icon("arrow",16,2.4)+'</a></div></div></section>';
@@ -946,7 +1006,7 @@ function viewBlog(){
 }
 function viewGuide(id){
   var g=null,idx=0;GUIDES.forEach(function(x,i){if(x.id===id){g=x;idx=i;}});
-  if(!g)return viewBlog();
+  if(!g)return viewNotFound("Guide not found");
   var more=GUIDES.filter(function(x){return x.id!==id;}).slice(0,3);
   return '<div class="wrap"><nav class="crumbs"><a href="#/">Home</a><span>/</span><a href="#/blog">Guides</a><span>/</span><span aria-current="page">'+esc(g.cat)+'</span></nav>'
    +'<article class="prose"><span class="badge badge-cat">'+esc(g.cat)+'</span>'
@@ -964,6 +1024,60 @@ function prosePage(eyebrow,title,intro,bodyHTML){
   return '<div class="wrap"><div class="page-head" style="max-width:760px;margin:0 auto"><span class="eyebrow">'+eyebrow+'</span><h1>'+title+'</h1>'
    +(intro?'<p>'+intro+'</p>':"")+'</div><div class="prose" style="margin-top:26px">'+bodyHTML+'</div></div>';
 }
+
+/* ---------- FAQ ---------- */
+var FAQ_GROUPS=[
+ {title:"About FindFreelancer",items:[
+  ["What is FindFreelancer?","FindFreelancer is an independent discovery platform for freelance services offered on Fiverr. Instead of scrolling through thousands of near-identical gigs, you browse a focused catalog organized by the jobs people actually hire for, compare services side by side, and then continue to the original gig on Fiverr to message the seller and order."],
+  ["Is FindFreelancer part of Fiverr?","No. FindFreelancer is not Fiverr and is not affiliated with or endorsed by Fiverr International Ltd. We do not sell services, take payments or manage orders — all of that happens on Fiverr, under Fiverr's terms and buyer protection."],
+  ["Do I need an account to use FindFreelancer?","No account is needed to search, filter, save favorites or compare services here. You only need a Fiverr account when you decide to message a seller or place an order on Fiverr itself."],
+  ["Are the listings on this site real?","This preview runs on a clearly labeled demo catalog: the listings, sellers, ratings and prices are sample content so the design, search and comparison experience can be reviewed. Before production launch they are replaced with verified listings and approved affiliate links — see the <a href=\"#/setup\">setup &amp; launch guide</a> for exactly what that involves."]
+ ]},
+ {title:"Finding and comparing services",items:[
+  ["How do I find the right service?","Start with the search bar on the homepage or browse one of the twelve categories — logo and branding, websites, video, SEO, AI services and more. On the <a href=\"#/explore\">Explore page</a> you can filter by category, starting-price range, minimum rating, featured and trending highlights, and sort by price, rating, reviews or popularity."],
+  ["How does Compare work?","Tap <b>Compare</b> on any service card to add it to the comparison tray. You can compare up to three services side by side — category, seller, rating, starting price and delivery time — then open the full detail page of the one that fits best."],
+  ["What do Featured and Trending mean?","<b>Featured</b> services are our editors' hand-picked standouts: clear packages, strong seller track records and fast delivery. <b>Trending</b> services are the ones buyers are hiring most right now. Neither badge can be bought — commissions never buy placement, as explained in our <a href=\"#/disclosure\">affiliate disclosure</a>."],
+  ["What does the heart icon do?","It saves a service to your favorites in this browser session, so you can keep a shortlist while you browse. Favorites are not sent anywhere or stored on a server."],
+  ["How should I choose between similar sellers?","Look at rating together with review volume — a 4.9 across two thousand reviews is a stronger signal than a 5.0 across twelve. Read the most recent reviews, check exactly what each package includes (source files, revisions, commercial rights), and message the seller with one specific question before ordering. Our guide <a href=\"#/guide/choose-seller\">How to choose the right Fiverr seller</a> walks through the five-minute check."]
+ ]},
+ {title:"Ordering, prices and payments",items:[
+  ["How do I order a service?","Open the service detail page, check what is included, then click <b>View on Fiverr</b>. You will land on the original gig on Fiverr, where you can message the seller, choose a package and place your order with Fiverr's payment protection."],
+  ["Is the price shown here the final price?","The price shown is the seller's <b>starting price</b> — the entry package. Larger packages, extras and custom offers can cost more, and prices can change on Fiverr at any time. The original gig page is always the authoritative source, so confirm the package and total there before ordering."],
+  ["Does using FindFreelancer cost me anything extra?","No. Browsing and comparing here is free, and ordering through a link on this site costs exactly the same as going to Fiverr directly. If you order after clicking one of our links, we may earn a commission from Fiverr at no additional cost to you — see the <a href=\"#/disclosure\">affiliate disclosure</a>."],
+  ["Who do I pay, and how am I protected?","You pay Fiverr, never FindFreelancer and never the seller directly. Keep all communication and payment inside Fiverr so your order stays covered by Fiverr's buyer protection, delivery system and dispute process."],
+  ["What if something goes wrong with my order?","Message the seller first — most issues are fixed with a revision. If that does not resolve it, use Fiverr's resolution center and support, since orders, refunds and disputes are handled entirely on Fiverr. FindFreelancer cannot access, modify or refund orders, but you can <a href=\"#/contact\">report a listing</a> to us if a service here looks wrong or misleading."]
+ ]},
+ {title:"Sellers, listings and support",items:[
+  ["I am a seller. Can my gig be listed here?","Listings are added manually after checking scope, packages and seller track record — they are never scraped. If you would like your gig considered, send the gig link and a short note about what makes the package clear and complete via the <a href=\"#/contact\">contact page</a> (choose “Suggest a service listing”). Listing is not guaranteed and cannot be bought."],
+  ["How do I report a listing or a broken link?","Use the <a href=\"#/contact\">contact page</a> and choose “Report a listing”. Tell us which service it is and what looks wrong — a dead link, an outdated price or a package that no longer matches. Listings that stop meeting the bar are removed."],
+  ["How do you choose which services appear?","Manual selection, clear packages, honest starting prices and regular re-checks. If what is included is not obvious, or quality or availability slips, the listing does not stay in the catalog. More detail is on the <a href=\"#/about\">About page</a>."],
+  ["How do I contact FindFreelancer?","Through the <a href=\"#/contact\">contact page</a> — questions about a listing, a suggestion for the catalog, a report or a partnership idea. For anything about an existing order, please contact the seller or Fiverr support directly, as we have no access to orders."],
+  ["Where can I read your privacy, terms and disclosure pages?","All three are linked in the footer of every page: <a href=\"#/privacy\">Privacy policy</a>, <a href=\"#/terms\">Terms of use</a> and <a href=\"#/disclosure\">Affiliate disclosure</a>. In this demo they describe the preview honestly and must be finalized with legal review before production launch."]
+ ]}
+];
+function faqItem(q,a,open){
+  return '<details class="faq-item"'+(open?' open':'')+'><summary>'+q+'<span class="faq-plus" aria-hidden="true">+</span></summary><div class="faq-a"><p>'+a+'</p></div></details>';
+}
+function viewFaq(){
+  var b=esc(CONFIG.brandName);
+  var html='<div class="wrap"><div class="page-head" style="max-width:820px;margin:0 auto"><span class="eyebrow">FAQ</span><h1>Frequently asked questions</h1>'
+   +'<p>How '+b+' works, how ordering on Fiverr works, what prices mean, and how to get help. Still stuck? <a href="#/contact">Contact us</a>.</p></div>'
+   +'<div class="faq-wrap">';
+  FAQ_GROUPS.forEach(function(g,gi){
+    html+='<section class="faq-group" aria-label="'+esc(g.title)+'"><h2>'+esc(g.title)+'</h2><div class="faq-list">'
+     +g.items.map(function(it,ii){return faqItem(it[0],it[1],gi===0&&ii===0);}).join("")+'</div></section>';
+  });
+  html+='<div class="callout mint" style="margin-top:42px"><b>Ready to hire?</b> Browse the catalog, compare up to three services side by side, then continue to the original gig on Fiverr.'
+   +'<p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary btn-sm" href="#/explore">Explore services</a><a class="btn btn-ghost btn-sm" href="#/blog">Read the buying guides</a><a class="btn btn-ghost btn-sm" href="#/contact">Contact us</a></p></div>'
+   +'</div></div>';
+  return html;
+}
+function viewNotFound(what){
+  return '<div class="wrap section"><div class="empty" style="max-width:640px;margin:0 auto"><span class="eyebrow" style="justify-content:center">404</span>'
+   +'<h3 style="margin-top:12px">'+(what||"Page not found")+'</h3>'
+   +'<p class="muted">The page you are looking for does not exist or may have moved. Try one of these instead:</p>'
+   +'<p style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn btn-primary" href="#/">Go to homepage</a><a class="btn btn-ghost" href="#/explore">Explore services</a><a class="btn btn-ghost" href="#/faq">Read the FAQ</a><a class="btn btn-ghost" href="#/contact">Contact us</a></p></div></div>';
+}
 function viewAbout(){
   var b=esc(CONFIG.brandName);
   return prosePage("About us","A calmer way to hire freelancers.",
@@ -972,11 +1086,12 @@ function viewAbout(){
    +'<h2>How we curate</h2><ul><li><b>Manual selection.</b> Listings are added by hand after checking scope, packages and seller track record — never scraped.</li><li><b>Clear packages.</b> If what is included is not obvious, the listing does not make the catalog.</li><li><b>Honest starting prices.</b> The price you see is the entry package, labeled as such.</li><li><b>Regular reviews.</b> Listings are re-checked and removed if quality or availability slips.</li></ul>'
    +'<h2>How we make money</h2><p>When you order through a link on '+b+', we may earn a commission from Fiverr\'s affiliate program — at no extra cost to you. That is how the platform stays free for visitors. Full details are in our <a href="#/disclosure">affiliate disclosure</a>.</p>'
    +'<div class="callout"><b>Important:</b> '+b+' is not Fiverr and is not affiliated with or endorsed by Fiverr International Ltd. All orders, payments, messaging and delivery happen on Fiverr under its terms and buyer protection.</div>'
+   +'<h2>What you will find here</h2><p>Twelve categories covering design, development, video, marketing, AI and business services; featured and trending picks on the <a href="#/explore">Explore page</a>; side-by-side comparison of up to three services; practical <a href="#/blog">buying guides</a>; and a full <a href="#/faq">FAQ</a> explaining how discovery and ordering work.</p>'
    +'<h2>Current status</h2><p>This preview runs on a clearly labeled demo catalog so the design, search and comparison experience can be reviewed before real listings are connected. The <a href="#/setup">setup guide</a> lists exactly what is needed for production launch.</p>');
 }
 function viewContact(){
   return '<div class="wrap"><div class="page-head" style="max-width:760px;margin:0 auto"><span class="eyebrow">Contact us</span><h1>Talk to '+esc(CONFIG.brandName)+'</h1>'
-   +'<p>Questions about a listing, a suggestion for the catalog, or a partnership idea — send us a message. This form opens your email app with everything pre-filled.</p></div>'
+   +'<p>Questions about a listing, a suggestion for the catalog, or a partnership idea — send us a message. Many common questions are already answered in the <a href=\"#/faq\">FAQ</a>. This form opens your email app with everything pre-filled.</p></div>'
    +'<div class="prose" style="margin-top:30px"><form id="contactForm" class="panel" style="margin-top:0"><div class="form-grid">'
    +'<div class="field"><label for="cName">Your name</label><input id="cName" required autocomplete="name" placeholder="Jane Smith"></div>'
    +'<div class="field"><label for="cEmail">Your email</label><input id="cEmail" type="email" required autocomplete="email" placeholder="jane@company.com"></div>'
@@ -1017,7 +1132,7 @@ function bindContact(){
 function viewPrivacy(){
   var b=esc(CONFIG.brandName);
   return prosePage("Legal","Privacy policy","How "+b+" handles information. Last updated: demo version — have this reviewed before production launch.",
-   '<h2>What we collect</h2><p>'+b+' is a discovery platform. In this demo, no personal data is collected, stored or sent anywhere: search, filters, favorites and comparisons run entirely in your browser. Demo catalog edits, click events and settings are stored in localStorage so the admin demo survives reloads; Admin Settings can reset them. Nothing is sent to a server.</p>'
+   '<h2>What we collect</h2><p>'+b+' is a discovery platform. In this demo, no personal data is collected, stored or sent anywhere: search, filters, favorites and comparisons run entirely in your browser. Demo catalog edits, click events, settings and the admin password hash (never the password itself) are stored in localStorage so the admin demo survives reloads; Admin Settings can reset them. Nothing is sent to a server.</p>'
    +'<h2>Production version</h2><p>Before launch, this policy must be updated to cover, at minimum:</p><ul><li>Analytics tools used (for example privacy-friendly page-view analytics) and what they record.</li><li>Outbound click tracking on affiliate links, and how long click records are kept.</li><li>Cookies or similar technologies, with a consent mechanism where required.</li><li>Contact-form submissions: where they are stored, who can read them, and retention period.</li><li>Your rights to access, correct and delete personal data, and how to exercise them.</li></ul>'
    +'<h2>Third parties</h2><p>When you click through to Fiverr, Fiverr\'s own privacy policy applies to your activity there, including any affiliate attribution. We do not receive your Fiverr account details, messages or payment information.</p>'
    +'<h2>Contact</h2><p>Privacy questions can be sent via the <a href="#/contact">contact page</a>.</p>');
@@ -1043,15 +1158,284 @@ function viewDisclosure(){
 </script>
 <script>
 /* ---------- Admin dashboard (frontend demo, localStorage persistence) ----------
-   WARNING: there is deliberately no login here. A frontend-only login is NOT
-   secure. Production requires secure authentication, role-based authorization,
-   a database, cloud image storage and server-side click tracking. */
+   The password gate below is a frontend demo lock only: the SHA-256 hash
+   lives in the visitor's own browser, so it guards against casual access on
+   the owner's device but is NOT production security. Production requires
+   server-side authentication, role-based authorization, a database, cloud
+   image storage and server-side click tracking. No password is preset or
+   hardcoded — the owner sets it on first visit. */
 var adminSection="overview", editingId=null, adminQuery="";
 var ADMIN_NAV=[["overview","Overview"],["manage","Manage Services"],["add","Add New Service"],
  ["categories","Categories"],["featured","Featured Services"],["trending","Trending Services"],
  ["clicks","Click Analytics"],["settings","Settings"]];
+var ADMIN_PW_KEY="findfreelancer_admin_pw_v1";
+var ADMIN_SESSION_KEY="findfreelancer_admin_unlocked";
+function storedAdminPw(){
+  try{var d=JSON.parse(localStorage.getItem(ADMIN_PW_KEY)||"null");
+    return (d&&d.salt&&d.hash)?d:null;}catch(e){return null;}
+}
+function isAdminUnlocked(){
+  try{return sessionStorage.getItem(ADMIN_SESSION_KEY)==="1";}catch(e){return false;}
+}
+function setAdminUnlocked(on){
+  try{if(on)sessionStorage.setItem(ADMIN_SESSION_KEY,"1");
+    else sessionStorage.removeItem(ADMIN_SESSION_KEY);}catch(e){}
+}
+function bytesToHex(bytes){
+  return Array.prototype.map.call(bytes,function(b){
+    return ("0"+b.toString(16)).slice(-2);}).join("");
+}
+function newSalt(){
+  var a=new Uint8Array(16);
+  if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);
+  else for(var i=0;i<a.length;i++)a[i]=Math.floor(Math.random()*256);
+  return bytesToHex(a);
+}
+function hashAdminPassword(password,salt){
+  if(!(window.crypto&&crypto.subtle&&crypto.subtle.digest))
+    return Promise.reject(new Error("Web Crypto is unavailable in this browser context."));
+  var data=new TextEncoder().encode(salt+":"+password);
+  return crypto.subtle.digest("SHA-256",data).then(function(buf){
+    return bytesToHex(new Uint8Array(buf));});
+}
+var gateView=null,pendingRecovery=null,recoveryVerified=false;
+function generateRecoveryCode(){
+  var alphabet="ABCDEFGHJKMNPQRSTUVWXYZ23456789",chars="",i,n;
+  var buf=new Uint8Array(12);
+  if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(buf);
+  else for(i=0;i<buf.length;i++)buf[i]=Math.floor(Math.random()*256);
+  for(i=0;i<12;i++){n=buf[i]%alphabet.length;chars+=alphabet.charAt(n);}
+  return chars.slice(0,4)+"-"+chars.slice(4,8)+"-"+chars.slice(8,12);
+}
+function normalizeRecovery(code){
+  return String(code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+}
+/* Creates a password plus a fresh one-time recovery code. Only salted
+   SHA-256 hashes are stored; the plain code is returned to show once. */
+function createAdminPassword(password){
+  var code=generateRecoveryCode(),salt=newSalt(),rSalt=newSalt();
+  return Promise.all([
+    hashAdminPassword(password,salt),
+    hashAdminPassword(normalizeRecovery(code),rSalt)
+  ]).then(function(hashes){
+    localStorage.setItem(ADMIN_PW_KEY,JSON.stringify({
+      salt:salt,hash:hashes[0],recoverySalt:rSalt,recoveryHash:hashes[1],
+      createdAt:Date.now()}));
+    return code;
+  });
+}
+/* Changes the password, keeping the existing recovery code valid. */
+function saveAdminPassword(password){
+  var salt=newSalt(),stored=storedAdminPw()||{};
+  return hashAdminPassword(password,salt).then(function(hash){
+    localStorage.setItem(ADMIN_PW_KEY,JSON.stringify({
+      salt:salt,hash:hash,
+      recoverySalt:stored.recoverySalt||"",recoveryHash:stored.recoveryHash||"",
+      createdAt:stored.createdAt||Date.now(),updatedAt:Date.now()}));
+  });
+}
+function regenerateRecoveryCode(){
+  var stored=storedAdminPw();
+  if(!stored)return Promise.reject(new Error("No admin password is set."));
+  var code=generateRecoveryCode(),rSalt=newSalt();
+  return hashAdminPassword(normalizeRecovery(code),rSalt).then(function(hash){
+    stored.recoverySalt=rSalt;stored.recoveryHash=hash;
+    localStorage.setItem(ADMIN_PW_KEY,JSON.stringify(stored));
+    return code;
+  });
+}
+function verifyRecoveryCode(code){
+  var stored=storedAdminPw();
+  if(!stored||!stored.recoveryHash)return Promise.resolve(false);
+  return hashAdminPassword(normalizeRecovery(code),stored.recoverySalt)
+    .then(function(hash){return hash===stored.recoveryHash;});
+}
+function verifyAdminPassword(password){
+  var stored=storedAdminPw();
+  if(!stored)return Promise.resolve(false);
+  return hashAdminPassword(password,stored.salt).then(function(hash){
+    return hash===stored.hash;});
+}
+function pwField(id,label,autocomplete,hint){
+  return '<div class="field"><label for="'+id+'">'+label+'</label>'
+   +'<div class="pw-wrap"><input id="'+id+'" type="password" autocomplete="'+autocomplete+'" aria-label="'+label+'"'
+   +(hint?' aria-describedby="'+id+'Hint"':"")+'>'
+   +'<button type="button" class="pw-toggle" data-pw-toggle="'+id+'" aria-label="Show '+label.toLowerCase()+'" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>Show</span></button></div>'
+   +(hint?'<p class="muted" id="'+id+'Hint" style="font-size:13px;margin-top:6px">'+hint+'</p>':"")
+   +'</div>';
+}
+function bindPwToggles(root){
+  (root||document).querySelectorAll("[data-pw-toggle]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var input=document.getElementById(b.getAttribute("data-pw-toggle"));
+      if(!input)return;
+      var show=input.type==="password";
+      input.type=show?"text":"password";
+      b.setAttribute("aria-pressed",show);
+      var labelEl=b.querySelector("span");
+      if(labelEl)labelEl.textContent=show?"Hide":"Show";
+      b.setAttribute("aria-label",(show?"Hide ":"Show ")+b.getAttribute("aria-label").replace(/^(Show|Hide) /,""));
+      input.focus();
+    });});
+}
+function gateShell(inner){
+  return '<div class="gate-wrap"><div class="gate-card">'
+   +'<div class="gate-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6" fill="#35D6B0" stroke="none"/></svg></div>'
+   +'<span class="eyebrow">Admin dashboard</span>'+inner
+   +'<p class="gate-note"><b>Please note:</b> the password and recovery code are stored only as SHA-256 hashes in this browser, so they protect the panel from casual access on your own device. This is a frontend demo gate, not production security — real protection and email-based password reset arrive with the backend phase (server-side authentication).</p>'
+   +'</div></div>';
+}
+function viewAdminGate(){
+  if(pendingRecovery){
+    return gateShell(
+      '<h1 style="margin-top:10px">Save Your Recovery Code</h1>'
+      +'<p class="gate-sub">Save this recovery code somewhere safe. It is shown only once, and it is the way to reset your admin password if you forget it. Anyone with this code can reset the password, so keep it private.</p>'
+      +'<label for="recoveryCodeOut" style="display:block;font-weight:700;color:var(--indigo);font-size:14px;margin-bottom:7px">Your one-time recovery code</label>'
+      +'<input class="recovery-code" id="recoveryCodeOut" readonly value="'+esc(pendingRecovery)+'" aria-label="Your one-time recovery code">'
+      +'<p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-ghost" type="button" id="copyRecovery">Copy recovery code</button>'
+      +'<button class="btn btn-primary" type="button" id="recoveryDone" style="flex:1">I saved it — open dashboard</button></p>');
+  }
+  var stored=storedAdminPw(),setup=!stored;
+  if(!setup&&gateView==="forgot"){
+    return gateShell(
+      '<h1 style="margin-top:10px">Forgot Password?</h1>'
+      +'<p class="gate-sub">Enter the recovery code you saved when you set your admin password. If it matches, you can set a new password.</p>'
+      +'<form id="forgotForm" novalidate><div id="gateError"></div>'
+      +'<div class="field"><label for="recoveryInput">Recovery code</label>'
+      +'<input id="recoveryInput" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" style="text-transform:uppercase;letter-spacing:.08em"></div>'
+      +'<button class="btn btn-primary btn-block" type="submit">Verify recovery code</button></form>'
+      +'<button class="gate-link" type="button" id="backToLogin">← Back to admin login</button>'
+      +(stored.recoveryHash?"":'<p class="gate-note">No recovery code exists for this password yet. Log in and use Admin → Settings → Regenerate recovery code to create one.</p>'));
+  }
+  if(!setup&&gateView==="reset"&&recoveryVerified){
+    return gateShell(
+      '<h1 style="margin-top:10px">Set New Password</h1>'
+      +'<p class="gate-sub">Recovery code accepted. Set a new admin password — a new recovery code will be shown afterwards, and the old one will stop working.</p>'
+      +'<form id="resetPwForm" novalidate><div id="gateError"></div>'
+      +pwField("gatePassword","New admin password","new-password","Minimum 8 characters.")
+      +pwField("gateConfirm","Confirm new password","new-password","")
+      +'<button class="btn btn-primary btn-block" type="submit">Set new password</button></form>');
+  }
+  return gateShell(
+    (setup
+     ?'<h1 style="margin-top:10px">Set Admin Password</h1>'
+      +'<p class="gate-sub">Set your admin password. Tip: use the same strong password you saved for this project. You will enter it each time you open the Admin Panel in a new browser session, and you will receive a one-time recovery code to save.</p>'
+     :'<h1 style="margin-top:10px">Admin Login</h1>'
+      +'<p class="gate-sub">Enter your admin password to open the dashboard.</p>')
+   +'<form id="adminGateForm" novalidate><div id="gateError"></div>'
+   +pwField("gatePassword",setup?"New admin password":"Admin password",
+      setup?"new-password":"current-password",
+      setup?"Minimum 8 characters.":"")
+   +(setup?pwField("gateConfirm","Confirm admin password","new-password",""):"")
+   +'<button class="btn btn-primary btn-block" type="submit">'
+   +(setup?"Set password":"Unlock dashboard")+'</button></form>'
+   +(setup?"":'<button class="gate-link" type="button" id="forgotLink">Forgot password?</button>'));
+}
+function gateFail(msg){
+  var box=document.getElementById("gateError");
+  if(box)box.innerHTML='<div class="form-error" role="alert">'+esc(msg)+'</div>';
+}
+function bindAdminGate(){
+  bindPwToggles(document);
+  var copyBtn=document.getElementById("copyRecovery");
+  if(copyBtn)copyBtn.addEventListener("click",function(){
+    var out=document.getElementById("recoveryCodeOut");
+    function done(){toast("Recovery code copied");}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(out.value).then(done).catch(function(){
+        out.select();toast("Select the code and copy it manually");});
+    }else{out.select();toast("Select the code and copy it manually");}
+  });
+  var doneBtn=document.getElementById("recoveryDone");
+  if(doneBtn)doneBtn.addEventListener("click",function(){
+    pendingRecovery=null;gateView=null;recoveryVerified=false;
+    route();
+  });
+  var forgotLink=document.getElementById("forgotLink");
+  if(forgotLink)forgotLink.addEventListener("click",function(){
+    gateView="forgot";route();
+    setTimeout(function(){var i=document.getElementById("recoveryInput");if(i)i.focus();},60);
+  });
+  var back=document.getElementById("backToLogin");
+  if(back)back.addEventListener("click",function(){gateView=null;route();});
+  var forgotForm=document.getElementById("forgotForm");
+  if(forgotForm)forgotForm.addEventListener("submit",function(e){
+    e.preventDefault();
+    var code=document.getElementById("recoveryInput").value;
+    if(normalizeRecovery(code).length<12){
+      gateFail("Enter the full recovery code, in the format XXXX-XXXX-XXXX.");return;}
+    verifyRecoveryCode(code).then(function(ok){
+      if(!ok){
+        gateFail("That recovery code does not match. The dashboard stays locked — check the code and try again.");
+        return;
+      }
+      recoveryVerified=true;gateView="reset";route();
+      setTimeout(function(){var i=document.getElementById("gatePassword");if(i)i.focus();},60);
+    }).catch(function(){
+      gateFail("Could not verify the recovery code in this browser. Please try again over HTTPS.");
+    });
+  });
+  var resetForm=document.getElementById("resetPwForm");
+  if(resetForm)resetForm.addEventListener("submit",function(e){
+    e.preventDefault();
+    var password=document.getElementById("gatePassword").value,
+        confirm=document.getElementById("gateConfirm").value;
+    if(password.length<8){gateFail("Password must be at least 8 characters.");return;}
+    if(password!==confirm){gateFail("The two passwords do not match. Please type them again.");return;}
+    createAdminPassword(password).then(function(code){
+      pendingRecovery=code;recoveryVerified=false;gateView=null;
+      setAdminUnlocked(true);
+      logActivity("Admin password reset with recovery code");
+      toast("New admin password set");
+      route();
+    }).catch(function(){
+      gateFail("Could not set the new password in this browser. Please try again over HTTPS.");
+    });
+  });
+  var form=document.getElementById("adminGateForm");
+  var first=document.getElementById("gatePassword");
+  if(first&&!forgotForm)setTimeout(function(){first.focus();},60);
+  if(!form)return;
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var setup=!storedAdminPw();
+    var password=document.getElementById("gatePassword").value;
+    var box=document.getElementById("gateError");
+    if(box)box.innerHTML="";
+    if(setup){
+      var confirm=document.getElementById("gateConfirm").value;
+      if(password.length<8){gateFail("Password must be at least 8 characters.");return;}
+      if(password!==confirm){gateFail("The two passwords do not match. Please type them again.");return;}
+      createAdminPassword(password).then(function(code){
+        pendingRecovery=code;
+        setAdminUnlocked(true);
+        logActivity("Admin password set");
+        toast("Admin password set");
+        route();
+      }).catch(function(){
+        gateFail("Could not set the password in this browser. Please try again over HTTPS.");
+      });
+    }else{
+      if(!password){gateFail("Enter your admin password.");return;}
+      verifyAdminPassword(password).then(function(ok){
+        if(!ok){
+          gateFail("Incorrect password. The dashboard stays locked — please try again.");
+          document.getElementById("gatePassword").value="";
+          document.getElementById("gatePassword").focus();
+          return;
+        }
+        setAdminUnlocked(true);
+        toast("Welcome back — dashboard unlocked");
+        route();
+      }).catch(function(){
+        gateFail("Could not verify the password in this browser. Please try again over HTTPS.");
+      });
+    }
+  });
+}
 function viewAdmin(params){
   adminSection=(params&&params.get("section"))||"overview";
+  if(pendingRecovery||!isAdminUnlocked())return viewAdminGate();
   var body="";
   if(adminSection==="manage")body=adminManage();
   else if(adminSection==="add")body=adminForm();
@@ -1062,9 +1446,10 @@ function viewAdmin(params){
   else if(adminSection==="settings")body=adminSettings();
   else{adminSection="overview";body=adminOverview();}
   return '<div class="wrap"><div class="page-head"><span class="eyebrow">Admin dashboard · Demo</span><h1>Catalog manager</h1>'
-   +'<p>Changes save in this browser via localStorage and apply across the site immediately. localStorage is <b>not</b> a secure database and this demo has no login — a frontend-only login would not be secure. Production requirements are listed in <a href="#/setup">the setup guide</a>.</p></div>'
+   +'<p>Changes save in this browser via localStorage and apply across the site immediately. The password gate is a frontend demo lock (hash stored in this browser), not production security — server-side authentication arrives with the backend phase, as listed in <a href="#/setup">the setup guide</a>.</p></div>'
    +'<div class="admin"><nav class="admin-side" aria-label="Admin navigation"><h3>Dashboard</h3>'
    +ADMIN_NAV.map(function(n){return '<a href="#/admin?section='+n[0]+'" class="'+(adminSection===n[0]?"on":"")+'">'+n[1]+'</a>';}).join("")
+   +'<button type="button" class="admin-lock" id="adminLock"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Lock dashboard</button>'
    +'</nav><section class="admin-main">'+body+'</section></div></div>';
 }
 function statCard(v,l){return '<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>';}
@@ -1185,11 +1570,21 @@ function adminSettings(){
    +'<div class="field"><label for="setBrand">Brand name</label><input id="setBrand" value="'+esc(CONFIG.brandName)+'"></div>'
    +'<div class="field"><label for="setEmail">Contact email</label><input id="setEmail" type="email" value="'+esc(CONFIG.contactEmail)+'"></div></div>'
    +'<p style="margin-top:16px"><button class="btn btn-primary" type="submit">Save settings</button></p></form>'
+   +'<form id="changePwForm" class="panel" novalidate><h2 style="font-size:19px">Change Admin Password</h2>'
+   +'<p class="muted" style="margin-bottom:18px">Enter your current password, then choose a new one (minimum 8 characters). Only a SHA-256 hash is stored in this browser — never the password itself.</p>'
+   +'<div id="changePwMsg"></div>'
+   +pwField("currentPassword","Current password","current-password","")
+   +pwField("newPassword","New password","new-password","Minimum 8 characters.")
+   +pwField("confirmPassword","Confirm new password","new-password","")
+   +'<p style="margin-top:6px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" type="submit">Change password</button>'
+   +'<button class="btn btn-ghost" type="button" id="regenRecovery">Regenerate recovery code</button>'
+   +'<button class="del-btn" type="button" id="removePassword" style="min-height:44px;padding:10px 18px">Remove admin password</button></p>'
+   +'<p class="muted" style="font-size:13.5px;margin-top:12px">Forgot your password later? Use “Forgot password?” on the login screen with your recovery code. Regenerating shows a new code once and cancels the old one.</p></form>'
    +'<div class="panel"><h2 style="font-size:19px">Demo data</h2>'
-   +'<p class="muted">Export the current catalog as JSON, or reset everything — listings, categories, clicks, activity and settings — back to the original sample data.</p>'
+   +'<p class="muted">Export the current catalog as JSON, or reset everything — listings, categories, clicks, activity, settings and the admin password — back to the original sample data and first-run password setup.</p>'
    +'<p style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-ghost" id="exportData">Export catalog JSON</button>'
    +'<button class="del-btn" id="resetDemo" style="min-height:44px;padding:10px 18px">Reset demo data</button></p></div>'
-   +'<div class="callout"><b>Security note:</b> this dashboard has no login because frontend-only authentication is not secure — anyone with the file could bypass it. Before production, put the admin behind secure server-side authentication with role-based authorization, a real database, cloud image storage and server-side click tracking. Automated imports must use officially authorized Fiverr APIs or approved feeds only — never scraping.</div>';
+   +'<div class="callout"><b>Security note:</b> the admin password is a frontend demo gate — its hash lives in this browser, so it protects against casual access on your own device but is not production security. Before production, put the admin behind secure server-side authentication with role-based authorization, a real database, cloud image storage and server-side click tracking. Automated imports must use officially authorized Fiverr APIs or approved feeds only — never scraping.</div>';
 }
 function confirmDialog(title,message,confirmLabel,onConfirm){
   document.getElementById("modalTitle").textContent=title;
@@ -1202,6 +1597,13 @@ function confirmDialog(title,message,confirmLabel,onConfirm){
   document.getElementById("confirmYes").addEventListener("click",function(){closeModal();onConfirm();});
 }
 function bindAdmin(){
+  if(pendingRecovery||!isAdminUnlocked()){bindAdminGate();return;}
+  var lock=document.getElementById("adminLock");
+  if(lock)lock.addEventListener("click",function(){
+    setAdminUnlocked(false);gateView=null;recoveryVerified=false;
+    toast("Dashboard locked");
+    route();
+  });
   if(adminSection==="manage"){
     var search=document.getElementById("adminSearch");
     search.addEventListener("input",function(){adminQuery=search.value.trim();renderAdminRows();});
@@ -1322,6 +1724,52 @@ function bindCategories(){
         logActivity("Deleted category: "+c.name);route();toast("Category deleted");});});});
 }
 function bindSettings(){
+  bindPwToggles(document);
+  document.getElementById("changePwForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var current=document.getElementById("currentPassword").value,
+        next=document.getElementById("newPassword").value,
+        confirm=document.getElementById("confirmPassword").value,
+        box=document.getElementById("changePwMsg");
+    function fail(msg){box.innerHTML='<div class="form-error" role="alert">'+esc(msg)+'</div>';}
+    box.innerHTML="";
+    if(next.length<8){fail("New password must be at least 8 characters.");return;}
+    if(next!==confirm){fail("The new passwords do not match. Please type them again.");return;}
+    if(next===current){fail("Choose a new password that is different from the current one.");return;}
+    verifyAdminPassword(current).then(function(ok){
+      if(!ok){fail("Current password is incorrect — the password was not changed.");return;}
+      return saveAdminPassword(next).then(function(){
+        document.getElementById("currentPassword").value="";
+        document.getElementById("newPassword").value="";
+        document.getElementById("confirmPassword").value="";
+        box.innerHTML='<div class="form-success" role="status" style="margin:0 0 18px">Admin password changed. Use the new password next time you unlock the dashboard.</div>';
+        logActivity("Admin password changed");
+        toast("Admin password changed");
+      });
+    }).catch(function(){
+      fail("Could not change the password in this browser. Please try again over HTTPS.");
+    });
+  });
+  document.getElementById("regenRecovery").addEventListener("click",function(){
+    confirmDialog("Regenerate recovery code?",
+      "A new recovery code will be shown once, and your previous recovery code will stop working. Save the new code somewhere safe.",
+      "Regenerate code",function(){
+        regenerateRecoveryCode().then(function(code){
+          pendingRecovery=code;
+          logActivity("Admin recovery code regenerated");
+          route();
+        }).catch(function(){toast("Could not regenerate the recovery code in this browser");});
+      });});
+  document.getElementById("removePassword").addEventListener("click",function(){
+    confirmDialog("Remove admin password?",
+      "The stored password hash will be cleared from this browser and the dashboard will lock. Next time you open the Admin Panel you will be asked to set a new password.",
+      "Remove password",function(){
+        try{localStorage.removeItem(ADMIN_PW_KEY);}catch(e){}
+        setAdminUnlocked(false);
+        logActivity("Admin password removed");
+        toast("Admin password removed");
+        route();
+      });});
   document.getElementById("settingsForm").addEventListener("submit",function(e){
     e.preventDefault();
     var brand=document.getElementById("setBrand").value.trim(),
@@ -1337,8 +1785,9 @@ function bindSettings(){
     a.download="findfreelancer-catalog.json";document.body.appendChild(a);a.click();a.remove();
     toast("Catalog JSON downloaded");});
   document.getElementById("resetDemo").addEventListener("click",function(){
-    confirmDialog("Reset demo data?","Listings, categories, clicks, activity and settings in this browser return to the original sample data.","Reset demo data",function(){
-      try{localStorage.removeItem(STORE_KEY);}catch(e){}
+    confirmDialog("Reset demo data?","Listings, categories, clicks, activity and settings in this browser return to the original sample data, and the admin password is cleared back to first-run setup.","Reset demo data",function(){
+      try{localStorage.removeItem(STORE_KEY);localStorage.removeItem(ADMIN_PW_KEY);}catch(e){}
+      setAdminUnlocked(false);
       toast("Demo data reset — reloading…");
       setTimeout(function(){location.hash="#/admin";location.reload();},600);});});
 }
@@ -1356,7 +1805,7 @@ function viewSetup(){
    +'<div class="callout"><b>Compliance:</b> only list gigs you have permission to promote through the Fiverr Affiliates program, keep ratings and prices accurate, and never scrape Fiverr. Automated imports are only acceptable through officially authorized Fiverr APIs or approved data feeds.</div>'
    +'<h2>3 · Colors and typography</h2><p>All brand colors are CSS variables at the top of the stylesheet (<code>--indigo</code>, <code>--violet</code>, <code>--mint</code> and supporting tones). Change them in one place to re-skin the whole site. The typeface is Manrope, loaded from Google Fonts.</p>'
    +'<h2>4 · Backend required before production launch</h2><p>This deliverable is a complete frontend. The following need a server and database, and are intentionally not faked here:</p>'
-   +'<ul><li><b>Secure admin login</b> — authentication, sessions and role-based access for the dashboard.</li>'
+   +'<ul><li><b>Secure admin login</b> — the demo dashboard now has a password gate (owner-set password, SHA-256 hash in the browser, session unlock, change/remove in Settings), but that is only a frontend lock against casual access on the owner’s device. Production still needs server-side authentication, sessions and role-based access.</li>'
    +'<li><b>Listing database</b> — create, edit and delete services and categories, with the admin preview in this demo as the interface blueprint.</li>'
    +'<li><b>Image uploads &amp; storage</b> — service thumbnails hosted on your own storage/CDN, with resizing.</li>'
    +'<li><b>Affiliate link management</b> — store and validate each gig\'s affiliate URL; check links periodically for dead gigs.</li>'
@@ -1372,9 +1821,10 @@ function viewSetup(){
    +'<li><b>Add listings:</b> Admin → Add New Service, or edit the <code>LISTINGS</code> array in code. Demo changes persist in localStorage.</li>'
    +'<li><b>Configure affiliate URLs:</b> set each listing\'s <code>affiliateUrl</code> field (admin form or code). Invalid or empty URLs disable the button with a clear message; links are never fabricated.</li>'
    +'<li><b>Manage categories:</b> Admin → Categories (add, rename, delete when empty).</li>'
-   +'<li><b>Reset demo data:</b> Admin → Settings → Reset demo data restores the original sample catalog.</li>'
+   +'<li><b>Admin password &amp; recovery:</b> the first visit to Admin asks you to set a password (minimum 8 characters; tip: use the same strong password you saved for this project) and shows a one-time recovery code — save it somewhere safe. After that, each new browser session asks for the password before showing the dashboard; “Forgot password?” on the login screen resets it with the recovery code and issues a new one. Change the password, regenerate the recovery code, or remove the password in Admin → Settings; use Lock dashboard in the admin navigation to lock it again. Only SHA-256 hashes are kept in this browser; email-based reset arrives with the backend phase.</li>'
+   +'<li><b>Reset demo data:</b> Admin → Settings → Reset demo data restores the original sample catalog and clears the admin password back to first-run setup.</li>'
    +'<li><b>Social links:</b> paste profile URLs into <code>CONFIG.social</code>; until then the footer buttons explain they are not configured.</li></ul>'
-   +'<h2>6 · QA report (honest summary)</h2><p>Checked during the build: homepage, explore, detail, blog, legal, contact and admin views render at desktop and mobile widths with no horizontal overflow and no console errors; search and combined filters, sorting, empty state, compare tray, favorites, category navigation and mobile menu were exercised in a live browser audit. Admin create/edit/delete, category management, featured/trending toggles, image-upload preview, localStorage persistence and click tracking are implemented and code-reviewed; the mailto handoff, clipboard copy and the outbound Fiverr navigation depend on the visitor\'s device and the live network, so they cannot be fully verified inside the sandboxed preview — test them once on the production domain. Affiliate destinations in the demo point to Fiverr\'s homepage as placeholders, not real gig links.</p>'
+   +'<h2>6 · QA report (honest summary)</h2><p>Checked during the build: homepage, explore, detail, blog, FAQ, legal, contact, 404 and admin views render at desktop and mobile widths with no horizontal overflow and no console errors; search and combined filters, sorting, empty state, compare tray, favorites, category navigation and mobile menu were exercised in a live browser audit. Admin create/edit/delete, category management, featured/trending toggles, image-upload preview, localStorage persistence and click tracking are implemented and code-reviewed; the mailto handoff, clipboard copy and the outbound Fiverr navigation depend on the visitor\'s device and the live network, so they cannot be fully verified inside the sandboxed preview — test them once on the production domain. Affiliate destinations in the demo point to Fiverr\'s homepage as placeholders, not real gig links.</p>'
    +'<h2>7 · Production deployment preparation</h2><ul><li>Move listings, categories, clicks and settings from localStorage to a database behind secure admin authentication with role-based authorization.</li><li>Host uploaded images in cloud storage with resizing and CDN delivery.</li><li>Record affiliate clicks server-side with attribution and privacy compliance; connect real analytics.</li><li>Replace the demo catalog with verified listings and approved affiliate URLs; remove demo labels and the demo strip.</li><li>Set the canonical URL, sitemap and per-listing meta/structured data; add a contact-form mail service with spam protection.</li><li>Use only officially authorized Fiverr APIs or approved data feeds for any automation — never scraping.</li></ul>'
    +'<h2>8 · Launch checklist</h2><ul><li>Final brand name and logo in place; demo strip removed.</li><li>Every listing verified: real gig, correct affiliate link, accurate price and rating.</li><li>Affiliate disclosure visible wherever affiliate links appear.</li><li>Contact email tested end to end.</li><li>Mobile check: search, filters, compare and detail pages on a real phone.</li></ul>'
    +'<p style="margin-top:20px"><a class="btn btn-primary" href="#/admin">Open the admin preview</a> <a class="btn btn-ghost" href="#/explore">Browse the demo catalog</a></p>');
@@ -1383,7 +1833,7 @@ function viewSetup(){
 /* ---------- Router ---------- */
 var TITLES={home:"Discover Freelance Services on Fiverr",explore:"Explore Services",blog:"Guides & Blog",
  about:"About Us",contact:"Contact Us",privacy:"Privacy Policy",terms:"Terms of Use",
- disclosure:"Affiliate Disclosure",admin:"Admin Dashboard",setup:"Setup & Launch Guide"};
+ disclosure:"Affiliate Disclosure",faq:"Frequently Asked Questions",admin:"Admin Dashboard",setup:"Setup & Launch Guide",notfound:"Page Not Found"};
 function route(){
   var hash=location.hash.replace(/^#/,"")||"/";
   var parts=hash.split("?"),path=parts[0],params=new URLSearchParams(parts[1]||"");
@@ -1397,6 +1847,7 @@ function route(){
   else if(path.indexOf("/guide/")===0){name="blog";var gid=path.split("/")[2];html=viewGuide(gid);
     var g=GUIDES.filter(function(x){return x.id===gid;})[0];
     document.title=(g?g.title:"Guide")+" — "+CONFIG.brandName;}
+  else if(path==="/faq"){name="faq";html=viewFaq();}
   else if(path==="/about"){name="about";html=viewAbout();}
   else if(path==="/contact"){name="contact";html=viewContact();bind=bindContact;}
   else if(path==="/privacy"){name="privacy";html=viewPrivacy();}
@@ -1404,12 +1855,14 @@ function route(){
   else if(path==="/disclosure"){name="disclosure";html=viewDisclosure();}
   else if(path==="/admin"){name="admin";html=viewAdmin(params);bind=bindAdmin;}
   else if(path==="/setup"){name="setup";html=viewSetup();}
-  else{name="home";html=viewHome();bind=bindHome;}
+  else{name="notfound";html=viewNotFound();}
   app.innerHTML=html;
   if(TITLES[name]&&path.indexOf("/service/")!==0&&path.indexOf("/guide/")!==0)
     document.title=CONFIG.brandName+" — "+TITLES[name];
   document.querySelectorAll("#navLinks a").forEach(function(a){
-    a.classList.toggle("on",a.getAttribute("data-route")===name);});
+    var on=a.getAttribute("data-route")===name;
+    a.classList.toggle("on",on);
+    if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   document.getElementById("mobileMenu").classList.remove("open");
   document.getElementById("menuBtn").setAttribute("aria-expanded","false");
   window.scrollTo(0,0);
