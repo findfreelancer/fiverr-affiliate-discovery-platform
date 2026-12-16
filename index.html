@@ -119,6 +119,24 @@ img,svg{display:block;max-width:100%}
 .hv-title{font-weight:800;color:var(--indigo);font-size:15px;line-height:1.35;margin-top:11px}
 .hv-meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13.5px;color:var(--muted)}
 .hv-meta b{color:var(--indigo);font-size:16px}
+.hv-glow{position:absolute;inset:8% 4% 0 8%;background:radial-gradient(closest-side,rgba(118,87,246,.35),rgba(53,214,176,.14) 55%,transparent 72%);filter:blur(6px);border-radius:50%;animation:hvGlow 7s ease-in-out infinite}
+.hv-1{--rot:-3deg;animation:hvFloat 6s ease-in-out infinite}
+.hv-2{--rot:2.5deg;animation:hvFloat 7.5s ease-in-out .8s infinite}
+.hv-p1{animation:hvFloat 5.5s ease-in-out .4s infinite}
+.hv-p2{animation:hvFloat 6.5s ease-in-out 1.1s infinite}
+.hv-card{border:1px solid rgba(255,255,255,.65)}
+.hv-fallback-thumb{height:104px;border-radius:13px;display:grid;place-items:center;color:#fff}
+.hv-fallback-thumb svg{width:44px;height:44px;opacity:.95}
+.hv-fb-1{background:linear-gradient(135deg,#7657F6,#4B2FBF)}
+.hv-fb-2{background:linear-gradient(135deg,#35D6B0,#128C74)}
+@keyframes hvFloat{0%,100%{transform:translateY(0) rotate(var(--rot,0deg))}50%{transform:translateY(-9px) rotate(var(--rot,0deg))}}
+@keyframes hvGlow{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+@keyframes heroIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.hero-copy>*{animation:heroIn .7s ease both}
+.hero-copy>*:nth-child(2){animation-delay:.08s}
+.hero-copy>*:nth-child(3){animation-delay:.16s}
+.hero-copy>*:nth-child(4){animation-delay:.24s}
+@media (prefers-reduced-motion: reduce){.hv-1,.hv-2,.hv-p1,.hv-p2,.hv-glow,.hero-copy>*{animation:none}}
 .star{color:var(--warning);font-weight:800}
 /* ---------- Categories ---------- */
 .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -741,12 +759,12 @@ function viewHome(){
    +'<div class="popular"><span>Popular:</span>'+["Logo Design","Website Development","Video Editing","SEO Services","AI Automation","Social Media Design"].map(function(t){return '<button class="chip" data-popular="'+t+'">'+t+'</button>';}).join("")+'</div>'
    +'<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn btn-mint" href="#/explore">Explore Services</a><button class="btn" id="browseCats" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.35)">Browse Categories</button></div>'
    +'<div class="hero-stats"><div><b>12</b><span>service categories</span></div><div><b>'+LISTINGS.length+'</b><span>curated listings</span></div><div><b>3</b><span>services side-by-side compare</span></div></div>'
-   +'</div><div class="hero-visual" aria-hidden="true">'
+   +'</div><div class="hero-visual" aria-hidden="true"><div class="hv-glow"></div>'
    +(h1&&h2
      ?'<div class="hv-card hv-1"><div class="thumb">'+thumb(h1)+'</div><div class="hv-title">'+esc(h1.title)+'</div><div class="hv-meta"><span><span class="star">★</span> '+h1.rating.toFixed(1)+' ('+fmt(h1.reviews)+')</span><span>From <b>$'+h1.price+'</b></span></div></div>'
       +'<div class="hv-card hv-2"><div class="thumb">'+thumb(h2)+'</div><div class="hv-title">'+esc(h2.title)+'</div><div class="hv-meta"><span><span class="star">★</span> '+h2.rating.toFixed(1)+' ('+fmt(h2.reviews)+')</span><span>From <b>$'+h2.price+'</b></span></div></div>'
-     :'<div class="hv-card hv-1"><div class="hv-title">Logo & Branding</div><div class="hv-meta"><span>Logos, brand identity, guidelines</span></div></div>'
-      +'<div class="hv-card hv-2"><div class="hv-title">AI Automation</div><div class="hv-meta"><span>Chatbots, workflows, AI tools</span></div></div>')
+     :'<div class="hv-card hv-1"><div class="hv-fallback-thumb hv-fb-1">'+icon("palette",44,1.6)+'</div><div class="hv-title">Logo & Branding</div><div class="hv-meta"><span>Logos, brand identity, guidelines</span></div></div>'
+      +'<div class="hv-card hv-2"><div class="hv-fallback-thumb hv-fb-2">'+icon("spark",44,1.6)+'</div><div class="hv-title">AI Automation</div><div class="hv-meta"><span>Chatbots, workflows, AI tools</span></div></div>')
    +'<div class="hv-pill hv-p1">'+icon("shield",17,2.2)+' Curated picks <small>not endless listings</small></div>'
    +'<div class="hv-pill hv-p2">'+icon("zap",17,2.2)+' Compare in minutes</div>'
    +'</div></div></section>';
