@@ -16,7 +16,7 @@
 <title>FindFreelancer — Discover Freelance Services on Fiverr</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    FINDFREELANCER (findfreelancer.com) — DESIGN TOKENS
@@ -31,7 +31,7 @@
   --white:#fff; --radius:18px; --radius-sm:12px;
   --shadow:0 1px 2px rgba(34,36,79,.05),0 10px 30px -12px rgba(34,36,79,.14);
   --shadow-lg:0 2px 4px rgba(34,36,79,.06),0 24px 48px -16px rgba(34,36,79,.24);
-  --wrap:1200px;
+  --wrap:none;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -43,7 +43,7 @@ a:hover{color:var(--violet-hover)}
 button{font:inherit;cursor:pointer}
 img,svg{display:block;max-width:100%}
 :focus-visible{outline:3px solid rgba(118,87,246,.45);outline-offset:2px;border-radius:6px}
-.wrap{max-width:none;width:100%;margin:0 auto;padding:0 40px}
+.wrap{width:100%;max-width:none;margin:0 auto;padding:0 40px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid transparent;font-weight:700;font-size:15px;transition:background .18s,transform .18s,border-color .18s,color .18s;white-space:nowrap}
 .btn:active{transform:translateY(1px)}
 .btn-primary{background:var(--violet);color:#fff}
@@ -91,31 +91,32 @@ img,svg{display:block;max-width:100%}
 .mobile-menu a:last-child{border-bottom:0}
 /* ---------- Hero ---------- */
 .hero{background:radial-gradient(900px 480px at 85% -10%,rgba(118,87,246,.55),transparent 60%),radial-gradient(700px 420px at -10% 110%,rgba(53,214,176,.35),transparent 60%),linear-gradient(150deg,#191B3E,var(--indigo) 55%,#2B2D63);color:#fff;overflow:hidden}
-.hero-in{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;padding:76px 20px 84px;align-items:center}
+.hero-in{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;padding:72px 0 56px;align-items:center}
 .hero h1{color:#fff;font-size:clamp(36px,5.2vw,58px);font-weight:800}
-.hero h1 em{font-family:"Fraunces",serif;font-style:normal;font-weight:600;color:var(--mint)}
+.hero h1 em{font-style:normal;font-weight:800;color:var(--mint)}
 .hero-sub{margin-top:18px;font-size:17.5px;color:#C9CBE8;max-width:540px}
 .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border:1px solid rgba(255,255,255,.25);border-radius:999px;font-size:13px;font-weight:700;color:#E4E5FF;background:rgba(255,255,255,.07);margin-bottom:22px}
 .hero-badge i{width:8px;height:8px;border-radius:50%;background:var(--mint);flex:none}
 .searchbar{margin-top:30px;display:flex;gap:8px;background:#fff;border-radius:999px;padding:6px;box-shadow:var(--shadow-lg);max-width:600px}
 .searchbar .field{flex:1;display:flex;align-items:center;gap:10px;padding-left:16px;min-width:0;color:var(--muted)}
 .searchbar input{flex:1;min-width:0;border:0;outline:0;appearance:none;-webkit-appearance:none;box-shadow:none;font:inherit;font-size:16px;color:var(--ink);background:transparent;min-height:44px}
-.searchbar select{border:0;border-left:1px solid var(--border);background:transparent;font:inherit;font-weight:600;color:var(--indigo);padding:0 8px;max-width:150px;min-height:44px}
+.searchbar select{border:0;border-left:1px solid #EDEEF6;background:transparent;font:inherit;font-weight:600;color:var(--indigo);padding:0 8px;max-width:150px;min-height:44px}
 .popular{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px;color:#B9BBE0}
 .popular .chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff}
 .popular .chip:hover{background:rgba(255,255,255,.18);color:#fff}
-.hero-stats{display:flex;gap:34px;margin-top:38px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:28px;margin-top:38px;flex-wrap:wrap}
+.hero-stats>div{min-width:118px}
 .hero-stats b{display:block;font-size:24px;color:#fff;letter-spacing:-.02em}
-.hero-stats span{font-size:13px;color:#B9BBE0}
-.hero-visual{position:relative;min-height:420px;max-width:100%}
+.hero-stats span{font-size:13px;color:#C9CBE8}
+.hero-visual{position:relative;min-height:400px;max-width:100%}
 .hv-card{position:absolute;background:#fff;color:var(--ink);border-radius:20px;box-shadow:var(--shadow-lg);padding:14px;width:300px;max-width:calc(100% - 16px)}
 .hv-card .thumb{border-radius:13px;overflow:hidden}
-.hv-1{top:0;left:6%;transform:rotate(-3deg);z-index:2}
-.hv-2{bottom:6px;right:8px;transform:rotate(2.5deg);width:272px}
+.hv-1{top:12px;left:12%;transform:rotate(-3deg);z-index:2}
+.hv-2{bottom:34px;right:12%;transform:rotate(2.5deg);width:272px}
 .hv-pill{position:absolute;z-index:3;background:#fff;color:var(--indigo);border-radius:999px;box-shadow:var(--shadow-lg);padding:9px 16px;font-weight:800;font-size:13.5px;display:flex;gap:8px;align-items:center;max-width:calc(100% - 16px)}
 .hv-pill small{color:var(--muted);font-weight:600}
 .hv-p1{top:-16px;right:4%}
-.hv-p2{bottom:-16px;left:16%}
+.hv-p2{bottom:118px;left:4%}
 .hv-title{font-weight:800;color:var(--indigo);font-size:15px;line-height:1.35;margin-top:11px}
 .hv-meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13.5px;color:var(--muted)}
 .hv-meta b{color:var(--indigo);font-size:16px}
@@ -140,12 +141,12 @@ img,svg{display:block;max-width:100%}
 .star{color:var(--warning);font-weight:800}
 /* ---------- Categories ---------- */
 .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.cat-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:22px;text-align:left;transition:.18s;width:100%}
+.cat-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:22px;text-align:left;transition:.18s;width:100%;display:flex;flex-direction:column}
 .cat-card:hover{border-color:#CFC6FF;box-shadow:var(--shadow);transform:translateY(-3px)}
 .cat-ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px}
 .cat-card h3{font-size:16.5px}
 .cat-card p{color:var(--muted);font-size:13.5px;margin-top:5px}
-.cat-card .go{margin-top:13px;font-weight:800;font-size:13.5px;color:var(--violet);display:inline-flex;gap:6px;align-items:center}
+.cat-card .go{margin-top:auto;padding-top:13px;font-weight:800;font-size:13.5px;color:var(--violet);display:inline-flex;gap:6px;align-items:center}
 /* ---------- Service cards ---------- */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .grid-3{grid-template-columns:repeat(3,1fr)}
@@ -176,7 +177,7 @@ img,svg{display:block;max-width:100%}
 .trend-row{display:grid;grid-template-columns:64px 92px 1fr auto auto;gap:18px;align-items:center;padding:16px 22px;border-bottom:1px solid var(--border)}
 .trend-row:last-child{border-bottom:0}
 .trend-row:hover{background:#FBFBFF}
-.trend-num{font-family:"Fraunces",serif;font-size:34px;color:var(--violet);text-align:center}
+.trend-num{font-size:34px;font-weight:800;color:var(--violet);text-align:center}
 .trend-thumb{border-radius:12px;overflow:hidden;aspect-ratio:16/10}
 .trend-thumb svg{width:100%;height:100%}
 .trend-row h3{font-size:16px}
@@ -193,19 +194,19 @@ img,svg{display:block;max-width:100%}
 @media(max-width:1020px){.steps{grid-template-columns:1fr 1fr}}
 .step{background:var(--indigo);color:#D9DAF2;border-radius:22px;padding:28px;position:relative;overflow:hidden}
 .step::after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(53,214,176,.35),transparent 70%);right:-60px;top:-60px}
-.step b.num{font-family:"Fraunces",serif;font-size:44px;color:var(--mint);display:block}
+.step b.num{font-size:44px;font-weight:800;color:var(--mint);display:block}
 .step h3{color:#fff;font-size:19px;margin:10px 0 8px}
 .step p{font-size:14.5px;position:relative;z-index:1}
-.cta{background:linear-gradient(135deg,var(--violet),#4B2FD6);border-radius:28px;padding:54px 44px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;position:relative;overflow:hidden}
+.cta{background:linear-gradient(135deg,var(--violet),#4B2FD6);border-radius:28px;padding:54px 44px;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:22px;position:relative;overflow:hidden}
 .cta::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(53,214,176,.45),transparent 70%);right:-90px;bottom:-170px}
-.cta h2{color:#fff;font-size:clamp(25px,3.4vw,36px);max-width:560px}
-.cta p{color:#DDD6FF;margin-top:10px;max-width:540px}
+.cta h2{color:#fff;font-size:clamp(25px,3.4vw,36px);max-width:720px;margin:0 auto}
+.cta p{color:#DDD6FF;margin:10px auto 0;max-width:600px}
 .cta .btn{position:relative;z-index:1}
 /* ---------- Explore ---------- */
 .page-head{padding:52px 0 8px}
 .page-head h1{font-size:clamp(30px,4.4vw,44px)}
 .page-head p{color:var(--muted);margin-top:10px;max-width:640px;font-size:16.5px}
-.explore{display:grid;grid-template-columns:272px 1fr;gap:26px;padding:30px 0 80px;align-items:start}
+.explore{display:grid;grid-template-columns:272px 1fr;gap:26px;padding:30px 0 48px;align-items:start}
 .filters{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:22px;position:sticky;top:88px}
 .filters h3{font-size:15px;margin:20px 0 11px}
 .filters h3:first-child{margin-top:0}
@@ -221,7 +222,8 @@ input[type=range]{width:100%;accent-color:var(--violet);min-height:36px}
 .results-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap}
 .results-bar .count{font-weight:800;color:var(--indigo)}
 .results-bar select,.select{font:inherit;font-weight:600;color:var(--indigo);border:1px solid var(--border);background:var(--white);border-radius:999px;padding:0 14px;min-height:44px}
-.empty{background:var(--white);border:1.5px dashed #C9CBE0;border-radius:22px;padding:56px 28px;text-align:center}
+.empty{background:var(--white);border:1.5px dashed #C9CBE0;border-radius:22px;padding:36px 28px;text-align:center}
+.empty .empty-ico{width:48px;height:48px;border-radius:14px;background:var(--light-violet);color:var(--violet-hover);display:grid;place-items:center;margin:0 auto 14px}
 .empty h3{font-size:20px;margin-bottom:8px}
 .filter-toggle{display:none}
 /* ---------- Detail ---------- */
@@ -296,8 +298,8 @@ tr:last-child td{border-bottom:0}
 .del-btn{min-height:38px;padding:6px 13px;border-radius:999px;border:1px solid var(--border);background:var(--white);font-weight:700;font-size:13px;color:var(--error)}
 .del-btn.confirm{background:var(--error);color:#fff;border-color:var(--error)}
 /* ---------- Compare / toast / modal ---------- */
-.compare-bar{position:fixed;left:50%;transform:translate(-50%,220%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;background:var(--indigo);color:#fff;border-radius:999px;box-shadow:var(--shadow-lg);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;padding:9px 9px 9px 20px;transition:transform .3s;width:max-content;max-width:calc(100vw - 28px)}
-.compare-bar.show{transform:translate(-50%,0)}
+.compare-bar{position:fixed;left:50%;transform:translate(-50%,220%);visibility:hidden;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;background:var(--indigo);color:#fff;border-radius:999px;box-shadow:var(--shadow-lg);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;padding:9px 9px 9px 20px;transition:transform .3s;width:max-content;max-width:calc(100vw - 28px)}
+.compare-bar.show{transform:translate(-50%,0);visibility:visible}
 .compare-bar b{font-size:14.5px;white-space:nowrap}
 .modal-back{position:fixed;inset:0;background:rgba(17,24,39,.55);backdrop-filter:blur(4px);z-index:80;display:none;place-items:center;padding:18px}
 .modal-back.open{display:grid}
@@ -310,7 +312,7 @@ tr:last-child td{border-bottom:0}
 .toast.show{transform:translate(-50%,0);visibility:visible;opacity:1}
 /* ---------- Footer ---------- */
 footer{background:var(--indigo);color:#B9BBE0;margin-top:0}
-.foot-grid{display:grid;grid-template-columns:1.4fr .75fr 1.35fr .8fr .8fr;gap:34px;padding:64px 20px 44px}
+.foot-grid{display:grid;grid-template-columns:1.35fr .8fr 1.5fr .8fr .8fr;gap:34px;padding:64px 40px 44px}
 .social-row{display:flex;gap:9px;margin-top:18px}
 .social-row button{width:42px;height:42px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.07);color:#fff;font-weight:800;font-size:13px}
 .social-row button:hover{background:var(--violet)}
@@ -319,7 +321,7 @@ footer h4{color:#fff;font-size:15px;margin-bottom:16px}
 footer a{display:flex;align-items:center;min-height:38px;color:#B9BBE0;font-size:14.5px}
 footer a:hover{color:var(--mint)}
 .foot-brand{color:#fff;font-weight:800;font-size:19px;display:flex;gap:11px;align-items:center;margin-bottom:14px}
-.foot-bottom{border-top:1px solid rgba(255,255,255,.13);padding:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;max-width:var(--wrap);margin:0 auto}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.13);padding:20px 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;max-width:var(--wrap);margin:0 auto}
 .skip-link{position:absolute;left:16px;top:-60px;z-index:100;background:var(--indigo);color:#fff;font-weight:800;padding:11px 18px;border-radius:999px;transition:top .18s}
 .skip-link:focus{top:12px;color:#fff}
 .faq-wrap{max-width:820px;margin:0 auto;padding-bottom:80px}
@@ -336,6 +338,31 @@ footer a:hover{color:var(--mint)}
 .faq-item .faq-a p{margin-bottom:10px}
 .faq-item .faq-a p:last-child{margin-bottom:0}
 .foot-cats{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.social-row a{width:42px;height:42px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.07);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;min-height:42px}
+.social-row a:hover{background:var(--violet);color:#fff}
+.blog-grid-4{grid-template-columns:repeat(4,1fr)}
+.blog-card-cta{background:linear-gradient(135deg,var(--indigo),#2B2D63);border-color:transparent;color:#D9DAF2;justify-content:center}
+.blog-card-cta h3{color:#fff}
+.blog-card-cta p{color:#C9CBE8}
+.why-check{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-top:26px}
+.why-check h3{font-size:16px;margin-bottom:12px}
+.why-check ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.why-check li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#3D4657}
+.why-check svg{flex:none;margin-top:2px;color:var(--success)}
+.step .ex{margin-top:14px;font-size:13.5px;color:#B9BBE0;border-top:1px solid rgba(255,255,255,.16);padding-top:12px}
+.faq-home{display:grid;grid-template-columns:1.6fr 1fr;gap:26px;align-items:start}
+.faq-side{background:var(--indigo);color:#D9DAF2;border-radius:22px;padding:26px;position:sticky;top:88px}
+.faq-side h3{color:#fff;font-size:20px;margin-bottom:10px}
+.faq-side p{font-size:14.5px;margin-bottom:18px}
+.results-head{font-size:22px;margin-bottom:14px}
+.crumbs-guide{max-width:760px;margin:0 auto}
+.mini-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}
+.mini-step{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.mini-step b.num{font-size:26px;font-weight:800;color:var(--violet);display:block}
+.mini-step h3{font-size:16px;margin:8px 0 6px}
+.mini-step p{color:var(--muted);font-size:14px}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+@media(max-width:1020px){.blog-grid-4{grid-template-columns:1fr 1fr}.faq-home{grid-template-columns:1fr}.faq-side{position:static}.mini-steps{grid-template-columns:1fr}}
 .mobile-menu .mm-label{display:block;padding:14px 6px 4px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 /* ---------- Admin dashboard ---------- */
 .admin{display:grid;grid-template-columns:260px 1fr;gap:26px;padding:30px 0 80px;align-items:start}
@@ -425,7 +452,7 @@ body.admin-mode header.nav,body.admin-mode footer,body.admin-mode .compare-bar,b
   .menu-btn{display:grid}
   .grid{grid-template-columns:repeat(3,1fr)}
   .cat-grid{grid-template-columns:repeat(3,1fr)}
-  .hero-in{grid-template-columns:1fr;padding:56px 20px 64px}
+  .hero-in{grid-template-columns:1fr;padding:52px 0 48px}
   .hero-visual{min-height:380px;width:100%;max-width:520px}
   .explore{grid-template-columns:1fr}
   .filters{position:static;display:none}
@@ -440,7 +467,7 @@ body.admin-mode header.nav,body.admin-mode footer,body.admin-mode .compare-bar,b
 @media(max-width:760px){
   .nav-links,.nav-cta{display:none}
   .menu-btn{display:grid}
-  .grid,.grid-3,.blog-grid{grid-template-columns:1fr 1fr}
+  .grid,.grid-3,.blog-grid,.blog-grid-4{grid-template-columns:1fr 1fr}
   .cat-grid{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr}
   .section{padding:52px 0}
@@ -469,11 +496,11 @@ body.admin-mode header.nav,body.admin-mode footer,body.admin-mode .compare-bar,b
   .logo-mark{width:34px;height:34px}
   .nav-actions{gap:7px}
   .nav-actions .icon-btn{width:40px;height:40px}
-  .grid,.grid-3,.blog-grid{grid-template-columns:1fr}
+  .grid,.grid-3,.blog-grid,.blog-grid-4{grid-template-columns:1fr}
   .cat-grid{grid-template-columns:1fr 1fr}
   .cat-card{padding:17px}
   .hero-stats{gap:22px}
-  .foot-grid{grid-template-columns:1fr;gap:26px;padding:48px 20px 34px}
+  .foot-grid{grid-template-columns:1fr;gap:26px;padding:48px 40px 34px}
   .stat-grid{grid-template-columns:1fr 1fr}
   .modal{padding:20px}
   .compare-bar{gap:8px;padding:8px 8px 8px 15px}
@@ -484,7 +511,7 @@ body.admin-mode header.nav,body.admin-mode footer,body.admin-mode .compare-bar,b
   .logo{font-size:15.5px}
   .logo small{display:none}
   .nav-actions .icon-btn{width:36px;height:36px}
-  .hero-in{padding-left:14px;padding-right:14px}
+  .hero-in{padding-top:44px}.foot-grid,.foot-bottom{padding-left:14px;padding-right:14px}
 }
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
@@ -502,7 +529,7 @@ body.admin-mode header.nav,body.admin-mode footer,body.admin-mode .compare-bar,b
     <nav class="nav-links" aria-label="Main navigation" id="navLinks">
       <a href="#/" data-route="home">Home</a>
       <a href="#/explore" data-route="explore">Explore Services</a>
-      <a href="#/explore" data-route="categories" id="navCats">Categories</a>
+      <a href="#/" data-route="categories" data-scroll="categories" id="navCats">Categories</a>
       <a href="#/blog" data-route="blog">Blog/Guides</a>
       <a href="#/faq" data-route="faq">FAQ</a>
       <a href="#/about" data-route="about">About Us</a>
@@ -510,18 +537,18 @@ body.admin-mode header.nav,body.admin-mode footer,body.admin-mode .compare-bar,b
     </nav>
     <div class="nav-actions">
       <button class="icon-btn" id="navSearch" aria-label="Search services"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
-      <button class="icon-btn" id="navCompare" aria-label="Open comparison"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 3v18M16 3v18M8 7h8M8 17h8"/></svg><span class="count-dot" id="compareCount" hidden>0</span></button>
+      <button class="icon-btn" id="navCompare" aria-label="Compare services" title="Compare services"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M12 6H6m6 0h6M6 6l-2.5 6a3.5 3.5 0 0 0 5 0L6 6zM18 6l-2.5 6a3.5 3.5 0 0 0 5 0L18 6z"/></svg><span class="count-dot" id="compareCount" hidden>0</span></button>
       <a class="btn btn-primary btn-sm nav-cta" href="#/explore">Explore services</a>
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
     <span class="mm-label">Discover</span>
-    <a href="#/">Home</a><a href="#/explore">Explore Services</a><a href="#/explore?filter=featured">Featured picks</a><a href="#/explore?filter=trending">Trending now</a><a href="#/blog">Blog/Guides</a>
+    <a href="#/">Home</a><a href="#/explore">Explore Services</a><a href="#/explore?filter=featured" data-needs-listings>Featured picks</a><a href="#/explore?filter=trending" data-needs-listings>Trending now</a><a href="#/blog">Blog/Guides</a>
     <span class="mm-label">Categories</span>
     <a href="#/explore?cat=logo-branding">Logo &amp; Branding</a><a href="#/explore?cat=web-development">Website Development</a><a href="#/explore?cat=video-editing">Video Editing</a><a href="#/explore?cat=seo">SEO</a><a href="#/explore?cat=ai-services">AI Services</a><a href="#/explore">All categories</a>
     <span class="mm-label">Company &amp; support</span>
-    <a href="#/faq">FAQ</a><a href="#/about">About Us</a><a href="#/contact">Contact</a><a href="#/privacy">Privacy policy</a><a href="#/terms">Terms of use</a><a href="#/disclosure">Affiliate disclosure</a><a href="#/admin">Admin dashboard</a>
+    <a href="#/faq">FAQ</a><a href="#/about">About Us</a><a href="#/contact">Contact</a><a href="#/privacy">Privacy policy</a><a href="#/terms">Terms of use</a><a href="#/disclosure">Affiliate disclosure</a>
   </nav>
 </header>
 <main id="app" tabindex="-1"></main>
@@ -531,14 +558,14 @@ body.admin-mode header.nav,body.admin-mode footer,body.admin-mode .compare-bar,b
       <div class="foot-brand"><span class="logo-mark" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z" fill="#35D6B0" stroke="none"/></svg></span><span data-brand>FindFreelancer</span></div>
       <p style="font-size:14.5px;max-width:320px">An independent discovery platform that helps you find, compare and shortlist freelance services — then book safely on Fiverr.</p>
       <p style="font-size:13px;margin-top:16px">findfreelancer.com</p>
-      <p style="font-size:13px;margin-top:6px">Contact email: hello@findfreelancer.com <span style="opacity:.75">(mailbox to be created with the domain)</span></p>
+      <p style="font-size:13px;margin-top:6px">Contact email: <a href="mailto:hello@findfreelancer.com" style="display:inline;min-height:0;color:var(--mint)">hello@findfreelancer.com</a></p>
       <p style="font-size:13px;margin-top:6px">Not affiliated with or endorsed by Fiverr International Ltd.</p>
-      <div class="social-row" aria-label="Social links"><button data-social="X" aria-label="X (Twitter) profile">X</button><button data-social="Instagram" aria-label="Instagram profile">IG</button><button data-social="LinkedIn" aria-label="LinkedIn profile">in</button><button data-social="YouTube" aria-label="YouTube channel">YT</button></div>
-      <p class="foot-disclosure"><b style="color:#fff">Affiliate disclosure:</b> links to Fiverr on this site may be affiliate links. If you order through one, we may earn a commission at no extra cost to you. <a href="#/disclosure" style="display:inline;min-height:0;color:var(--mint);text-decoration:underline">Read the full disclosure</a>.</p>
+      <div class="social-row" aria-label="Social links"><a href="https://www.youtube.com/@FindFreelancerOfficial" target="_blank" rel="noopener noreferrer" aria-label="FindFreelancer on YouTube">YT</a></div>
+      <p class="foot-disclosure"><b style="color:#fff">Affiliate disclosure: </b>Links to Fiverr on this site may be affiliate links. If you order through one, we may earn a commission at no extra cost to you. <a href="#/disclosure" style="display:inline;min-height:0;color:var(--mint);text-decoration:underline">Affiliate disclosure</a>.</p>
     </div>
-    <nav aria-label="Discover"><h4>Discover</h4><a href="#/explore">Explore services</a><a href="#/explore?filter=featured">Featured picks</a><a href="#/explore?filter=trending">Trending now</a><a href="#/explore?sort=newest">Recently added</a><a href="#/blog">Guides &amp; blog</a><a href="#/faq">FAQ</a></nav>
-    <nav aria-label="Categories"><h4>Categories</h4><div class="foot-cats"><a href="#/explore?cat=logo-branding">Logo &amp; Branding</a><a href="#/explore?cat=graphic-design">Graphic Design</a><a href="#/explore?cat=web-development">Website Development</a><a href="#/explore?cat=wordpress">WordPress</a><a href="#/explore?cat=video-editing">Video Editing</a><a href="#/explore?cat=animation">Animation</a><a href="#/explore?cat=digital-marketing">Digital Marketing</a><a href="#/explore?cat=seo">SEO</a><a href="#/explore?cat=content-writing">Content Writing</a><a href="#/explore?cat=ai-services">AI Services</a><a href="#/explore?cat=social-media">Social Media</a><a href="#/explore?cat=business">Business Services</a></div><a href="#/explore" style="color:var(--mint);font-weight:700">All categories</a></nav>
-    <nav aria-label="Company"><h4>Company</h4><a href="#/about">About us</a><a href="#/faq">FAQ</a><a href="#/contact">Contact us</a><a href="#/admin">Admin dashboard</a><a href="#/setup">Setup &amp; launch guide</a></nav>
+    <nav aria-label="Discover"><h4>Discover</h4><a href="#/explore">Explore services</a><a href="#/explore?filter=featured" data-needs-listings>Featured picks</a><a href="#/explore?filter=trending" data-needs-listings>Trending now</a><a href="#/explore?sort=newest" data-needs-listings>Recently added</a><a href="#/blog">Guides &amp; blog</a><a href="#/faq">FAQ</a></nav>
+    <nav aria-label="Categories"><div class="foot-cats"><div><h4>Categories</h4><a href="#/explore?cat=logo-branding">Logo &amp; Branding</a><a href="#/explore?cat=graphic-design">Graphic Design</a><a href="#/explore?cat=web-development">Website Development</a><a href="#/explore?cat=wordpress">WordPress</a><a href="#/explore?cat=video-editing">Video Editing</a><a href="#/explore?cat=animation">Animation</a></div><div><h4>More categories</h4><a href="#/explore?cat=digital-marketing">Digital Marketing</a><a href="#/explore?cat=seo">SEO</a><a href="#/explore?cat=content-writing">Content Writing</a><a href="#/explore?cat=ai-services">AI Services</a><a href="#/explore?cat=social-media">Social Media</a><a href="#/explore?cat=business">Business Services</a></div></div><a href="#/explore" style="color:var(--mint);font-weight:700">All categories</a></nav>
+    <nav aria-label="Company"><h4>Company</h4><a href="#/about">About us</a><a href="#/faq">FAQ</a><a href="#/contact">Contact us</a></nav>
     <nav aria-label="Legal"><h4>Legal</h4><a href="#/privacy">Privacy policy</a><a href="#/terms">Terms of use</a><a href="#/disclosure">Affiliate disclosure</a><a href="#/faq">Buying FAQ</a></nav>
   </div>
   <div class="foot-bottom"><span>© <span id="year"></span> <span data-brand>FindFreelancer</span>. All rights reserved.</span><span style="display:flex;gap:18px;flex-wrap:wrap"><a href="#/privacy" style="display:inline;min-height:0">Privacy</a><a href="#/terms" style="display:inline;min-height:0">Terms</a><a href="#/disclosure" style="display:inline;min-height:0">Disclosure</a><a href="#/faq" style="display:inline;min-height:0">FAQ</a><a href="#/contact" style="display:inline;min-height:0">Contact</a></span><span>Independent discovery platform — not affiliated with Fiverr.</span></div>
@@ -569,7 +596,7 @@ var CONFIG = {
   domain: "findfreelancer.com",
   contactEmail: "hello@findfreelancer.com",
   tagline: "Discover freelance services, minus the endless scrolling.",
-  social: {X:"", Instagram:"", LinkedIn:"", YouTube:""} /* paste profile URLs at launch */
+  social: {X:"", Instagram:"", LinkedIn:"", YouTube:"https://www.youtube.com/@FindFreelancerOfficial"} /* paste profile URLs at launch */
 };
 
 var CATEGORIES = [
@@ -592,17 +619,17 @@ var CATEGORIES = [
 var LISTINGS=[];
 
 var GUIDES = [
- {id:"hire-freelancer-usa",date:"Dec 16, 2026",cat:"Buying guide",mins:6,title:"How to hire a freelancer in the USA: a small business guide",excerpt:"US small businesses hire freelancers for speed and cost control. Here is how to do it well — briefs, budgets, time zones and red flags.",icon:"brief",body:["For a US small business, hiring a freelancer is often the fastest way to get a logo, a website or a month of social content done without adding payroll. The trade-off is management: you are the project manager now. The businesses that get great results treat the first order like a small test — one clear deliverable, one deadline, one review round — before committing to bigger work.","Budget in dollars and think in packages, not hours. Most Fiverr services are priced per package, so compare what each tier actually includes: number of concepts, revisions, source files and delivery time. A $75 logo package with source files and two revision rounds usually beats a $25 package that charges extra for every file you actually need.","Time zones are the quiet advantage. Many top sellers work while the US sleeps, so a brief sent at 5 p.m. Eastern often has first drafts waiting by morning. Say your deadline in US terms — \"by Friday 9 a.m. Eastern\" — and confirm it in your first message. Red flags to walk away from: sellers who push you off Fiverr to pay elsewhere, vague packages with no deliverable list, and reviews that mention missed deadlines more than once."]},
- {id:"ai-automation-small-business",date:"Dec 16, 2026",cat:"AI Services",mins:6,title:"AI automation for small business: where to start in 2026",excerpt:"Chatbots, lead follow-up and inbox triage — the three automations US small businesses actually see payback from first.",icon:"zap",body:["AI automation pays back fastest where the work is repetitive and the rules are clear. For most US small businesses that means three places: answering the same customer questions on your website, following up new leads within minutes instead of hours, and sorting a busy inbox so quotes and bookings surface first.","A website chatbot trained on your own pages handles pricing, hours, delivery and booking questions around the clock — valuable when half your traffic arrives after 6 p.m. Lead automation is the second win: a new form submission triggers an instant text or email, a calendar link, and a reminder if they do not book. Businesses lose more deals to slow follow-up than to price.","Start with one workflow, measure it for a month, then expand. Brief your freelancer with the exact steps you follow today — screenshots of your current process beat a paragraph of description. Keep a human handoff for complaints and refunds from day one; automation should remove busywork, not judgement."]},
- {id:"local-seo-guide",date:"Dec 15, 2026",cat:"SEO",mins:6,title:"Local SEO: how US businesses get found on Google Maps",excerpt:"Google Business Profile, reviews and location pages — the local SEO basics that bring calls from nearby customers.",icon:"chart",body:["When someone in your city searches \"plumber near me\" or \"best coffee shop downtown\", Google shows a map pack of three businesses before any website. Local SEO is how you become one of those three. It starts with a complete Google Business Profile: correct categories, hours, photos, services and a steady flow of real reviews.","Reviews are the ranking fuel. Ask every happy customer, reply to every review, and never buy fake ones — Google removes them and can suspend the profile. Your website supports the profile with location pages that name the cities and neighborhoods you serve, written for humans first and search engines second.","Hiring help? A local SEO freelancer should audit your profile, fix citation inconsistencies (your name, address and phone listed differently across directories), and set up a simple review-request routine. Ask what they will deliver in the first 30 days; vague promises about \"ranking number one\" are a red flag, while a concrete checklist is a green one."]},
- {id:"video-editing-cost",date:"Dec 15, 2026",cat:"Video",mins:5,title:"Video editing cost: what US creators pay in 2026",excerpt:"Shorts, YouTube videos and ads — realistic editing price ranges and the extras that change the bill.",icon:"video",body:["Short-form editing — Reels, Shorts and TikToks under a minute — typically runs $15 to $50 per video from experienced freelancers, depending on captions, sound design and turnaround. A polished 8–12 minute YouTube video usually sits between $75 and $250, with motion graphics and custom thumbnails pushing toward the top of that range.","What moves the price: raw footage length, number of revision rounds, caption style, and whether the editor also handles your thumbnail and title. Batch deals are where US creators save most — four to eight videos a month with one editor who learns your style beats re-briefing a new seller every week.","Before ordering, send one sample of your raw footage and ask how they would open the first 30 seconds. Editors who talk about hooks and retention before effects are the ones who grow channels. Confirm delivery format, caption files and whether project files are included, so you are never locked out of your own content."]},
- {id:"fiverr-logo-design",date:"Dec 14, 2026",cat:"Logo & Branding",mins:5,title:"Fiverr logo design: how to get a logo you can actually use",excerpt:"Concepts are only half the job. File formats, ownership and trademark basics decide whether your logo works everywhere.",icon:"palette",body:["A logo is only finished when you can use it everywhere: website, invoices, signage, social profiles and print. That means vector source files (AI, EPS or SVG), transparent PNGs, and a black-and-white version. When comparing Fiverr logo gigs, check the package includes these before you look at the price — re-buying source files later costs more than choosing the right tier first.","Ownership matters too. Your order should include full commercial rights to the final design, and the seller should confirm the work is original. If you plan to trademark your brand in the US, keep the order records and source files; a USPTO filing may ask how the mark was created, and clean documentation makes that painless.","Get the most from the concepts round: react to directions, not details. \"The second direction, but bolder type\" moves a project forward; \"make it pop\" does not. Two focused revision rounds with specific feedback beat five rounds of guessing — and a good designer will tell you when a requested tweak would hurt readability at small sizes."]},
- {id:"choose-seller",date:"Dec 12, 2026",cat:"Buying guide",mins:6,title:"How to choose the right Fiverr seller (without wasting money)",excerpt:"Ratings alone do not tell the whole story. Here is the five-minute check experienced buyers run before placing an order.",icon:"pen",body:["A 5.0 rating with twelve reviews and a 4.9 rating with two thousand reviews are very different signals. Volume tells you the seller delivers consistently; the rating tells you how those deliveries land. Start there, then look deeper.","Read the three most recent reviews, not the best ones. Recent reviews show the seller's current workload and communication style. Look for mentions of revisions, deadlines and how problems were handled — that is where quality shows.","Before ordering, send one short message describing your project and ask a specific question. The speed and clarity of the reply predicts the whole experience. If the answer is generic, keep looking. Finally, compare what is actually included in each package: source files, revisions and commercial rights are where cheap gigs quietly become expensive."]},
- {id:"logo-brief",date:"Dec 10, 2026",cat:"Logo & Branding",mins:5,title:"The logo brief that gets you a great first concept",excerpt:"Designers are not mind readers. A one-page brief with these six points saves rounds of revisions.",icon:"palette",body:["Most disappointing logo projects fail at the brief, not the design. Start with what your business does, who it serves, and the three words your brand should feel like — modern and calm is a direction; nice and professional is not.","Share two or three logos you like and, more importantly, say why: the typography, the simplicity, the color. Also name styles to avoid. Designers use your dislikes as much as your likes.","Finish with practical details: where the logo will appear, whether you need a horizontal version, and any colors you must keep or avoid. Send this as one message with your order and the first concepts will land much closer to the mark."]},
- {id:"website-cost",date:"Dec 8, 2026",cat:"Websites",mins:7,title:"What a business website should cost in 2026",excerpt:"From a simple brochure site to a full online store — realistic price ranges and what drives them.",icon:"code",body:["A focused five-page business website from an experienced freelancer typically sits in the low-to-mid hundreds of dollars. That covers design, mobile layout, contact forms and basic SEO setup. Prices below that usually mean a template with your text dropped in — fine for some, limiting for others.","Cost rises with custom functionality: online booking, payments, member areas and integrations each add development and testing time. Content is the other hidden driver — if the seller writes your copy and sources imagery, expect to pay for that work.","Whatever the budget, ask three questions before ordering: Who owns the site and domain? Can I update pages myself? What happens after launch if something breaks? The answers matter more than a small price difference."]},
- {id:"video-retention",date:"Dec 5, 2026",cat:"Video",mins:5,title:"Why viewers click away — and how editors fix it",excerpt:"The first 30 seconds decide your video's fate. Here is what professional editors do differently.",icon:"video",body:["Viewers decide fast. If the opening restates the title slowly or starts with a long intro animation, a large share of your audience is gone before the content begins. Professional editors open on the promise: the result, the question, or the most interesting moment.","Pacing is the second lever. Cuts every few seconds, b-roll that shows what the voice describes, and captions for sound-off viewers all keep attention without feeling frantic.","When hiring an editor, ask to see a video in your niche and check the first 30 seconds and the caption style. If those two things feel right, the rest usually follows."]},
- {id:"seo-audit",date:"Dec 3, 2026",cat:"SEO",mins:6,title:"SEO audits explained: what you are actually paying for",excerpt:"Technical checks, content gaps and keyword maps — a plain-English tour of a proper audit.",icon:"chart",body:["A useful SEO audit answers one question: what is stopping this site from ranking, in order of impact? It checks whether search engines can crawl and index your pages, whether they load fast enough, and whether each page targets a clear search intent.","The valuable part is prioritization. Any tool can list four hundred warnings; a good specialist tells you the five fixes that matter this month and the order to do them in.","Expect a keyword opportunity map as part of the deliverable: topics your competitors rank for that you do not cover yet. If an audit is only a PDF export from a tool with no commentary, you have bought a report, not advice."]},
- {id:"ai-chatbot",date:"Nov 30, 2026",cat:"AI Services",mins:6,title:"AI chatbots for small businesses: a realistic guide",excerpt:"What a website chatbot can genuinely handle today, what it cannot, and how to brief one well.",icon:"spark",body:["A modern support chatbot trained on your own pages and documents handles the repetitive 60–80% of questions well: pricing, opening hours, delivery, returns and booking steps. That frees you for the conversations that actually need a human.","It will not replace judgement. Complaints, refunds and anything sensitive should hand off to you with the conversation history attached. A good setup includes those handoff rules from day one, not as an afterthought.","Brief your seller with your twenty most common customer questions and the correct answers. That single document determines most of the chatbot's quality — far more than the choice of AI model."]}
+ {id:"hire-freelancer-usa",date:"Dec 16, 2026",cat:"Buying guide",mins:2,title:"How to hire a freelancer in the USA: a small business guide",excerpt:"US small businesses hire freelancers for speed and cost control. Here is how to do it well — briefs, budgets, time zones and red flags.",icon:"brief",body:["For a US small business, hiring a freelancer is often the fastest way to get a logo, a website or a month of social content done without adding payroll. The trade-off is management: you are the project manager now. The businesses that get great results treat the first order like a small test — one clear deliverable, one deadline, one review round — before committing to bigger work.","## Budget in packages, not hours","Most Fiverr services are priced per package, so compare what each tier actually includes: number of concepts, revisions, source files and delivery time. A $75 logo package with source files and two revision rounds typically beats a $25 package that charges extra for every file you actually need. Write your ceiling down before you browse, then judge packages against it.","## Write a brief a stranger can execute","A good brief fits on one screen and answers five questions:","- What is the deliverable, exactly (for example: a five-page website, or twelve edited Shorts)?","- Who is it for — your customers, in plain words?","- What does success look like (more calls, more bookings, a cleaner brand)?","- What is the deadline, stated in US time (\"Friday 9 a.m. Eastern\")?","- Which examples do you like, and what do you like about them?","## Use time zones to your advantage","Many experienced sellers work while the US sleeps, so a brief sent at 5 p.m. Eastern often has first drafts waiting by morning. Confirm the deadline and the first check-in point in your opening message, and agree on how revisions will be handled before you pay.","## Red flags to walk away from","- Sellers who push you off Fiverr to pay elsewhere — you lose buyer protection.","- Vague packages with no deliverable list, or prices that change after you message.","- Reviews that mention missed deadlines or poor communication more than once.","- Anyone who guarantees results no one can guarantee, like a number-one Google ranking.","Start small, review honestly, and scale up with the seller who communicates clearly. That sequence — test, review, expand — is how small teams build a reliable bench of freelancers without hiring overhead.","## Your first-week checklist","- Pick one small deliverable with a clear finish line.","- Shortlist two or three sellers and compare total package cost.","- Send the brief, confirm the deadline in US time, and agree on one check-in point.","- Review the first draft against the brief, not against a new idea.","A calm first week sets the tone for everything after. Sellers remember clients who brief clearly and pay promptly, and those clients get faster replies and better slots in busy weeks."]},
+ {id:"ai-automation-small-business",date:"Dec 16, 2026",cat:"AI Services",mins:2,title:"AI automation for small business: where to start in 2026",excerpt:"Chatbots, lead follow-up and inbox triage — the three automations US small businesses actually see payback from first.",icon:"zap",body:["AI automation pays back fastest where the work is repetitive and the rules are clear. For most US small businesses that means three places: answering the same customer questions on your website, following up new leads within minutes instead of hours, and sorting a busy inbox so quotes and bookings surface first.","## Start with the website chatbot","A chatbot trained on your own pages handles pricing, hours, delivery and booking questions around the clock — valuable when much of your traffic arrives after 6 p.m. local time. Keep the scope narrow at first: the twenty questions customers actually ask, answered from your own content, with a clear handoff to you for anything sensitive.","## Automate lead follow-up second","A new form submission should trigger an instant text or email, a calendar link, and a reminder if the lead does not book. Businesses typically lose more deals to slow follow-up than to price, so shaving hours off your first response is usually the highest-return automation you can buy.","## Then triage the inbox","- Auto-label quotes, bookings and invoices so nothing time-sensitive sinks.","- Draft replies to routine questions for your one-tap approval.","- Escalate complaints and refunds to a human immediately, every time.","## How to brief the build","Brief your freelancer with the exact steps you follow today — screenshots of your current process beat a paragraph of description. Start with one workflow, measure it for a month, then expand. Keep a human handoff for complaints and refunds from day one; automation should remove busywork, not judgement.","## What it typically costs to start","A single workflow build — one chatbot or one lead-follow-up sequence — typically sits in the low hundreds of dollars as a one-off project, with optional monthly tuning on top. Price the outcome, not the tool: ask what the automation will do each week, how errors surface, and who fixes them.","## Quick checklist","- List your twenty most repeated customer questions.","- Map today's manual steps on one page before hiring.","- Require a human handoff rule for complaints and refunds.","- Review the first month's transcripts before expanding scope.","## Mistakes that waste the budget","The most common mistake is automating a broken process exactly as it is. If your current follow-up is slow because nobody owns it, a bot that sends the same slow messages faster will not save the deal — fix ownership first, then automate. The second mistake is buying every automation at once; three half-finished workflows help less than one finished workflow that runs every day.","Also budget for the boring parts: connecting your calendar, cleaning your contact list, and writing the message templates. Sellers who ask about these details before quoting are usually the ones whose automations still work six months later."]},
+ {id:"local-seo-guide",date:"Dec 15, 2026",cat:"SEO",mins:2,title:"Local SEO: how US businesses get found on Google Maps",excerpt:"Google Business Profile, reviews and location pages — the local SEO basics that bring calls from nearby customers.",icon:"globe",body:["When someone in your city searches \"plumber near me\" or \"best coffee shop downtown\", Google shows a map pack of three businesses before any website. Local SEO is how you become one of those three. It starts with a complete Google Business Profile: correct categories, hours, photos, services and a steady flow of real reviews.","## Reviews are the ranking fuel","Ask every happy customer, reply to every review, and never buy fake ones — Google removes them and can suspend the profile. A simple routine works: a short text or email after the job, a direct link to your review page, and a personal reply within a day or two.","## Make your website support the profile","- Location pages that name the cities and neighborhoods you serve, written for humans first.","- Consistent name, address and phone number everywhere your business is listed.","- Service pages that match the services on your Google profile, word for word where sensible.","## What to expect from a freelancer","A local SEO freelancer should audit your profile, fix citation inconsistencies (your name, address and phone listed differently across directories), and set up a review-request routine. Ask what they will deliver in the first 30 days; vague promises about \"ranking number one\" are a red flag, while a concrete checklist is a green one.","Local rankings move over weeks, not days. Judge the first month on completed fixes and review velocity, not on position jumps — steady, honest signals are what keep you in the map pack.","## A realistic first month","Week one is cleanup: profile categories, hours, photos and services made complete and consistent. Week two fixes directory listings and adds location content. Weeks three and four build the review routine and check that calls and direction requests are being tracked, so you can see whether the work is moving the needle.","## Quick checklist","- Claim and complete your Google Business Profile.","- Fix name, address and phone inconsistencies across directories.","- Ask every happy customer for a review, and reply to each one.","- Add one location page per service area you genuinely cover."]},
+ {id:"video-editing-cost",date:"Dec 15, 2026",cat:"Video",mins:1,title:"Video editing cost: what US creators pay in 2026",excerpt:"Shorts, YouTube videos and ads — realistic editing price ranges and the extras that change the bill.",icon:"video",body:["Short-form editing — Reels, Shorts and TikToks under a minute — typically runs $15 to $50 per video from experienced freelancers, depending on captions, sound design and turnaround. A polished 8–12 minute YouTube video usually sits between $75 and $250, with motion graphics and custom thumbnails pushing toward the top of that range.","## What moves the price","- Raw footage length: an hour of footage costs more to shape than ten minutes.","- Revision rounds included in the package.","- Caption style — word-by-word animated captions take longer than plain subtitles.","- Extras like thumbnails, titles, sound design and color grading.","## Where creators save","Batch deals are where US creators save most — four to eight videos a month with one editor who learns your style beats re-briefing a new seller every week. A monthly retainer also smooths turnaround, because your editor can plan around your upload schedule instead of starting cold each time.","## Brief before you buy","Send one sample of your raw footage and ask how they would open the first 30 seconds. Editors who talk about hooks and retention before effects are the ones who grow channels. Confirm delivery format, caption files and whether project files are included, so you are never locked out of your own content.","## Packages versus per-video pricing","Per-video pricing suits occasional uploads; monthly packages typically bring the per-video cost down and keep your style consistent. Ask what a package includes for revisions and turnaround — a cheaper package with slow delivery can cost you more in missed upload slots than it saves in dollars.","## Quick checklist","- Send sample raw footage before ordering.","- Confirm captions, thumbnail and project-file terms in writing.","- Agree on revision rounds and typical turnaround.","- Start with a batch of four to test fit before a monthly deal."]},
+ {id:"fiverr-logo-design",date:"Dec 14, 2026",cat:"Logo & Branding",mins:2,title:"Fiverr logo design: how to get a logo you can actually use",excerpt:"Concepts are only half the job. File formats, ownership and trademark basics decide whether your logo works everywhere.",icon:"palette",body:["A logo is only finished when you can use it everywhere: website, invoices, signage, social profiles and print. That means vector source files (AI, EPS or SVG), transparent PNGs, and a black-and-white version. When comparing Fiverr logo gigs, check the package includes these before you look at the price — re-buying source files later costs more than choosing the right tier first.","## The file checklist","- Vector source file (AI, EPS or SVG) for print and scaling.","- Transparent PNG in a few sizes for web and documents.","- A one-color (black and white) version for stamps, faxes and engraving.","- Horizontal and stacked layouts if your logo will sit in different spaces.","## Ownership and trademark basics","Your order should include full commercial rights to the final design, and the seller should confirm the work is original. If you plan to trademark your brand in the US, keep the order records and source files; a USPTO filing may ask how the mark was created, and clean documentation makes that painless.","## Get more from the concepts round","React to directions, not details. \"The second direction, but bolder type\" moves a project forward; \"make it pop\" does not. Two focused revision rounds with specific feedback beat five rounds of guessing — and a good designer will tell you when a requested tweak would hurt readability at small sizes.","## What to do with the files","Keep the vector source file somewhere safe and backed up — it is the master every future use depends on. Send printers the vector, use transparent PNGs on the web, and keep the one-color version for stamps, embroidery and single-color print runs. A small brand sheet listing your colors and fonts saves repeated questions later.","## Quick checklist","- Confirm vector source files are in the package before ordering.","- Get commercial rights confirmed in the order.","- Ask for horizontal, stacked and one-color versions.","- Back up the source files in two places.","## Testing the logo before you commit","Shrink the final concept to the size of a phone app icon and look at it from arm's length. If the name is still readable and the mark still reads as a shape, it will survive real-world use. Print it in pure black on a home printer too — a logo that only works in full color will fail on receipts, stamps and single-color packaging.","Ask the designer for one mockup in context: your logo on a sign, a shirt or a social avatar. Seeing it in place settles arguments that flat previews never do, and it exposes spacing problems while changes are still cheap."]},
+ {id:"choose-seller",date:"Dec 12, 2026",cat:"Buying guide",mins:1,title:"How to choose the right Fiverr seller (without wasting money)",excerpt:"Ratings alone do not tell the whole story. Here is the five-minute check experienced buyers run before placing an order.",icon:"scale",body:["A 5.0 rating with twelve reviews and a 4.9 rating with two thousand reviews are very different signals. Volume tells you the seller delivers consistently; the rating tells you how those deliveries land. Start there, then look deeper.","## Read recent reviews, not the best ones","The three most recent reviews show the seller's current workload and communication style. Look for mentions of revisions, deadlines and how problems were handled — that is where quality shows. A pattern of \"great work, slow replies\" tells you to build in buffer time.","## The five-minute check","- Rating and review volume together, not rating alone.","- Recent reviews for deadline and communication patterns.","- Package contents: source files, revisions, commercial rights.","- Portfolio pieces in your industry or style.","- One specific pre-order message — judge the reply's speed and clarity.","## Compare packages, not prices","Cheap gigs quietly become expensive when source files, extra revisions or commercial rights are sold as add-ons. Line up two or three sellers on total cost for the outcome you need, not the headline price. The seller who answers your one specific question precisely is usually the one who delivers precisely.","## Message before you order","One short message prevents most bad orders. Describe the project in two sentences, name your deadline, and ask one question only the right seller can answer well — about files, process or a portfolio piece. The reply's clarity is a free sample of the working relationship.","## Quick checklist","- Judge rating and review volume together.","- Read the three most recent reviews.","- Compare total package cost, including add-ons.","- Send one specific question before ordering.","- Keep payment and communication inside Fiverr."]},
+ {id:"logo-brief",date:"Dec 10, 2026",cat:"Logo & Branding",mins:1,title:"The logo brief that gets you a great first concept",excerpt:"Designers are not mind readers. A one-page brief with these six points saves rounds of revisions.",icon:"pen",body:["Most disappointing logo projects fail at the brief, not the design. Start with what your business does, who it serves, and the three words your brand should feel like — modern and calm is a direction; nice and professional is not.","## The six points","- Your business in one sentence, and who buys from you.","- Three brand words (for example: bold, friendly, precise).","- Two or three logos you like — and what you like about each.","- Styles, colors or symbols to avoid.","- Where the logo will appear: signage, website, packaging, social avatars.","- Practical needs: horizontal version, one-color version, existing colors to keep.","## Likes and dislikes both matter","Share two or three logos you like and, more importantly, say why: the typography, the simplicity, the color. Also name styles to avoid. Designers use your dislikes as much as your likes, because ruling directions out early saves a full revision round.","Send the brief as one message with your order, and the first concepts will land much closer to the mark. If a designer asks a clarifying question before starting, that is usually a good sign, not a delay.","## A worked example","\"We run a mobile dog-grooming service in Austin. The brand should feel friendly, clean and trustworthy. We like simple rounded type and a small paw detail, but no cartoon dogs. The logo will sit on the van, uniforms and Instagram. We need horizontal and stacked versions, and a one-color version for receipts.\" That paragraph does more work than a page of adjectives.","## Quick checklist","- One sentence on the business and its customers.","- Three brand words.","- Likes, dislikes and where the logo will appear.","- Practical versions and colors to keep or avoid."]},
+ {id:"website-cost",date:"Dec 8, 2026",cat:"Websites",mins:2,title:"What a business website should cost in 2026",excerpt:"From a simple brochure site to a full online store — realistic price ranges and what drives them.",icon:"code",body:["A focused five-page business website from an experienced freelancer typically sits in the low-to-mid hundreds of dollars. That covers design, mobile layout, contact forms and basic SEO setup. Prices below that usually mean a template with your text dropped in — fine for some, limiting for others.","## What drives the price up","- Custom functionality: booking, payments, member areas and integrations.","- Content: copywriting and imagery sourced for you, rather than supplied by you.","- Number of unique page designs, as opposed to repeated layouts.","- Speed, accessibility and SEO work beyond the basics.","## Ownership questions to ask first","Whatever the budget, ask three questions before ordering: Who owns the site and domain? Can I update pages myself? What happens after launch if something breaks? The answers matter more than a small price difference — a site you cannot update or move is expensive at any price.","## Plan for after launch","Budget a small monthly amount for updates, backups and security checks, whether you do them yourself or keep your freelancer on a light retainer. Websites that are maintained stay fast and secure; websites that are launched and forgotten slowly stop converting.","## Brochure site, store, or web app?","A brochure site presents your business and captures enquiries. A store adds products, payments and order emails. A web app adds accounts and custom logic. Each step up multiplies testing and maintenance, which is why honest quotes ask about functionality before naming a number. If a quote arrives without questions, treat it as a guess.","## Quick checklist","- List the pages and features you truly need at launch.","- Confirm who owns the domain and hosting accounts.","- Ask how you will update pages yourself.","- Agree on post-launch support before paying.","## WordPress, custom build, or site builder?","WordPress suits most small businesses: it is flexible, widely supported, and easy to hand to another freelancer later. A custom build makes sense when your site is the product — bookings, accounts, or unusual workflows. Site builders are fastest to launch but can lock you in when you outgrow them. Ask your freelancer to explain the trade-off for your case, not in general.","Whichever route you choose, keep the domain and hosting in accounts you own, with your own payment method attached. That single habit prevents most of the horror stories about freelancers disappearing with a website."]},
+ {id:"video-retention",date:"Dec 5, 2026",cat:"Video",mins:1,title:"Why viewers click away — and how editors fix it",excerpt:"The first 30 seconds decide your video's fate. Here is what professional editors do differently.",icon:"play",body:["Viewers decide fast. If the opening restates the title slowly or starts with a long intro animation, a large share of your audience is gone before the content begins. Professional editors open on the promise: the result, the question, or the most interesting moment.","## The first 30 seconds","State what the viewer will get, show a glimpse of it, and remove every second that does not build curiosity. A cold open — jumping straight into the strongest moment — typically holds attention better than a branded intro, especially for new viewers who do not know you yet.","## Pacing that keeps people watching","- Cuts every few seconds so the frame never goes stale.","- B-roll that shows what the voice is describing.","- Captions for sound-off viewers, styled to match your brand.","- Pattern interrupts: a zoom, a graphic, a change of angle at natural pauses.","## Hiring for retention","When hiring an editor, ask to see a video in your niche and check the first 30 seconds and the caption style. If those two things feel right, the rest usually follows. Editors who ask about your audience and upload schedule before quoting are thinking like partners, not pair-of-hands vendors.","## Retention is a team sport","Editing fixes pacing, but the script and thumbnail set the ceiling. Editors who ask about your title, thumbnail and audience before quoting are thinking about the whole funnel. Share your analytics screenshots if you have them — where viewers drop is exactly the information a good editor edits against.","## Quick checklist","- Open on the promise, not a long intro.","- Cut or change the frame every few seconds.","- Caption for sound-off viewers.","- Review the first 30 seconds before approving the full edit."]},
+ {id:"seo-audit",date:"Dec 3, 2026",cat:"SEO",mins:1,title:"SEO audits explained: what you are actually paying for",excerpt:"Technical checks, content gaps and keyword maps — a plain-English tour of a proper audit.",icon:"chart",body:["A useful SEO audit answers one question: what is stopping this site from ranking, in order of impact? It checks whether search engines can crawl and index your pages, whether they load fast enough, and whether each page targets a clear search intent.","## The three layers","- Technical: indexing, site speed, mobile layout, broken links and duplicate pages.","- Content: thin pages, missing topics, and pages competing with each other.","- Authority: how your links and mentions compare with the competitors above you.","## Prioritization is the product","Any tool can list four hundred warnings; a good specialist tells you the five fixes that matter this month and the order to do them in. Expect a keyword opportunity map as part of the deliverable: topics your competitors rank for that you do not cover yet.","If an audit is only a PDF export from a tool with no commentary, you have bought a report, not advice. Ask the seller to walk you through the top five findings on a short call or in writing — their explanation is the real deliverable, and it tells you whether they understand your market.","## What a good audit deliverable looks like","Expect a short executive summary, a prioritized fix list with effort estimates, and a keyword opportunity map. Screenshots or examples for the top findings help you verify the work. If the seller cannot explain a finding in plain English, the finding is probably not important.","## Quick checklist","- Ask for fixes ordered by impact, not alphabetically.","- Require a keyword opportunity map.","- Confirm technical, content and authority are all covered.","- Agree on how progress will be measured after fixes."]},
+ {id:"ai-chatbot",date:"Nov 30, 2026",cat:"AI Services",mins:2,title:"AI chatbots for small businesses: a realistic guide",excerpt:"What a website chatbot can genuinely handle today, what it cannot, and how to brief one well.",icon:"spark",body:["A modern support chatbot trained on your own pages and documents handles the repetitive share of questions well: pricing, opening hours, delivery, returns and booking steps. That frees you for the conversations that actually need a human.","## What it cannot do","It will not replace judgement. Complaints, refunds and anything sensitive should hand off to you with the conversation history attached. A good setup includes those handoff rules from day one, not as an afterthought, and tells visitors clearly when they are talking to a bot.","## Brief with real questions","Brief your seller with your twenty most common customer questions and the correct answers. That single document determines most of the chatbot's quality — far more than the choice of AI model. Add your tone of voice in two or three example replies, and list topics the bot must never improvise on, like medical, legal or pricing exceptions.","## Roll out in stages","- Launch on your most-visited page first and watch real conversations for a week.","- Fix the answers that miss, then widen the bot's scope.","- Review handoff transcripts monthly so the bot keeps improving with your business.","Handled this way, a chatbot becomes a tireless front desk — not a gimmick, and not a liability.","## Measuring whether it works","Watch three numbers monthly: how many conversations the bot resolves without you, how many hand off cleanly, and how many go wrong. The first should grow, the second should stay smooth, and the third should shrink as you feed corrections back in. If a seller cannot show you transcripts, you cannot improve the bot.","## Quick checklist","- Supply your twenty most common questions with approved answers.","- Set handoff rules for complaints, refunds and sensitive topics.","- Review transcripts weekly at first, then monthly.","- Tell visitors clearly when they are talking to a bot.","## Costs and timelines, realistically","A focused website chatbot — trained on your pages, with handoff rules and a week of tuning — typically sits in the low hundreds of dollars as a one-off build, plus small monthly tool costs depending on the platform. Timelines of one to two weeks are normal when you supply the question list promptly; most delays come from waiting on content, not on code.","Be wary of quotes that promise a bot that can \"answer anything.\" A bot scoped to your real questions, with honest handoffs, will outperform a general-purpose one on every metric that matters to a small business: resolved questions, booked appointments and customers who feel looked after."]}
 ];
 </script>
 <script>
@@ -634,8 +661,17 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function catOf(id){for(var i=0;i<CATEGORIES.length;i++)if(CATEGORIES[i].id===id)return CATEGORIES[i];return CATEGORIES[0];}
 function byId(id){for(var i=0;i<LISTINGS.length;i++)if(LISTINGS[i].id===+id)return LISTINGS[i];return null;}
 function fmt(n){return n.toLocaleString("en-US");}
+function readMins(g){var words=g.body.join(" ").replace(/[#-]/g," ").split(/\s+/).filter(Boolean).length;return Math.max(2,Math.ceil(words/180));}
+function renderBody(body){
+  var html="",list=null;
+  function flush(){if(list){html+="<ul>"+list.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul>";list=null;}}
+  body.forEach(function(p){
+    if(p.indexOf("- ")===0){if(!list)list=[];list.push(p.slice(2));}
+    else{flush();if(p.indexOf("## ")===0)html+="<h3>"+esc(p.slice(3))+"</h3>";else html+="<p>"+esc(p)+"</p>";}
+  });flush();return html;
+}
 
-var GRADS=[["#22244F","#7657F6"],["#3B2E8F","#7657F6"],["#123B3A","#35D6B0"],["#22244F","#35D6B0"],["#4B2FD6","#9D8BFF"],["#191B3E","#4B2FD6"]];
+var GRADS=[["#22244F","#7657F6"],["#3B2E8F","#9D8BFF"],["#123B3A","#35D6B0"],["#22244F","#35D6B0"],["#4B2FD6","#7657F6"],["#191B3E","#4B2FD6"],["#0E3A5D","#4FA8E0"],["#3A1F5D","#B07FE8"],["#0F4C3A","#5FD6A8"],["#4A2C14","#E0A44F"],["#40204A","#E07FB0"]];
 function thumb(item,variant){
   if(item.image)return '<img src="'+esc(item.image)+'" alt="'+esc(item.title)+' preview image" loading="lazy">';
   var c=catOf(item.cat), g=GRADS[(item.id+(variant||0))%GRADS.length], v=(item.id+(variant||0))%4, shapes="";
@@ -753,12 +789,12 @@ function viewHome(){
    +'<p class="hero-sub">Explore handpicked freelance services, compare creative solutions, and find the right talent for your next big idea.</p>'
    +'<form class="searchbar" id="heroSearch" role="search"><label class="field">'
    +'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
-   +'<input type="search" id="heroQ" placeholder="Try “logo design”, “WordPress”, “AI chatbot”…" aria-label="Search services"></label>'
+   +'<input type="search" id="heroQ" placeholder="Try “logo design” or “AI chatbot”" aria-label="Search services"></label>'
    +'<select id="heroCat" aria-label="Category"><option value="">All categories</option>'+CATEGORIES.map(function(c){return '<option value="'+c.id+'">'+esc(c.name)+'</option>';}).join("")+'</select>'
    +'<button class="btn btn-primary" type="submit">Search</button></form>'
    +'<div class="popular"><span>Popular:</span>'+["Logo Design","Website Development","Video Editing","SEO Services","AI Automation","Social Media Design"].map(function(t){return '<button class="chip" data-popular="'+t+'">'+t+'</button>';}).join("")+'</div>'
    +'<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn btn-mint" href="#/explore">Explore Services</a><button class="btn" id="browseCats" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.35)">Browse Categories</button></div>'
-   +'<div class="hero-stats"><div><b>12</b><span>service categories</span></div><div><b>'+LISTINGS.length+'</b><span>curated listings</span></div><div><b>3</b><span>services side-by-side compare</span></div></div>'
+   +'<div class="hero-stats"><div><b>12</b><span>service categories</span></div><div><b>'+GUIDES.length+'</b><span>expert hiring guides</span></div><div><b>3</b><span>3-way side-by-side compare</span></div></div>'
    +'</div><div class="hero-visual" aria-hidden="true"><div class="hv-glow"></div>'
    +(h1&&h2
      ?'<div class="hv-card hv-1"><div class="thumb">'+thumb(h1)+'</div><div class="hv-title">'+esc(h1.title)+'</div><div class="hv-meta"><span><span class="star">★</span> '+h1.rating.toFixed(1)+' ('+fmt(h1.reviews)+')</span><span>From <b>$'+h1.price+'</b></span></div></div>'
@@ -773,7 +809,7 @@ function viewHome(){
    +sectionHead("Browse by category","What do you need done?","Twelve focused categories covering the services businesses and creators hire most.")
    +'<div class="cat-grid">'+CATEGORIES.map(function(c){
       var n=LISTINGS.filter(function(i){return i.cat===c.id;}).length;
-      return '<button class="cat-card" data-cat="'+c.id+'"><span class="cat-ico" style="background:'+c.tint+';color:'+c.ink+'">'+icon(c.icon,24,1.9)+'</span><h3>'+esc(c.name)+'</h3><p>'+esc(c.blurb)+'</p><span class="go">'+n+' services '+icon("arrow",15,2.4)+'</span></button>';
+      return '<button class="cat-card" data-cat="'+c.id+'"><span class="cat-ico" style="background:'+c.tint+';color:'+c.ink+'">'+icon(c.icon,24,1.9)+'</span><h3>'+esc(c.name)+'</h3><p>'+esc(c.blurb)+'</p><span class="go">'+(n?n+' services':'Listings coming soon')+' '+icon("arrow",15,2.4)+'</span></button>';
     }).join("")+'</div></div></section>';
 
   if(featured.length){
@@ -799,13 +835,17 @@ function viewHome(){
    +'<div class="grid">'+recent.map(cardHTML).join("")+'</div></div></section>';
   }
   if(!LISTINGS.length){
-  html+='<section class="section" style="padding-top:8px"><div class="wrap"><div class="empty"><h3>Our first curated listings are on the way</h3><p class="muted">We are adding hand-checked Fiverr services category by category. Browse the categories and guides below, and check back soon for live listings.</p><p style="margin-top:18px"><a class="btn btn-primary" href="#/blog">Read the buying guides</a></p></div></div></section>';
+  html+='<section class="section" style="padding-top:8px"><div class="wrap"><div class="empty"><span class="empty-ico">'+icon("spark",24,2)+'</span><h3>Our first curated listings are on the way</h3><p class="muted">Hand-checked Fiverr services are being added category by category — start with the guides while listings land.</p><p style="margin-top:16px"><a class="btn btn-primary" href="#/blog">Browse guides</a></p></div></div></section>';
   }
 
   html+='<section class="section" style="padding-top:8px"><div class="wrap why"><div>'
    +'<span class="eyebrow">Why '+esc(CONFIG.brandName)+'</span><h2>Discovery, done properly.</h2>'
    +'<p class="muted" style="margin-top:14px;font-size:16.5px">Marketplaces list everything. We shortlist. At launch, every category is curated around clear packages, verified sellers and clearly labeled starting prices. — then you book on Fiverr with its payment protection and messaging built in.</p>'
-   +'<p style="margin-top:24px"><a class="btn btn-primary" href="#/explore">Start exploring '+icon("arrow",16,2.2)+'</a> <a class="btn btn-ghost" href="#/about">How we curate</a></p></div>'
+   +'<p style="margin-top:24px"><a class="btn btn-primary" href="#/explore">Start exploring '+icon("arrow",16,2.2)+'</a> <a class="btn btn-ghost" href="#/about">How we curate</a></p>'
+   +'<div class="why-check"><h3>What you get</h3><ul>'
+   +["Twelve focused categories, organized by the job you need done","Side-by-side comparison of up to three services at once","Expert hiring guides with real US price ranges and checklists","Disclosed affiliate links — commissions never buy placement"]
+     .map(function(t){return '<li>'+icon("check",18,2.4)+'<span>'+t+'</span></li>';}).join("")
+   +'</ul></div></div>'
    +'<div class="why-list">'
    +[["shield","Curated Service Discovery","At launch, listings are added manually and checked for clear scope, verified reviews and working links before they appear."],
      ["scale","Easy Search & Comparison","Filter by category, budget and rating, then put up to three services side by side in one view."],
@@ -818,31 +858,32 @@ function viewHome(){
   html+='<section class="section" style="padding-top:8px"><div class="wrap">'
    +sectionHead("How it works","From search to booked in four steps","")
    +'<div class="steps">'
-   +[["1","Search","Search by skill or browse a category to find services that fit your project and budget."],
-     ["2","Explore and Compare","Check packages, delivery times and seller track records side by side, and read our buying guides."],
-     ["3","Visit the Original Fiverr Gig","Open the gig on Fiverr through our disclosed affiliate link to see full details and portfolio."],
-     ["4","Work Directly With the Seller on Fiverr","Message the seller, place your order and manage delivery on Fiverr with its buyer protection."]]
-     .map(function(s){return '<div class="step"><b class="num">'+s[0]+'</b><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div>';}).join("")
+   +[["1","Search","Search by skill or browse a category to find services that fit your project and budget.","Example: search “logo design” and pick the Logo & Branding category."],
+     ["2","Explore and Compare","Check packages, delivery times and seller track records side by side, and read our buying guides.","Example: compare three logo packages on price, revisions and source files."],
+     ["3","Visit the Original Fiverr Gig","Open the gig on Fiverr through our disclosed affiliate link to see full details and portfolio.","Example: check the seller’s portfolio for work in your industry."],
+     ["4","Work Directly With the Seller on Fiverr","Message the seller, place your order and manage delivery on Fiverr with its buyer protection.","Example: send your brief, confirm the deadline, and track delivery in Fiverr."]]
+     .map(function(s){return '<div class="step"><b class="num">'+s[0]+'</b><h3>'+s[1]+'</h3><p>'+s[2]+'</p><p class="ex">'+s[3]+'</p></div>';}).join("")
    +'</div></div></section>';
 
   html+='<section class="section" style="padding-top:8px"><div class="wrap">'
    +sectionHead("Guides & blog","Hire smarter, brief better","Practical guides on choosing sellers, writing briefs and budgeting for freelance services.","#/blog","All guides")
-   +'<div class="blog-grid" style="padding-bottom:0">'+GUIDES.slice(0,3).map(function(g,i){
+   +'<div class="blog-grid blog-grid-4" style="padding-bottom:0">'+GUIDES.slice(0,4).map(function(g,i){
      return '<article class="blog-card"><a class="thumb" href="#/guide/'+g.id+'" aria-label="Read: '+esc(g.title)+'">'+guideThumb(g,i)+'</a>'
       +'<div class="blog-body"><span class="badge badge-cat" style="align-self:flex-start">'+esc(g.cat)+'</span>'
       +'<h3><a href="#/guide/'+g.id+'" style="color:var(--indigo)">'+esc(g.title)+'</a></h3><p>'+esc(g.excerpt)+'</p>'
-      +'<div class="blog-meta"><span>'+g.date+' · '+g.mins+' min read</span><a href="#/guide/'+g.id+'">Read More →</a></div></div></article>';
+      +'<div class="blog-meta"><span>'+g.date+' · '+readMins(g)+' min read</span><a href="#/guide/'+g.id+'">Read More →</a></div></div></article>';
    }).join("")+'</div></div></section>';
 
   html+='<section class="section" style="padding-top:8px"><div class="wrap">'
-   +sectionHead("FAQ","Questions, answered","How discovery, comparing and ordering through Fiverr works — the short version.","#/faq","All questions")
-   +'<div class="faq-list" style="max-width:820px">'
+   +sectionHead("FAQ","Questions, answered","The short version: how discovery, comparing and ordering work.","#/faq","All questions")
+   +'<div class="faq-home"><div class="faq-list">'
    +[FAQ_GROUPS[0].items[0],FAQ_GROUPS[0].items[1],FAQ_GROUPS[1].items[1],FAQ_GROUPS[2].items[0],FAQ_GROUPS[2].items[2]]
      .map(function(it,i){return faqItem(it[0],it[1],i===0);}).join("")
-   +'</div></div></section>';
+   +'</div><aside class="faq-side"><h3>Still have questions?</h3><p>Read the full FAQ for pricing, ordering and US hiring answers — or message us and we will point you the right way.</p>'
+   +'<p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-mint btn-sm" href="#/contact">Contact us</a><a class="btn btn-sm" href="#/faq" style="background:rgba(255,255,255,.12);color:#fff">Full FAQ</a></p></aside></div></div></section>';
 
   html+='<section class="section" style="padding-top:8px"><div class="wrap"><div class="cta"><div>'
-   +'<h2>Your next project deserves the right expert.</h2><p>Browse the catalog, try the filters and comparison, and see how quickly a shortlist comes together.</p></div>'
+   +'<h2>Your next project deserves the right&nbsp;expert.</h2><p>Browse the catalog, try the filters and comparison, and see how quickly a shortlist comes together.</p></div>'
    +'<a class="btn btn-mint" href="#/explore">Explore services '+icon("arrow",16,2.4)+'</a></div></div></section>';
   return html;
 }
@@ -915,6 +956,7 @@ function viewExplore(params){
    +'<label class="check"><input type="checkbox" id="fPopular"> Most popular</label>'
    +'<button class="btn btn-ghost btn-block" id="fClear" style="margin-top:16px">Clear all filters</button>'
    +'</aside><section aria-label="Search results">'
+   +'<h2 class="results-head" id="resultsHeading">'+(catName?esc(catName)+" services":"All services")+'</h2>'
    +'<div class="results-bar"><span class="count" id="resultCount"></span>'
    +'<span style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm filter-toggle" id="filterToggle" aria-expanded="false">Filters</button>'
    +'<select id="fSort" aria-label="Sort results">'
@@ -925,15 +967,23 @@ function viewExplore(params){
 function renderResults(){
   var out=applyFilters(),box=document.getElementById("results");
   document.getElementById("resultCount").textContent=out.length+(out.length===1?" service":" services")+" found";
-  if(!out.length){box.innerHTML=!LISTINGS.length
-    ?'<div class="empty"><h3>Listings are being added</h3><p class="muted">Our first curated Fiverr services are on the way, category by category. Browse the categories and buying guides in the meantime.</p><p style="margin-top:18px"><a class="btn btn-primary" href="#/blog">Read the buying guides</a></p></div>'
-    :'<div class="empty"><h3>No services match those filters</h3><p class="muted">Try a wider budget, a lower minimum rating, or a different keyword.</p><p style="margin-top:18px"><button class="btn btn-primary" id="emptyClear">Clear filters</button></p></div>';
+  if(!out.length){var chips='<div class="chip-row" style="justify-content:center;margin-top:18px">'+CATEGORIES.map(function(c){return '<a class="chip" href="#/explore?cat='+c.id+'">'+esc(c.name)+'</a>';}).join("")+'</div>';
+    box.innerHTML=!LISTINGS.length
+    ?'<div class="empty"><span class="empty-ico">'+icon("spark",24,2)+'</span><h3>Listings are being added</h3><p class="muted">Our first curated Fiverr services are on the way, category by category. Browse a category or read the hiring guides in the meantime.</p>'+chips+'<p style="margin-top:16px"><a class="btn btn-primary" href="#/blog">Read hiring guides</a></p></div>'
+    :'<div class="empty"><h3>No services match those filters</h3><p class="muted">Try a wider budget, a lower minimum rating, or a different keyword — or browse a category:</p>'+chips+'<p style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn btn-primary" id="emptyClear">Clear filters</button><a class="btn btn-ghost" href="#/blog">Read hiring guides</a></p></div>';
     var ec=document.getElementById("emptyClear");if(ec)ec.addEventListener("click",clearFilters);return;}
   box.innerHTML='<div class="grid grid-3">'+out.map(cardHTML).join("")+'</div>';
   bindCards(box);
 }
+function syncExploreHeading(){
+  var hd=document.getElementById("resultsHeading");
+  if(hd)hd.textContent=filters.cat?catOf(filters.cat).name+" services":"All services";
+  var qs=[];if(filters.cat)qs.push("cat="+filters.cat);if(filters.q)qs.push("q="+encodeURIComponent(filters.q));
+  try{history.replaceState(null,"","#/explore"+(qs.length?"?"+qs.join("&"):""));}catch(e){}
+}
 function clearFilters(){
   filters={q:"",cat:"",minPrice:0,maxPrice:700,minRating:0,featured:false,trending:false,popular:false,sort:"recommended"};
+  syncExploreHeading();
   document.getElementById("fQ").value="";document.getElementById("fPrice").value=700;
   document.getElementById("fPriceVal").textContent="$700";
   document.getElementById("fPriceMin").value=0;document.getElementById("fPriceMinVal").textContent="$0";
@@ -947,7 +997,8 @@ function bindExplore(){
   q.addEventListener("input",function(){filters.q=q.value.trim();renderResults();});
   document.querySelectorAll("[data-fcat]").forEach(function(b){b.addEventListener("click",function(){
     filters.cat=b.getAttribute("data-fcat");
-    document.querySelectorAll("[data-fcat]").forEach(function(x){x.classList.toggle("on",x===b);});renderResults();});});
+    document.querySelectorAll("[data-fcat]").forEach(function(x){x.classList.toggle("on",x===b);});
+    syncExploreHeading();renderResults();});});
   var priceMin=document.getElementById("fPriceMin");
   priceMin.addEventListener("input",function(){filters.minPrice=+priceMin.value;
     document.getElementById("fPriceMinVal").textContent="$"+priceMin.value;renderResults();});
@@ -1007,7 +1058,7 @@ function viewService(id){
       ?'<a class="btn btn-primary btn-block" id="affiliateBtn" href="'+esc(item.affiliateUrl)+'" target="_blank" rel="noopener noreferrer sponsored">View on Fiverr '+icon("ext",16,2.2)+'</a>'
       :'<div class="form-error" role="alert" style="margin:0">No affiliate link is configured for this listing yet. Add a valid Fiverr affiliate URL in the admin dashboard to enable this button.</div>')
    +'<button class="btn btn-ghost btn-block cmp-btn'+(inCmp?" on":"")+'" data-compare="'+item.id+'" aria-pressed="'+inCmp+'" style="margin-top:10px">'+(inCmp?"Added to compare ✓":"Add to compare")+'</button>'
-   +'<p class="disclosure-note"><b>Affiliate disclosure:</b> the button above uses our affiliate link — if you order through it, '+esc(CONFIG.brandName)+' may earn a commission at no extra cost to you. <a href="#/disclosure">Learn more</a>.</p>'
+   +'<p class="disclosure-note"><b>Affiliate disclosure: </b>The button above uses our affiliate link — if you order through it, '+esc(CONFIG.brandName)+' may earn a commission at no extra cost to you. <a href="#/disclosure">Learn more</a>.</p>'
    +'</div></aside></div>'
    +'<section class="section" style="padding-top:26px"><div class="wrap" style="padding:0">'
    +sectionHead("Related services","You may also like","","#/explore?cat="+c.id,"More in "+c.name)
@@ -1035,8 +1086,8 @@ function guideThumb(g,i){
   var c={name:g.cat,icon:g.icon};
   var grads=GRADS[i%GRADS.length];
   return '<svg viewBox="0 0 400 200" role="img" aria-label="'+esc(g.title)+' illustration" preserveAspectRatio="xMidYMid slice">'
-   +'<defs><linearGradient id="bg'+i+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+grads[0]+'"/><stop offset="1" stop-color="'+grads[1]+'"/></linearGradient></defs>'
-   +'<rect width="400" height="200" fill="url(#bg'+i+')"/><circle cx="345" cy="25" r="85" fill="rgba(255,255,255,.13)"/><circle cx="35" cy="190" r="60" fill="rgba(53,214,176,.3)"/>'
+   +'<defs><linearGradient id="bg-'+g.id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+grads[0]+'"/><stop offset="1" stop-color="'+grads[1]+'"/></linearGradient></defs>'
+   +'<rect width="400" height="200" fill="url(#bg-'+g.id+')"/><circle cx="332" cy="44" r="52" fill="rgba(255,255,255,.13)"/><circle cx="58" cy="160" r="38" fill="rgba(53,214,176,.3)"/>'
    +'<g transform="translate(163,58)"><rect width="74" height="74" rx="20" fill="rgba(255,255,255,.96)"/><g transform="translate(18,18) scale(1.6)" fill="none" stroke="#22244F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[g.icon]||"")+'</g></g></svg>';
 }
 function viewBlog(){
@@ -1046,21 +1097,28 @@ function viewBlog(){
      return '<article class="blog-card"><a class="thumb" href="#/guide/'+g.id+'" aria-label="Read: '+esc(g.title)+'">'+guideThumb(g,i)+'</a>'
       +'<div class="blog-body"><span class="badge badge-cat" style="align-self:flex-start">'+esc(g.cat)+'</span>'
       +'<h3><a href="#/guide/'+g.id+'" style="color:var(--indigo)">'+esc(g.title)+'</a></h3><p>'+esc(g.excerpt)+'</p>'
-      +'<div class="blog-meta"><span>'+g.date+' · '+g.mins+' min read</span><a href="#/guide/'+g.id+'">Read More →</a></div></div></article>';
-   }).join("")+'</div></div>';
+      +'<div class="blog-meta"><span>'+g.date+' · '+readMins(g)+' min read</span><a href="#/guide/'+g.id+'">Read More →</a></div></div></article>';
+   }).join("")
+   +'<article class="blog-card blog-card-cta"><div class="blog-body"><span class="badge badge-featured" style="align-self:flex-start">Coming soon</span><h3>More guides on the way</h3><p>New US-focused hiring guides are in the works. Meanwhile, explore the categories and compare services side by side.</p><div class="blog-meta"><a class="btn btn-mint btn-sm" href="#/explore">Explore services</a></div></div></article>'
+   +'</div></div>';
 }
 function viewGuide(id){
   var g=null,idx=0;GUIDES.forEach(function(x,i){if(x.id===id){g=x;idx=i;}});
   if(!g)return viewNotFound("Guide not found");
   var more=GUIDES.filter(function(x){return x.id!==id;}).slice(0,3);
-  return '<div class="wrap"><nav class="crumbs"><a href="#/">Home</a><span>/</span><a href="#/blog">Guides</a><span>/</span><span aria-current="page">'+esc(g.cat)+'</span></nav>'
+  return '<div class="wrap"><nav class="crumbs crumbs-guide"><a href="#/">Home</a><span>/</span><a href="#/blog">Guides</a><span>/</span><span aria-current="page">'+esc(g.cat)+'</span></nav>'
    +'<article class="prose"><span class="badge badge-cat">'+esc(g.cat)+'</span>'
    +'<h1 style="font-size:clamp(28px,4.4vw,42px);margin:14px 0 12px">'+esc(g.title)+'</h1>'
-   +'<p class="muted" style="margin-bottom:24px">'+g.date+' · '+g.mins+' minute read · '+esc(CONFIG.brandName)+' editorial</p>'
+   +'<p class="muted" style="margin-bottom:24px">'+g.date+' · '+readMins(g)+' minute read · '+esc(CONFIG.brandName)+' editorial</p>'
    +'<div style="border-radius:22px;overflow:hidden;margin-bottom:30px">'+guideThumb(g,idx)+'</div>'
-   +g.body.map(function(p){return "<p>"+esc(p)+"</p>";}).join("")
-   +'<div class="callout mint"><b>Ready to hire?</b> Browse the curated catalog and compare services side by side before you continue to Fiverr.<p style="margin-top:14px"><a class="btn btn-primary btn-sm" href="#/explore">Explore services</a></p></div>'
-   +'<h2>More guides</h2><ul>'+more.map(function(m){return '<li><a href="#/guide/'+m.id+'">'+esc(m.title)+'</a> <span class="muted">· '+m.mins+' min</span></li>';}).join("")+'</ul>'
+   +renderBody(g.body)
+   +'<div class="callout mint"><b>Ready to hire? </b>Browse the curated catalog and compare services side by side before you continue to Fiverr.<p style="margin-top:14px"><a class="btn btn-primary btn-sm" href="#/explore">Explore services</a></p></div>'
+   +'<h2>More guides</h2><div class="blog-grid grid-3" style="padding-bottom:0;margin-top:18px">'+more.map(function(m){var mi=GUIDES.indexOf(m);
+     return '<article class="blog-card"><a class="thumb" href="#/guide/'+m.id+'" aria-label="Read: '+esc(m.title)+'">'+guideThumb(m,mi)+'</a>'
+      +'<div class="blog-body"><span class="badge badge-cat" style="align-self:flex-start">'+esc(m.cat)+'</span>'
+      +'<h3><a href="#/guide/'+m.id+'" style="color:var(--indigo)">'+esc(m.title)+'</a></h3><p>'+esc(m.excerpt)+'</p>'
+      +'<div class="blog-meta"><span>'+m.date+' · '+readMins(m)+' min read</span><a href="#/guide/'+m.id+'">Read More →</a></div></div></article>';
+   }).join("")+'</div>'
    +'</article></div>';
 }
 
@@ -1119,7 +1177,7 @@ function viewFaq(){
     html+='<section class="faq-group" aria-label="'+esc(g.title)+'"><h2>'+esc(g.title)+'</h2><div class="faq-list">'
      +g.items.map(function(it,ii){return faqItem(it[0],it[1],gi===0&&ii===0);}).join("")+'</div></section>';
   });
-  html+='<div class="callout mint" style="margin-top:42px"><b>Ready to hire?</b> Browse the catalog, compare up to three services side by side, then continue to the original gig on Fiverr.'
+  html+='<div class="callout mint" style="margin-top:42px"><b>Ready to hire? </b>Browse the catalog, compare up to three services side by side, then continue to the original gig on Fiverr.'
    +'<p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary btn-sm" href="#/explore">Explore services</a><a class="btn btn-ghost btn-sm" href="#/blog">Read the buying guides</a><a class="btn btn-ghost btn-sm" href="#/contact">Contact us</a></p></div>'
    +'</div></div>';
   return html;
@@ -1135,11 +1193,18 @@ function viewAbout(){
   return prosePage("About us","A calmer way to hire freelancers.",
    b+" is an independent discovery platform for freelance services available on Fiverr. We shortlist, you compare, Fiverr handles the booking.",
    '<h2>Why we exist</h2><p>Marketplaces are built to list everything. That is great for choice and terrible for decisions: thousands of near-identical gigs, unclear packages and prices that only make sense after three messages. '+b+' takes the opposite approach — a focused catalog, organized by the jobs people actually hire for, with the details that matter shown up front.</p>'
+   +'<div class="stat-grid" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><b>12</b><span>service categories</span></div><div class="stat"><b>'+GUIDES.length+'</b><span>expert hiring guides</span></div><div class="stat"><b>US</b><span>focused for US buyers</span></div></div>'
    +'<h2>How we curate</h2><ul><li><b>Manual selection.</b> Listings are added by hand after checking scope, packages and seller track record — never scraped.</li><li><b>Clear packages.</b> If what is included is not obvious, the listing does not make the catalog.</li><li><b>Honest starting prices.</b> The price you see is the entry package, labeled as such.</li><li><b>Regular reviews.</b> Listings are re-checked and removed if quality or availability slips.</li></ul>'
+   +'<h2>How FindFreelancer works</h2><div class="mini-steps">'
+   +'<div class="mini-step"><b class="num">1</b><h3>Search</h3><p>Find services by skill or category, with clear packages and starting prices.</p></div>'
+   +'<div class="mini-step"><b class="num">2</b><h3>Compare</h3><p>Put up to three services side by side on price, rating and delivery time.</p></div>'
+   +'<div class="mini-step"><b class="num">3</b><h3>Book on Fiverr</h3><p>Continue to the original gig to message the seller and order with buyer protection.</p></div></div>'
    +'<h2>How we make money</h2><p>When you order through a link on '+b+', we may earn a commission from Fiverr\'s affiliate program — at no extra cost to you. That is how the platform stays free for visitors. Full details are in our <a href="#/disclosure">affiliate disclosure</a>.</p>'
-   +'<div class="callout"><b>Important:</b> '+b+' is not Fiverr and is not affiliated with or endorsed by Fiverr International Ltd. All orders, payments, messaging and delivery happen on Fiverr under its terms and buyer protection.</div>'
+   +'<div class="callout"><b>Important: </b>'+b+' is not Fiverr and is not affiliated with or endorsed by Fiverr International Ltd. All orders, payments, messaging and delivery happen on Fiverr under its terms and buyer protection.</div>'
    +'<h2>What you will find here</h2><p>Twelve categories covering design, development, video, marketing, AI and business services; featured and trending picks on the <a href="#/explore">Explore page</a>; side-by-side comparison of up to three services; practical <a href="#/blog">buying guides</a>; and a full <a href="#/faq">FAQ</a> explaining how discovery and ordering work.</p>'
-   +'<h2>Current status</h2><p>The catalog is being built category by category: listings are added manually with details checked against the original Fiverr gig and approved affiliate links. The <a href="#/setup">setup guide</a> lists the remaining production steps.</p>');
+   +'<h2>Browse the categories</h2><div class="chip-row">'
+   +CATEGORIES.map(function(c){return '<a class="chip" href="#/explore?cat='+c.id+'">'+esc(c.name)+'</a>';}).join("")
+   +'</div><h2>Current status</h2><p>The catalog is being built category by category: listings are added manually with details checked against the original Fiverr gig and approved affiliate links. The <a href="#/setup">setup guide</a> lists the remaining production steps.</p>');
 }
 function viewContact(){
   return '<div class="wrap"><div class="page-head" style="max-width:760px;margin:0 auto"><span class="eyebrow">Contact us</span><h1>Talk to '+esc(CONFIG.brandName)+'</h1>'
@@ -1149,9 +1214,9 @@ function viewContact(){
    +'<div class="field"><label for="cEmail">Your email</label><input id="cEmail" type="email" required autocomplete="email" placeholder="jane@company.com"></div>'
    +'<div class="field full"><label for="cTopic">Topic</label><select id="cTopic"><option>General question</option><option>Suggest a service listing</option><option>Report a listing</option><option>Partnership</option><option>Press</option></select></div>'
    +'<div class="field full"><label for="cMsg">Message</label><textarea id="cMsg" required placeholder="How can we help?"></textarea></div>'
-   +'</div><div id="contactFeedback" aria-live="polite"></div><p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" type="submit">Validate &amp; prepare message</button>'
+   +'</div><div id="contactFeedback" aria-live="polite"></div><p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" type="submit">Send message</button>'
    +'<button class="btn btn-ghost" type="button" id="copyMsg">Copy message instead</button></p>'
-   +'<p class="disclosure-note">Messages go to <b>'+esc(CONFIG.contactEmail)+'</b>. For order support, please contact the seller or Fiverr directly, as we cannot access orders.</p>'
+   +'<p class="disclosure-note">Messages go to <a href="mailto:'+esc(CONFIG.contactEmail)+'">'+esc(CONFIG.contactEmail)+'</a>. For order support, please contact the seller or Fiverr directly, as we cannot access orders.</p>'
    +'</form></div></div>';
 }
 function bindContact(){
@@ -1940,7 +2005,7 @@ function route(){
   else if(path==="/setup"){name="setup";html=viewSetup();}
   else{name="notfound";html=viewNotFound();}
   app.innerHTML=html;
-  document.body.classList.toggle("admin-mode",name==="admin");var cb=document.getElementById("compareBar");if(cb){cb.style.display=(name==="admin")?"none":"";cb.classList.remove("show");}
+  document.body.classList.toggle("admin-mode",name==="admin");var cb=document.getElementById("compareBar");if(cb){cb.style.display=(name==="admin")?"none":"";if(name!=="admin")updateCompareBar();}
   if(TITLES[name]&&path.indexOf("/service/")!==0&&path.indexOf("/guide/")!==0)
     document.title=CONFIG.brandName+" — "+TITLES[name];
   document.querySelectorAll("#navLinks a").forEach(function(a){
@@ -1953,7 +2018,14 @@ function route(){
   bindCards(app);
   if(bind)bind();
   rerenderCompareButtons();
+  applyListingVisibility();
+  if(pendingScroll){var st=document.getElementById(pendingScroll);pendingScroll=null;
+    if(st)setTimeout(function(){st.scrollIntoView({behavior:"smooth"});},40);}
 }
+function applyListingVisibility(){
+  document.querySelectorAll("[data-needs-listings]").forEach(function(a){a.style.display=LISTINGS.length?"":"none";});
+}
+var pendingScroll=null;
 applyBrand();
 document.querySelectorAll("[data-social]").forEach(function(b){b.addEventListener("click",function(){
   var name=b.getAttribute("data-social"),url=CONFIG.social[name];
@@ -1967,8 +2039,10 @@ document.getElementById("navSearch").addEventListener("click",function(){
   location.hash="#/explore";
   setTimeout(function(){var q=document.getElementById("fQ");if(q)q.focus();},60);});
 document.getElementById("navCats").addEventListener("click",function(e){
-  if((location.hash||"#/")==="#/"||location.hash===""){e.preventDefault();
-    var el=document.getElementById("categories");if(el)el.scrollIntoView({behavior:"smooth"});}});
+  var target=this.getAttribute("data-scroll")||"categories";
+  var el=document.getElementById(target);
+  if(el){e.preventDefault();el.scrollIntoView({behavior:"smooth"});}
+  else pendingScroll=target;});
 document.getElementById("navCompare").addEventListener("click",openCompare);
 document.getElementById("openCompare").addEventListener("click",openCompare);
 document.getElementById("clearCompare").addEventListener("click",function(){
