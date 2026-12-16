@@ -278,7 +278,7 @@ tr:last-child td{border-bottom:0}
 .del-btn{min-height:38px;padding:6px 13px;border-radius:999px;border:1px solid var(--border);background:var(--white);font-weight:700;font-size:13px;color:var(--error)}
 .del-btn.confirm{background:var(--error);color:#fff;border-color:var(--error)}
 /* ---------- Compare / toast / modal ---------- */
-.compare-bar{position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;background:var(--indigo);color:#fff;border-radius:999px;box-shadow:var(--shadow-lg);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;padding:9px 9px 9px 20px;transition:transform .3s;width:max-content;max-width:calc(100vw - 28px)}
+.compare-bar{position:fixed;left:50%;transform:translate(-50%,220%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;background:var(--indigo);color:#fff;border-radius:999px;box-shadow:var(--shadow-lg);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;padding:9px 9px 9px 20px;transition:transform .3s;width:max-content;max-width:calc(100vw - 28px)}
 .compare-bar.show{transform:translate(-50%,0)}
 .compare-bar b{font-size:14.5px;white-space:nowrap}
 .modal-back{position:fixed;inset:0;background:rgba(17,24,39,.55);backdrop-filter:blur(4px);z-index:80;display:none;place-items:center;padding:18px}
@@ -323,6 +323,36 @@ footer a:hover{color:var(--mint)}
 .admin{display:grid;grid-template-columns:260px 1fr;gap:26px;padding:30px 0 80px;align-items:start}
 @media(min-width:1500px){.cat-grid{grid-template-columns:repeat(5,1fr)}.grid{grid-template-columns:repeat(5,1fr)}.blog-grid{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:1900px){.cat-grid{grid-template-columns:repeat(6,1fr)}.grid{grid-template-columns:repeat(6,1fr)}.blog-grid{grid-template-columns:repeat(5,1fr)}}
+
+/* --- Admin overview redesign --- */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0}
+.kpi{border-radius:20px;padding:22px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.kpi::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.14)}
+.kpi .kpi-ic{width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.kpi b{font-size:34px;font-weight:900;display:block;line-height:1}
+.kpi span{font-size:13.5px;font-weight:700;opacity:.92}
+.kpi small{display:block;margin-top:6px;font-size:12.5px;opacity:.8}
+.kpi-1{background:linear-gradient(135deg,#22244F,#4B2FD6)}
+.kpi-2{background:linear-gradient(135deg,#4B2FD6,#7657F6)}
+.kpi-3{background:linear-gradient(135deg,#0E7C66,#35D6B0)}
+.kpi-4{background:linear-gradient(135deg,#191B3E,#22244F)}
+.quick-row{display:flex;gap:12px;flex-wrap:wrap;margin:4px 0 22px}
+.quick-row .btn{padding:13px 20px;font-size:15px}
+.ov-cols{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:start}
+.ov-cols .panel{margin-top:0}
+.check-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.check-list li{display:flex;gap:12px;align-items:flex-start;background:#F6F7FF;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.check-list .ck{width:26px;height:26px;border-radius:50%;flex:0 0 26px;display:flex;align-items:center;justify-content:center;background:#E4E6F5;color:#8A8FB3;font-weight:900;font-size:13px}
+.check-list li.done .ck{background:var(--mint);color:#0B2E25}
+.check-list b{display:block;font-size:15px}
+.check-list p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.cat-bars{display:grid;gap:10px;margin-top:14px}
+.cat-bar{display:grid;grid-template-columns:150px 1fr 30px;gap:10px;align-items:center;font-size:13.5px;font-weight:700}
+.cat-bar .track{height:10px;border-radius:99px;background:#ECEEFA;overflow:hidden}
+.cat-bar .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#7657F6,#35D6B0)}
+@media(max-width:1100px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.ov-cols{grid-template-columns:1fr}}
+@media(max-width:560px){.kpi-grid{grid-template-columns:1fr}.cat-bar{grid-template-columns:110px 1fr 26px}}
+
 .wrap.admin-full{max-width:none;width:100%;padding:0 36px;min-height:100vh}
 body.admin-mode header.nav,body.admin-mode footer,body.admin-mode .compare-bar,body.admin-mode #compareBar{display:none!important;visibility:hidden!important}
 .admin-topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0 6px;border-bottom:1px solid var(--border);margin-bottom:8px}
@@ -1457,24 +1487,52 @@ function viewAdmin(params){
    +'</nav><section class="admin-main">'+body+'</section></div></div>';
 }
 function statCard(v,l){return '<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>';}
+function kpiCard(cls,ic,v,l,sub){return '<div class="kpi '+cls+'"><div class="kpi-ic">'+icon(ic,22)+'</div><b>'+v+'</b><span>'+l+'</span>'+(sub?'<small>'+sub+'</small>':'')+'</div>';}
 function adminOverview(){
   var featured=LISTINGS.filter(function(i){return i.featured;}).length;
+  var trending=LISTINGS.filter(function(i){return i.trending;}).length;
   var clickCounts={};state.clicks.forEach(function(c){clickCounts[c.id]=(clickCounts[c.id]||0)+1;});
   var popular=LISTINGS.slice().sort(function(a,b){
     return (clickCounts[b.id]||0)-(clickCounts[a.id]||0)||b.popular-a.popular;}).slice(0,5);
-  return '<h2>Overview</h2><p class="muted">Analytics from this browser only — real outbound clicks recorded here; commissions are confirmed in Fiverr Affiliates reports.</p>'
-   +'<div class="stat-grid">'+statCard(LISTINGS.length,"Total listings")+statCard(CATEGORIES.length,"Total categories")
-   +statCard(featured,"Featured listings")+statCard(state.clicks.length,"Outbound affiliate clicks")+'</div>'
-   +'<div class="panel" style="margin-top:0"><h2 style="font-size:19px">Recent activity</h2>'
+  var maxCat=1;var catCounts=CATEGORIES.map(function(c){var n=LISTINGS.filter(function(i){return i.cat===c.id;}).length;if(n>maxCat)maxCat=n;return {name:c.name,n:n};});
+  var steps=[
+   ["Sign up for Fiverr Affiliates","Get approved and generate your affiliate deep links in the Fiverr Affiliates dashboard.",false],
+   ["Add your first service","Catalog is empty right now — add a real Fiverr gig with its affiliate link.",LISTINGS.length>0],
+   ["Feature your best services","Mark standout gigs as Featured so they lead the homepage.",featured>0],
+   ["Watch the clicks grow","Outbound clicks appear here and in Analytics as visitors head to Fiverr.",state.clicks.length>0]
+  ];
+  return '<h2>Overview</h2><p class="muted">Your FindFreelancer control room — catalog, clicks and next steps at a glance. Analytics from this browser only; commissions are confirmed in Fiverr Affiliates reports.</p>'
+   +'<div class="kpi-grid">'
+   +kpiCard("kpi-1","brief",LISTINGS.length,"Total listings",LISTINGS.length?"Live in the catalog":"Catalog is empty — add your first service")
+   +kpiCard("kpi-2","chart",state.clicks.length,"Outbound affiliate clicks",state.clicks.length?"Visitors sent to Fiverr":"No clicks recorded yet")
+   +kpiCard("kpi-3","spark",featured,"Featured listings",trending+" trending right now")
+   +kpiCard("kpi-4","globe",CATEGORIES.length,"Categories","Ready for listings")
+   +'</div>'
+   +'<div class="quick-row"><a class="btn btn-primary" href="#/admin?section=add">+ Add New Service</a>'
+   +'<a class="btn btn-ghost" href="#/admin?section=manage">Manage Services</a>'
+   +'<a class="btn btn-ghost" href="#/admin?section=analytics">View Analytics</a>'
+   +'<a class="btn btn-ghost" href="#/admin?section=settings">Settings</a></div>'
+   +'<div class="ov-cols"><div>'
+   +'<div class="panel"><h2 style="font-size:19px">Getting started</h2><ul class="check-list">'
+   +steps.map(function(st,i){return '<li'+(st[2]?' class="done"':'')+'><span class="ck">'+(st[2]?"✓":(i+1))+'</span><div><b>'+st[0]+'</b><p>'+st[1]+'</p></div></li>';}).join("")
+   +'</ul></div>'
+   +'<div class="panel"><h2 style="font-size:19px">Recent activity</h2>'
    +(state.activity.length?'<ul class="activity">'+state.activity.slice(0,8).map(function(a){
       return '<li><span>'+esc(a.text)+'</span><time>'+new Date(a.ts).toLocaleString()+'</time></li>';}).join("")+'</ul>'
      :'<p class="muted">No activity yet. Add a listing, toggle featured/trending, or click a “View on Fiverr” button and it will appear here.</p>')
-   +'</div><div class="panel"><h2 style="font-size:19px">Popular services</h2><ul class="activity">'
-   +popular.map(function(i){return '<li><span><a href="#/service/'+i.id+'" style="color:var(--indigo);font-weight:700">'+esc(i.title)+'</a></span><time>'+(clickCounts[i.id]||0)+' clicks</time></li>';}).join("")
-   +'</ul></div>';
+   +'</div></div><div>'
+   +'<div class="panel"><h2 style="font-size:19px">Popular services</h2>'
+   +(popular.length?'<ul class="activity">'
+   +popular.map(function(i){return '<li><span><button data-edit="'+i.id+'" style="background:none;border:0;padding:0;color:var(--indigo);font-weight:700;cursor:pointer;font:inherit;text-align:left">'+esc(i.title)+'</button></span><time>'+(clickCounts[i.id]||0)+' clicks</time></li>';}).join("")
+   +'</ul>':'<p class="muted">No listings yet — your most-clicked services will appear here once the catalog is live.</p>')
+   +'</div>'
+   +'<div class="panel"><h2 style="font-size:19px">Listings by category</h2><div class="cat-bars">'
+   +catCounts.map(function(c){return '<div class="cat-bar"><span>'+esc(c.name)+'</span><span class="track"><span class="fill" style="display:block;width:'+Math.round(c.n/maxCat*100)+'%"></span></span><span>'+c.n+'</span></div>';}).join("")
+   +'</div></div>'
+   +'</div></div>';
 }
 function adminRow(i){
-  return '<tr data-row="'+i.id+'"><td><a href="#/service/'+i.id+'" style="color:var(--indigo);font-weight:700">'+esc(i.title)+'</a><br><span class="muted" style="font-size:13px">'+esc(i.seller)+' · ★ '+i.rating.toFixed(1)+' ('+fmt(i.reviews)+')</span></td>'
+  return '<tr data-row="'+i.id+'"><td><button data-edit="'+i.id+'" style="background:none;border:0;padding:0;color:var(--indigo);font-weight:700;cursor:pointer;font:inherit;text-align:left">'+esc(i.title)+'</button><br><span class="muted" style="font-size:13px">'+esc(i.seller)+' · ★ '+i.rating.toFixed(1)+' ('+fmt(i.reviews)+')</span></td>'
    +'<td class="hide-m">'+esc(catOf(i.cat).name)+'</td><td><b>$'+i.price+'</b></td>'
    +'<td><button class="tgl'+(i.featured?" on":"")+'" data-tgl="featured" data-id="'+i.id+'" aria-pressed="'+i.featured+'">'+(i.featured?"Featured ✓":"Feature")+'</button></td>'
    +'<td><button class="tgl'+(i.trending?" on":"")+'" data-tgl="trending" data-id="'+i.id+'" aria-pressed="'+i.trending+'">'+(i.trending?"Trending ✓":"Trend")+'</button></td>'
@@ -1864,7 +1922,7 @@ function route(){
   else if(path==="/setup"){name="setup";html=viewSetup();}
   else{name="notfound";html=viewNotFound();}
   app.innerHTML=html;
-  document.body.classList.toggle("admin-mode",name==="admin");
+  document.body.classList.toggle("admin-mode",name==="admin");var cb=document.getElementById("compareBar");if(cb){cb.style.display=(name==="admin")?"none":"";cb.classList.remove("show");}
   if(TITLES[name]&&path.indexOf("/service/")!==0&&path.indexOf("/guide/")!==0)
     document.title=CONFIG.brandName+" — "+TITLES[name];
   document.querySelectorAll("#navLinks a").forEach(function(a){
