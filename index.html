@@ -61,7 +61,6 @@ img,svg{display:block;max-width:100%}
 .badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.02em}
 .badge-featured{background:var(--violet);color:#fff}
 .badge-trending{background:var(--mint);color:#07332A}
-.badge-demo{background:#FFF4E0;color:#8A5A12;border:1px solid #F3D9A8}
 .badge-cat{background:var(--light-violet);color:var(--violet-hover)}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--violet)}
 .eyebrow::before{content:"";width:22px;height:2px;background:var(--mint);border-radius:2px}
@@ -320,10 +319,15 @@ footer a:hover{color:var(--mint)}
 .faq-item .faq-a p:last-child{margin-bottom:0}
 .foot-cats{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 .mobile-menu .mm-label{display:block;padding:14px 6px 4px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.demo-strip{background:#FFF4E0;color:#7A520D;font-size:13px;font-weight:600;text-align:center;padding:9px 18px}
-.demo-strip a{color:#7A520D;text-decoration:underline}
 /* ---------- Admin dashboard ---------- */
-.admin{display:grid;grid-template-columns:236px 1fr;gap:26px;padding:30px 0 80px;align-items:start}
+.admin{display:grid;grid-template-columns:260px 1fr;gap:26px;padding:30px 0 80px;align-items:start}
+.wrap.admin-full{max-width:none;width:100%;padding:0 36px;min-height:100vh}
+body.admin-mode header.nav,body.admin-mode footer,body.admin-mode .compare-bar{display:none!important}
+.admin-topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0 6px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.admin-brand{font-weight:800;font-size:19px;color:var(--indigo);letter-spacing:-.02em}
+.admin-brand span{color:var(--violet);font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-left:8px}
+.admin-full .page-head{max-width:none}
+@media(max-width:900px){.wrap.admin-full{padding:0 16px}}
 .admin-side{background:var(--indigo);border-radius:22px;padding:20px 14px;position:sticky;top:88px}
 .admin-side h3{color:#fff;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:2px 12px 12px}
 .admin-side a{display:flex;align-items:center;gap:10px;min-height:44px;padding:9px 12px;border-radius:12px;color:#C9CBE8;font-weight:700;font-size:14.5px}
@@ -439,7 +443,6 @@ footer a:hover{color:var(--mint)}
 </head>
 <body>
 <a class="skip-link" href="#app" onclick="document.getElementById('app').focus();return false;">Skip to content</a>
-<div class="demo-strip">Demo preview — listings, sellers, ratings and prices are sample content. Replace them with your approved affiliate listings before launch. <a href="#/setup">Setup guide</a></div>
 <header class="nav">
   <div class="wrap nav-in">
     <a class="logo" href="#/" aria-label="FindFreelancer home">
@@ -488,7 +491,7 @@ footer a:hover{color:var(--mint)}
     <nav aria-label="Company"><h4>Company</h4><a href="#/about">About us</a><a href="#/faq">FAQ</a><a href="#/contact">Contact us</a><a href="#/admin">Admin dashboard</a><a href="#/setup">Setup &amp; launch guide</a></nav>
     <nav aria-label="Legal"><h4>Legal</h4><a href="#/privacy">Privacy policy</a><a href="#/terms">Terms of use</a><a href="#/disclosure">Affiliate disclosure</a><a href="#/faq">Buying FAQ</a></nav>
   </div>
-  <div class="foot-bottom"><span>© <span id="year"></span> <span data-brand>FindFreelancer</span>. All rights reserved.</span><span style="display:flex;gap:18px;flex-wrap:wrap"><a href="#/privacy" style="display:inline;min-height:0">Privacy</a><a href="#/terms" style="display:inline;min-height:0">Terms</a><a href="#/disclosure" style="display:inline;min-height:0">Disclosure</a><a href="#/faq" style="display:inline;min-height:0">FAQ</a><a href="#/contact" style="display:inline;min-height:0">Contact</a></span><span>Demo catalog — sample listings for design preview.</span></div>
+  <div class="foot-bottom"><span>© <span id="year"></span> <span data-brand>FindFreelancer</span>. All rights reserved.</span><span style="display:flex;gap:18px;flex-wrap:wrap"><a href="#/privacy" style="display:inline;min-height:0">Privacy</a><a href="#/terms" style="display:inline;min-height:0">Terms</a><a href="#/disclosure" style="display:inline;min-height:0">Disclosure</a><a href="#/faq" style="display:inline;min-height:0">FAQ</a><a href="#/contact" style="display:inline;min-height:0">Contact</a></span><span>Independent discovery platform — not affiliated with Fiverr.</span></div>
 </footer>
 <div class="compare-bar" id="compareBar" role="region" aria-label="Comparison tray">
   <b id="compareText">0 to compare</b>
@@ -534,35 +537,9 @@ var CATEGORIES = [
   {id:"business", name:"Business Services", icon:"brief", tint:"#E7FBF5", ink:"#159B72", blurb:"Plans, research and virtual support"}
 ];
 
-/* Demo catalog. Replace each item with a real, approved listing:
-   keep the same fields and paste your affiliate link into affiliateUrl. */
-var DEMO_LINK = "https://www.fiverr.com/";
-var LISTINGS = [
- {id:1,title:"I will design a minimalist logo and complete brand identity",cat:"logo-branding",seller:"studio.north",level:"Top Rated Seller",rating:4.9,reviews:2841,price:45,delivery:"3 days",featured:true,trending:true,popular:98,added:2,tags:["logo","branding","minimalist","identity"],desc:"A clean, timeless logo system for startups and growing brands — primary logo, alternates, color palette and typography, delivered in every format you need for print and web.",includes:["3 initial logo concepts","Primary + secondary logo","Color palette & typography","Vector source files (AI, EPS, SVG)","Social media profile kit","Unlimited revisions on the final concept"],affiliateUrl:DEMO_LINK},
- {id:2,title:"I will create a luxury monogram logo for your brand",cat:"logo-branding",seller:"atelier.mono",level:"Level 2 Seller",rating:4.8,reviews:1196,price:35,delivery:"2 days",featured:false,trending:false,popular:81,added:9,tags:["logo","luxury","monogram"],desc:"An elegant monogram mark with a premium feel, ideal for boutiques, consultants and personal brands that want to look established from day one.",includes:["2 monogram concepts","Gold & monochrome versions","Transparent PNG files","Brand mini-guide PDF","2 revision rounds"],affiliateUrl:DEMO_LINK},
- {id:3,title:"I will design eye-catching social media posts and banners",cat:"graphic-design",seller:"pixelforge",level:"Top Rated Seller",rating:5.0,reviews:3520,price:25,delivery:"1 day",featured:true,trending:true,popular:99,added:1,tags:["social media","instagram","banner","posts"],desc:"Scroll-stopping graphics sized for every platform, designed around your brand colors so your feed looks consistent and professional.",includes:["10 custom post designs","Story & banner sizes","Editable source files","Brand color matching","24-hour first delivery"],affiliateUrl:DEMO_LINK},
- {id:4,title:"I will design modern product packaging and labels",cat:"graphic-design",seller:"boxandlabel",level:"Level 2 Seller",rating:4.9,reviews:864,price:60,delivery:"4 days",featured:false,trending:false,popular:74,added:14,tags:["packaging","label","box design"],desc:"Shelf-ready packaging that explains your product at a glance, with print-ready files and dielines prepared for your printer.",includes:["Front & back label design","Print-ready CMYK files","3D mockup preview","Dieline setup","2 revision rounds"],affiliateUrl:DEMO_LINK},
- {id:5,title:"I will build a fast, modern business website",cat:"web-development",seller:"devcraft.lab",level:"Top Rated Seller",rating:4.9,reviews:1975,price:295,delivery:"7 days",featured:true,trending:true,popular:97,added:3,tags:["website","business","responsive","landing page"],desc:"A custom, mobile-first business website with clear structure, fast loading and a design that turns visitors into enquiries.",includes:["Up to 6 custom pages","Mobile-first responsive design","Contact & enquiry forms","Basic on-page SEO setup","Speed optimization","2 weeks of post-launch support"],affiliateUrl:DEMO_LINK},
- {id:6,title:"I will develop a custom web application or dashboard",cat:"web-development",seller:"stacksmith",level:"Level 2 Seller",rating:4.8,reviews:642,price:650,delivery:"14 days",featured:false,trending:false,popular:70,added:18,tags:["web app","dashboard","saas","development"],desc:"From MVP to internal tools — a clean, documented web application built around your exact workflow, with admin controls included.",includes:["Requirements & wireframe session","Custom frontend + backend","User accounts & roles","Admin dashboard","Deployment assistance","Source code handover"],affiliateUrl:DEMO_LINK},
- {id:7,title:"I will create a professional WordPress website for your business",cat:"wordpress",seller:"wpstudio.pro",level:"Top Rated Seller",rating:4.9,reviews:4210,price:150,delivery:"5 days",featured:true,trending:false,popular:95,added:5,tags:["wordpress","website","business","elementor"],desc:"A polished WordPress site you can update yourself — pages, blog, contact forms and training video included so you are never stuck.",includes:["Up to 8 pages","Premium theme setup","Blog & contact forms","Speed & security basics","How-to training video","30 days of support"],affiliateUrl:DEMO_LINK},
- {id:8,title:"I will speed up and fix your WordPress website",cat:"wordpress",seller:"turbowp",level:"Level 2 Seller",rating:4.9,reviews:1533,price:40,delivery:"1 day",featured:false,trending:true,popular:88,added:4,tags:["wordpress","speed","fix","optimization"],desc:"Slow site, errors, broken layout? A full audit and fix pass that targets loading time, Core Web Vitals and stability.",includes:["Full speed audit","Image & cache optimization","Error & bug fixes","Before/after report","Backup before changes"],affiliateUrl:DEMO_LINK},
- {id:9,title:"I will edit your YouTube videos with captions and b-roll",cat:"video-editing",seller:"cutroom.co",level:"Top Rated Seller",rating:5.0,reviews:2688,price:55,delivery:"2 days",featured:true,trending:true,popular:98,added:2,tags:["youtube","video editing","captions","reels"],desc:"Retention-focused editing for creators: tight cuts, captions, b-roll, sound design and a hook that keeps viewers watching.",includes:["Up to 15 minutes of footage","Animated captions","B-roll & stock footage","Sound design & music","Thumbnail-ready frame exports","2 revision rounds"],affiliateUrl:DEMO_LINK},
- {id:10,title:"I will create short-form ads and reels that convert",cat:"video-editing",seller:"hookandcut",level:"Level 2 Seller",rating:4.8,reviews:927,price:35,delivery:"2 days",featured:false,trending:true,popular:90,added:6,tags:["reels","tiktok","ads","short form"],desc:"Fast-paced vertical ads built around a strong first three seconds, delivered in every ratio your campaigns need.",includes:["3 vertical ad variations","Hook-first scripting help","Captions & motion text","9:16, 1:1 and 16:9 exports","Licensed music"],affiliateUrl:DEMO_LINK},
- {id:11,title:"I will create a 2D animated explainer video for your product",cat:"animation",seller:"motionmint",level:"Top Rated Seller",rating:4.9,reviews:1140,price:180,delivery:"6 days",featured:true,trending:false,popular:86,added:11,tags:["explainer","2d animation","product video"],desc:"A clear, friendly explainer that shows what your product does in under a minute — script polish, voiceover direction and animation included.",includes:["60-second animation","Script polish","Professional voiceover","Custom illustrations","Background music & SFX","Full HD delivery"],affiliateUrl:DEMO_LINK},
- {id:12,title:"I will animate your logo into a premium intro and outro",cat:"animation",seller:"introlab",level:"Level 1 Seller",rating:4.7,reviews:458,price:30,delivery:"2 days",featured:false,trending:false,popular:66,added:16,tags:["logo animation","intro","outro","youtube"],desc:"Turn your static logo into a short, polished motion ident for videos, streams and presentations.",includes:["5–8 second intro + outro","Transparent version included","Sound design","4K export","2 revision rounds"],affiliateUrl:DEMO_LINK},
- {id:13,title:"I will set up and manage your Google Ads campaigns",cat:"digital-marketing",seller:"growthmetric",level:"Top Rated Seller",rating:4.8,reviews:1320,price:120,delivery:"4 days",featured:false,trending:true,popular:89,added:7,tags:["google ads","ppc","campaigns","leads"],desc:"Campaign structure, keyword research and conversion tracking set up properly from the start, so every click is measured.",includes:["Keyword & competitor research","Campaign structure & ad copy","Conversion tracking setup","Negative keyword lists","Launch report & next steps"],affiliateUrl:DEMO_LINK},
- {id:14,title:"I will build a high-converting sales funnel and landing page",cat:"digital-marketing",seller:"funnelworks",level:"Level 2 Seller",rating:4.8,reviews:733,price:220,delivery:"7 days",featured:false,trending:false,popular:72,added:20,tags:["funnel","landing page","conversion"],desc:"A focused landing page and follow-up flow designed around one goal: turning your traffic into leads and sales.",includes:["Landing page design & copy structure","Lead magnet delivery setup","Email follow-up sequence outline","Analytics & pixel setup","A/B test suggestions"],affiliateUrl:DEMO_LINK},
- {id:15,title:"I will do a complete SEO audit with an action plan",cat:"seo",seller:"rankpath",level:"Top Rated Seller",rating:4.9,reviews:2015,price:75,delivery:"3 days",featured:true,trending:true,popular:94,added:3,tags:["seo audit","technical seo","keywords"],desc:"A plain-English audit of your site's technical health, content gaps and keyword opportunities — prioritized by impact, not jargon.",includes:["Technical SEO review","Keyword opportunity map","Competitor gap analysis","Prioritized 30-day action plan","Video walkthrough of findings"],affiliateUrl:DEMO_LINK},
- {id:16,title:"I will research low-competition keywords for your niche",cat:"seo",seller:"keyword.kitchen",level:"Level 2 Seller",rating:4.8,reviews:689,price:45,delivery:"2 days",featured:false,trending:false,popular:68,added:12,tags:["keyword research","blog","seo"],desc:"A ready-to-write list of keywords your site can realistically rank for, grouped by topic with search intent notes.",includes:["100+ keyword ideas","Difficulty & volume data","Topic clusters","Content brief outlines","Spreadsheet delivery"],affiliateUrl:DEMO_LINK},
- {id:17,title:"I will write SEO blog articles that people actually read",cat:"content-writing",seller:"clearcopy.studio",level:"Top Rated Seller",rating:4.9,reviews:3104,price:40,delivery:"3 days",featured:true,trending:false,popular:93,added:5,tags:["blog writing","seo content","articles"],desc:"Researched, human-sounding articles structured for both readers and search engines — no filler, no fluff.",includes:["1,500-word article","Keyword optimization","Headings & meta description","Internal linking suggestions","1 revision round"],affiliateUrl:DEMO_LINK},
- {id:18,title:"I will write product descriptions that sell",cat:"content-writing",seller:"shelfready",level:"Level 2 Seller",rating:4.8,reviews:1012,price:30,delivery:"2 days",featured:false,trending:false,popular:71,added:15,tags:["product descriptions","ecommerce","copywriting"],desc:"Benefit-led product copy for your store that answers buyer questions and makes the add-to-cart decision easy.",includes:["10 product descriptions","Benefit-led structure","SEO titles & bullets","Brand tone matching","Fast turnaround"],affiliateUrl:DEMO_LINK},
- {id:19,title:"I will build an AI chatbot for your website or store",cat:"ai-services",seller:"agentforge",level:"Top Rated Seller",rating:4.9,reviews:876,price:250,delivery:"7 days",featured:true,trending:true,popular:96,added:1,tags:["ai chatbot","automation","customer support"],desc:"A support chatbot trained on your own content that answers common questions instantly and hands off to you when it should.",includes:["Trained on your website & docs","Website embed setup","Lead capture flow","Human handoff rules","Usage analytics overview","2 weeks of tuning support"],affiliateUrl:DEMO_LINK},
- {id:20,title:"I will automate your business workflows with AI tools",cat:"ai-services",seller:"flowstate.ai",level:"Level 2 Seller",rating:4.8,reviews:394,price:180,delivery:"5 days",featured:false,trending:true,popular:87,added:4,tags:["automation","ai","workflows","zapier"],desc:"Connect your apps and remove repetitive manual work — lead routing, follow-ups, reports and notifications on autopilot.",includes:["Workflow audit session","Up to 5 automations built","AI summarization steps","Error alerts & logging","Documentation & training"],affiliateUrl:DEMO_LINK},
- {id:21,title:"I will manage your Instagram and create a content calendar",cat:"social-media",seller:"socialsprout",level:"Level 2 Seller",rating:4.8,reviews:1450,price:140,delivery:"7 days",featured:false,trending:true,popular:85,added:6,tags:["instagram","social media management","content calendar"],desc:"A month of planned, designed and captioned content so your profile stays active and on-brand without daily effort.",includes:["30-day content calendar","15 designed posts","Captions & hashtag sets","Story ideas","Monthly performance summary"],affiliateUrl:DEMO_LINK},
- {id:22,title:"I will design a complete social media brand kit",cat:"social-media",seller:"feedandframe",level:"Level 1 Seller",rating:4.7,reviews:322,price:50,delivery:"3 days",featured:false,trending:false,popular:63,added:19,tags:["brand kit","templates","social media"],desc:"Reusable templates for posts, stories and highlights that keep every upload looking like it came from the same brand.",includes:["12 editable templates","Highlight covers","Profile & banner set","Font & color guide","Canva-ready files"],affiliateUrl:DEMO_LINK},
- {id:23,title:"I will write a professional business plan for your startup",cat:"business",seller:"planandpitch",level:"Top Rated Seller",rating:4.9,reviews:1587,price:160,delivery:"6 days",featured:true,trending:false,popular:84,added:8,tags:["business plan","startup","pitch deck"],desc:"An investor-ready plan with market research, financial projections and a clear story about why your business wins.",includes:["Market & competitor research","3-year financial projections","Executive summary","Pitch deck outline","2 revision rounds"],affiliateUrl:DEMO_LINK},
- {id:24,title:"I will be your virtual assistant for research and admin",cat:"business",seller:"deskhero",level:"Level 2 Seller",rating:4.9,reviews:2240,price:20,delivery:"1 day",featured:false,trending:false,popular:79,added:10,tags:["virtual assistant","research","admin","data entry"],desc:"Reliable help with research, spreadsheets, inbox organization and the small tasks that eat your week.",includes:["5 hours of support","Web research & data entry","Spreadsheet organization","Daily progress updates","Confidentiality assured"],affiliateUrl:DEMO_LINK}
-];
+/* Catalog. Real listings are added through the Admin Panel with approved
+   Fiverr affiliate URLs. The catalog starts empty until listings are added. */
+var LISTINGS=[];
 
 var GUIDES = [
  {id:"choose-seller",date:"Dec 12, 2026",cat:"Buying guide",mins:6,title:"How to choose the right Fiverr seller (without wasting money)",excerpt:"Ratings alone do not tell the whole story. Here is the five-minute check experienced buyers run before placing an order.",icon:"pen",body:["A 5.0 rating with twelve reviews and a 4.9 rating with two thousand reviews are very different signals. Volume tells you the seller delivers consistently; the rating tells you how those deliveries land. Start there, then look deeper.","Read the three most recent reviews, not the best ones. Recent reviews show the seller's current workload and communication style. Look for mentions of revisions, deadlines and how problems were handled — that is where quality shows.","Before ordering, send one short message describing your project and ask a specific question. The speed and clarity of the reply predicts the whole experience. If the answer is generic, keep looking. Finally, compare what is actually included in each package: source files, revisions and commercial rights are where cheap gigs quietly become expensive."]},
@@ -621,13 +598,13 @@ function avatarColor(name){var cols=["#7657F6","#159B72","#22244F","#6242E8","#0
 function initials(name){return name.replace(/[^a-zA-Z ]/g," ").trim().split(/\s+/).map(function(w){return w[0];}).join("").slice(0,2).toUpperCase()||"S";}
 
 var state={favorites:{},compare:[],outboundClicks:0,clicks:[],activity:[]};
-/* Demo persistence via localStorage: NOT a secure database. Production needs
+/* Catalog persistence via localStorage until the backend phase adds
    server-side storage, secure auth and server-side click tracking. */
-var STORE_KEY="findfreelancer_demo_v1";
-function saveDemo(){try{localStorage.setItem(STORE_KEY,JSON.stringify({
+var STORE_KEY="findfreelancer_v2";
+function saveData(){try{localStorage.setItem(STORE_KEY,JSON.stringify({
   listings:LISTINGS,categories:CATEGORIES,clicks:state.clicks,activity:state.activity,
   brandName:CONFIG.brandName,contactEmail:CONFIG.contactEmail}));}catch(e){}}
-function loadDemo(){try{var raw=localStorage.getItem(STORE_KEY)||localStorage.getItem("finefreelancer_demo_v1")||localStorage.getItem("yourbrand_demo_v1");if(!raw)return;
+function loadData(){try{var raw=localStorage.getItem(STORE_KEY);if(!raw)return;
   var d=JSON.parse(raw);
   if(Array.isArray(d.listings)&&d.listings.length)LISTINGS=d.listings;
   if(Array.isArray(d.categories)&&d.categories.length)CATEGORIES=d.categories;
@@ -637,17 +614,17 @@ function loadDemo(){try{var raw=localStorage.getItem(STORE_KEY)||localStorage.ge
   if(d.contactEmail&&d.contactEmail!=="hello@example.com")CONFIG.contactEmail=d.contactEmail.replace(/finefreelancer/g,"findfreelancer");
   state.outboundClicks=state.clicks.length;}catch(e){}}
 function logActivity(text){state.activity.unshift({ts:Date.now(),text:text});
-  state.activity=state.activity.slice(0,30);saveDemo();}
+  state.activity=state.activity.slice(0,30);saveData();}
 function validAffiliateUrl(u){if(!u)return false;
   try{var url=new URL(u);return url.protocol==="https:"||url.protocol==="http:";}catch(e){return false;}}
-loadDemo();
+loadData();
 var toastTimer=null;
 function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},2600);}
 
 function cardHTML(item){
   var c=catOf(item.cat), fav=state.favorites[item.id], inCmp=state.compare.indexOf(item.id)>-1;
   return '<article class="card"><div class="card-thumb">'+thumb(item)
-   +'<div class="card-badges">'+(item.featured?'<span class="badge badge-featured">Featured</span>':"")+(item.trending?'<span class="badge badge-trending">Trending</span>':"")+'<span class="badge badge-demo">Demo</span></div>'
+   +'<div class="card-badges">'+(item.featured?'<span class="badge badge-featured">Featured</span>':"")+(item.trending?'<span class="badge badge-trending">Trending</span>':"")+'</div>'
    +'<button class="fav-btn'+(fav?" on":"")+'" data-fav="'+item.id+'" aria-label="'+(fav?"Remove from":"Save to")+' favorites: '+esc(item.title)+'" aria-pressed="'+!!fav+'">'+icon("heart",18,2.2)+'</button></div>'
    +'<div class="card-body"><span class="card-cat">'+esc(c.name)+'</span>'
    +'<a class="card-title" href="#/service/'+item.id+'">'+esc(item.title)+'</a>'
@@ -698,7 +675,7 @@ function openCompare(){
   var html='<div class="table-wrap"><table><thead><tr><th></th>'+items.map(function(i){return "<th style='text-transform:none;letter-spacing:0;font-size:14px;color:var(--indigo)'><a href='#/service/"+i.id+"' data-close-modal>"+esc(i.title)+"</a></th>";}).join("")+"</tr></thead><tbody>";
   rows.forEach(function(r){html+="<tr><td><b>"+r[0]+"</b></td>"+items.map(function(i){return "<td>"+r[1](i)+"</td>";}).join("")+"</tr>";});
   html+="<tr><td></td>"+items.map(function(i){return "<td><a class='btn btn-primary btn-sm' href='#/service/"+i.id+"' data-close-modal>View service</a></td>";}).join("")+"</tr></tbody></table></div>";
-  html+='<p class="disclosure-note">Demo data shown for design preview. Prices and ratings must be replaced with verified listing details before launch.</p>';
+  html+='<p class="disclosure-note">Prices and ratings are shown as listed by the seller on Fiverr when the listing was added. Always confirm the current price and package details on the gig page before ordering.</p>';
   body.innerHTML=html;
   body.querySelectorAll("[data-close-modal]").forEach(function(a){a.addEventListener("click",closeModal);});
   document.getElementById("modalBack").classList.add("open");
@@ -716,7 +693,7 @@ function viewHome(){
   var recent=LISTINGS.slice().sort(function(a,b){return a.added-b.added;}).slice(0,4);
   var h1=featured[0],h2=featured[1];
   var html='<section class="hero"><div class="wrap hero-in"><div>'
-   +'<span class="hero-badge"><i></i>Independent discovery platform · Demo catalog</span>'
+   +'<span class="hero-badge"><i></i>Independent discovery platform</span>'
    +'<h1>Discover the Right Freelance Service for <em>Every Project.</em></h1>'
    +'<p class="hero-sub">Explore handpicked freelance services, compare creative solutions, and find the right talent for your next big idea.</p>'
    +'<form class="searchbar" id="heroSearch" role="search"><label class="field">'
@@ -726,10 +703,13 @@ function viewHome(){
    +'<button class="btn btn-primary" type="submit">Search</button></form>'
    +'<div class="popular"><span>Popular:</span>'+["Logo Design","Website Development","Video Editing","SEO Services","AI Automation","Social Media Design"].map(function(t){return '<button class="chip" data-popular="'+t+'">'+t+'</button>';}).join("")+'</div>'
    +'<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn btn-mint" href="#/explore">Explore Services</a><button class="btn" id="browseCats" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.35)">Browse Categories</button></div>'
-   +'<div class="hero-stats"><div><b>12</b><span>service categories</span></div><div><b>'+LISTINGS.length+'</b><span>demo listings to explore</span></div><div><b>3</b><span>services side-by-side compare</span></div></div>'
+   +'<div class="hero-stats"><div><b>12</b><span>service categories</span></div><div><b>'+LISTINGS.length+'</b><span>curated listings</span></div><div><b>3</b><span>services side-by-side compare</span></div></div>'
    +'</div><div class="hero-visual" aria-hidden="true">'
-   +'<div class="hv-card hv-1"><div class="thumb">'+thumb(h1)+'</div><div class="hv-title">'+esc(h1.title)+'</div><div class="hv-meta"><span><span class="star">★</span> '+h1.rating.toFixed(1)+' ('+fmt(h1.reviews)+')</span><span>From <b>$'+h1.price+'</b></span></div></div>'
-   +'<div class="hv-card hv-2"><div class="thumb">'+thumb(h2)+'</div><div class="hv-title">'+esc(h2.title)+'</div><div class="hv-meta"><span><span class="star">★</span> '+h2.rating.toFixed(1)+' ('+fmt(h2.reviews)+')</span><span>From <b>$'+h2.price+'</b></span></div></div>'
+   +(h1&&h2
+     ?'<div class="hv-card hv-1"><div class="thumb">'+thumb(h1)+'</div><div class="hv-title">'+esc(h1.title)+'</div><div class="hv-meta"><span><span class="star">★</span> '+h1.rating.toFixed(1)+' ('+fmt(h1.reviews)+')</span><span>From <b>$'+h1.price+'</b></span></div></div>'
+      +'<div class="hv-card hv-2"><div class="thumb">'+thumb(h2)+'</div><div class="hv-title">'+esc(h2.title)+'</div><div class="hv-meta"><span><span class="star">★</span> '+h2.rating.toFixed(1)+' ('+fmt(h2.reviews)+')</span><span>From <b>$'+h2.price+'</b></span></div></div>'
+     :'<div class="hv-card hv-1"><div class="hv-title">Logo & Branding</div><div class="hv-meta"><span>Logos, brand identity, guidelines</span></div></div>'
+      +'<div class="hv-card hv-2"><div class="hv-title">AI Automation</div><div class="hv-meta"><span>Chatbots, workflows, AI tools</span></div></div>')
    +'<div class="hv-pill hv-p1">'+icon("shield",17,2.2)+' Curated picks <small>not endless listings</small></div>'
    +'<div class="hv-pill hv-p2">'+icon("zap",17,2.2)+' Compare in minutes</div>'
    +'</div></div></section>';
@@ -738,15 +718,18 @@ function viewHome(){
    +sectionHead("Browse by category","What do you need done?","Twelve focused categories covering the services businesses and creators hire most.")
    +'<div class="cat-grid">'+CATEGORIES.map(function(c){
       var n=LISTINGS.filter(function(i){return i.cat===c.id;}).length;
-      return '<button class="cat-card" data-cat="'+c.id+'"><span class="cat-ico" style="background:'+c.tint+';color:'+c.ink+'">'+icon(c.icon,24,1.9)+'</span><h3>'+esc(c.name)+'</h3><p>'+esc(c.blurb)+'</p><span class="go">'+n+' demo services '+icon("arrow",15,2.4)+'</span></button>';
+      return '<button class="cat-card" data-cat="'+c.id+'"><span class="cat-ico" style="background:'+c.tint+';color:'+c.ink+'">'+icon(c.icon,24,1.9)+'</span><h3>'+esc(c.name)+'</h3><p>'+esc(c.blurb)+'</p><span class="go">'+n+' services '+icon("arrow",15,2.4)+'</span></button>';
     }).join("")+'</div></div></section>';
 
+  if(featured.length){
   html+='<section class="section" style="padding-top:8px"><div class="wrap">'
-   +sectionHead("Featured services","Hand-picked standouts","Our editors' featured demo listings — strong ratings, clear packages and fast delivery.","#/explore?filter=featured","View all featured")
+   +sectionHead("Featured services","Hand-picked standouts","Our editors' featured listings — strong ratings, clear packages and fast delivery.","#/explore?filter=featured","View all featured")
    +'<div class="grid">'+featured.map(cardHTML).join("")+'</div></div></section>';
+  }
 
+  if(trending.length){
   html+='<section class="section" style="padding-top:8px"><div class="wrap">'
-   +sectionHead("Trending now","What buyers are hiring this week","Ranked by popularity in the demo catalog. Add any two to Compare to see them side by side.","#/explore?filter=trending","View trending")
+   +sectionHead("Trending now","What buyers are hiring this week","Ranked by popularity in the catalog. Add any two to Compare to see them side by side.","#/explore?filter=trending","View trending")
    +'<div class="trend-list">'+trending.map(function(item,idx){
       var inCmp=state.compare.indexOf(item.id)>-1;
       return '<div class="trend-row"><div class="trend-num">'+(idx+1)+'</div><div class="trend-thumb">'+thumb(item)+'</div>'
@@ -754,14 +737,19 @@ function viewHome(){
        +'<div class="price"><small>From</small><b>$'+item.price+'</b></div>'
        +'<button class="btn btn-ghost btn-sm cmp-btn'+(inCmp?" on":"")+'" data-compare="'+item.id+'" aria-pressed="'+inCmp+'">'+(inCmp?"Added ✓":"Compare")+'</button></div>';
     }).join("")+'</div></div></section>';
-
+  }
+  if(recent.length){
   html+='<section class="section" style="padding-top:8px"><div class="wrap">'
-   +sectionHead("Recently added","Fresh to the catalog","The newest demo listings added to the platform.","#/explore?sort=newest","View newest")
+   +sectionHead("Recently added","Fresh to the catalog","The newest listings added to the platform.","#/explore?sort=newest","View newest")
    +'<div class="grid">'+recent.map(cardHTML).join("")+'</div></div></section>';
+  }
+  if(!LISTINGS.length){
+  html+='<section class="section" style="padding-top:8px"><div class="wrap"><div class="empty"><h3>Our first curated listings are on the way</h3><p class="muted">We are adding hand-checked Fiverr services category by category. Browse the categories and guides below, and check back soon for live listings.</p><p style="margin-top:18px"><a class="btn btn-primary" href="#/blog">Read the buying guides</a></p></div></div></section>';
+  }
 
   html+='<section class="section" style="padding-top:8px"><div class="wrap why"><div>'
    +'<span class="eyebrow">Why '+esc(CONFIG.brandName)+'</span><h2>Discovery, done properly.</h2>'
-   +'<p class="muted" style="margin-top:14px;font-size:16.5px">Marketplaces list everything. We shortlist. At launch, every category is curated around clear packages, verified sellers and clearly labeled starting prices. The catalog in this preview is illustrative demo data. — then you book on Fiverr with its payment protection and messaging built in.</p>'
+   +'<p class="muted" style="margin-top:14px;font-size:16.5px">Marketplaces list everything. We shortlist. At launch, every category is curated around clear packages, verified sellers and clearly labeled starting prices. — then you book on Fiverr with its payment protection and messaging built in.</p>'
    +'<p style="margin-top:24px"><a class="btn btn-primary" href="#/explore">Start exploring '+icon("arrow",16,2.2)+'</a> <a class="btn btn-ghost" href="#/about">How we curate</a></p></div>'
    +'<div class="why-list">'
    +[["shield","Curated Service Discovery","At launch, listings are added manually and checked for clear scope, verified reviews and working links before they appear."],
@@ -799,7 +787,7 @@ function viewHome(){
    +'</div></div></section>';
 
   html+='<section class="section" style="padding-top:8px"><div class="wrap"><div class="cta"><div>'
-   +'<h2>Your next project deserves the right expert.</h2><p>Browse the demo catalog, try the filters and comparison, and see how quickly a shortlist comes together.</p></div>'
+   +'<h2>Your next project deserves the right expert.</h2><p>Browse the catalog, try the filters and comparison, and see how quickly a shortlist comes together.</p></div>'
    +'<a class="btn btn-mint" href="#/explore">Explore services '+icon("arrow",16,2.4)+'</a></div></div></section>';
   return html;
 }
@@ -854,7 +842,7 @@ function viewExplore(params){
   var catName=filters.cat?catOf(filters.cat).name:"";
   return '<div class="wrap"><div class="page-head"><span class="eyebrow">Explore services</span>'
    +'<h1>'+(catName?esc(catName)+" services":"Find your freelance expert")+'</h1>'
-   +'<p>Search and filter the demo catalog by category, budget and rating. Shortlist with Compare, then continue to the original gig on Fiverr.</p></div>'
+   +'<p>Search and filter the catalog by category, budget and rating. Shortlist with Compare, then continue to the original gig on Fiverr.</p></div>'
    +'<div class="explore"><aside class="filters" id="filterPanel" aria-label="Search filters">'
    +'<h3>Search</h3><label class="f-search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
    +'<input type="search" id="fQ" placeholder="Skill, service, seller…" value="'+esc(filters.q)+'" aria-label="Search services"></label>'
@@ -882,8 +870,10 @@ function viewExplore(params){
 function renderResults(){
   var out=applyFilters(),box=document.getElementById("results");
   document.getElementById("resultCount").textContent=out.length+(out.length===1?" service":" services")+" found";
-  if(!out.length){box.innerHTML='<div class="empty"><h3>No services match those filters</h3><p class="muted">Try a wider budget, a lower minimum rating, or a different keyword.</p><p style="margin-top:18px"><button class="btn btn-primary" id="emptyClear">Clear filters</button></p></div>';
-    document.getElementById("emptyClear").addEventListener("click",clearFilters);return;}
+  if(!out.length){box.innerHTML=!LISTINGS.length
+    ?'<div class="empty"><h3>Listings are being added</h3><p class="muted">Our first curated Fiverr services are on the way, category by category. Browse the categories and buying guides in the meantime.</p><p style="margin-top:18px"><a class="btn btn-primary" href="#/blog">Read the buying guides</a></p></div>'
+    :'<div class="empty"><h3>No services match those filters</h3><p class="muted">Try a wider budget, a lower minimum rating, or a different keyword.</p><p style="margin-top:18px"><button class="btn btn-primary" id="emptyClear">Clear filters</button></p></div>';
+    var ec=document.getElementById("emptyClear");if(ec)ec.addEventListener("click",clearFilters);return;}
   box.innerHTML='<div class="grid grid-3">'+out.map(cardHTML).join("")+'</div>';
   bindCards(box);
 }
@@ -925,7 +915,7 @@ function bindExplore(){
 /* ---------- Service detail ---------- */
 function viewService(id){
   var item=byId(id);
-  if(!item)return '<div class="wrap section"><div class="empty"><h3>Service not found</h3><p class="muted">This listing may have been removed from the demo catalog.</p><p style="margin-top:18px"><a class="btn btn-primary" href="#/explore">Explore services</a></p></div></div>';
+  if(!item)return '<div class="wrap section"><div class="empty"><h3>Service not found</h3><p class="muted">This listing may have been removed from the catalog.</p><p style="margin-top:18px"><a class="btn btn-primary" href="#/explore">Explore services</a></p></div></div>';
   var c=catOf(item.cat);
   var related=LISTINGS.filter(function(i){return i.cat===item.cat&&i.id!==item.id;})
     .concat(LISTINGS.filter(function(i){return i.cat!==item.cat&&i.featured;})).slice(0,4);
@@ -935,7 +925,7 @@ function viewService(id){
    +'<div class="detail"><div>'
    +'<div style="display:flex;gap:7px;flex-wrap:wrap"><span class="badge badge-cat">'+esc(c.name)+'</span>'
    +(item.featured?'<span class="badge badge-featured">Featured</span>':"")+(item.trending?'<span class="badge badge-trending">Trending</span>':"")
-   +'<span class="badge badge-demo">Demo listing</span></div>'
+   +'</div>'
    +'<h1>'+esc(item.title)+'</h1>'
    +'<div class="seller" style="font-size:15px"><span class="avatar" style="background:'+avatarColor(item.seller)+'">'+initials(item.seller)+'</span>'
    +'<span><b>'+esc(item.seller)+'</b> · '+esc(item.level)+' &nbsp; <span class="star">★</span> <b>'+item.rating.toFixed(1)+'</b> ('+fmt(item.reviews)+' reviews)</span></div>'
@@ -962,7 +952,7 @@ function viewService(id){
       ?'<a class="btn btn-primary btn-block" id="affiliateBtn" href="'+esc(item.affiliateUrl)+'" target="_blank" rel="noopener noreferrer sponsored">View on Fiverr '+icon("ext",16,2.2)+'</a>'
       :'<div class="form-error" role="alert" style="margin:0">No affiliate link is configured for this listing yet. Add a valid Fiverr affiliate URL in the admin dashboard to enable this button.</div>')
    +'<button class="btn btn-ghost btn-block cmp-btn'+(inCmp?" on":"")+'" data-compare="'+item.id+'" aria-pressed="'+inCmp+'" style="margin-top:10px">'+(inCmp?"Added to compare ✓":"Add to compare")+'</button>'
-   +'<p class="disclosure-note"><b>Affiliate disclosure:</b> this is a demo listing. In production, the button above uses your configured affiliate link — if you order through it, '+esc(CONFIG.brandName)+' may earn a commission at no extra cost to you. <a href="#/disclosure">Learn more</a>.</p>'
+   +'<p class="disclosure-note"><b>Affiliate disclosure:</b> the button above uses our affiliate link — if you order through it, '+esc(CONFIG.brandName)+' may earn a commission at no extra cost to you. <a href="#/disclosure">Learn more</a>.</p>'
    +'</div></aside></div>'
    +'<section class="section" style="padding-top:26px"><div class="wrap" style="padding:0">'
    +sectionHead("Related services","You may also like","","#/explore?cat="+c.id,"More in "+c.name)
@@ -979,7 +969,7 @@ function bindService(id){
     state.clicks.unshift({id:item.id,title:item.title,ts:Date.now()});
     state.outboundClicks=state.clicks.length;
     logActivity("Affiliate click: "+item.title);
-    toast("Opening Fiverr in a new tab — click recorded in demo analytics");});
+    toast("Opening Fiverr in a new tab — click recorded");});
   bindCards(document.getElementById("app"));
 }
 </script>
@@ -996,7 +986,7 @@ function guideThumb(g,i){
 }
 function viewBlog(){
   return '<div class="wrap"><div class="page-head"><span class="eyebrow">Blog &amp; guides</span><h1>Hire smarter, brief better.</h1>'
-   +'<p>Practical guides on choosing sellers, writing briefs and budgeting for freelance services — written for buyers, not algorithms. <span class="badge badge-demo">Sample articles (demo)</span></p></div>'
+   +'<p>Practical guides on choosing sellers, writing briefs and budgeting for freelance services — written for buyers, not algorithms.</p></div>'
    +'<div class="blog-grid" style="margin-top:34px">'+GUIDES.map(function(g,i){
      return '<article class="blog-card"><a class="thumb" href="#/guide/'+g.id+'" aria-label="Read: '+esc(g.title)+'">'+guideThumb(g,i)+'</a>'
       +'<div class="blog-body"><span class="badge badge-cat" style="align-self:flex-start">'+esc(g.cat)+'</span>'
@@ -1011,10 +1001,10 @@ function viewGuide(id){
   return '<div class="wrap"><nav class="crumbs"><a href="#/">Home</a><span>/</span><a href="#/blog">Guides</a><span>/</span><span aria-current="page">'+esc(g.cat)+'</span></nav>'
    +'<article class="prose"><span class="badge badge-cat">'+esc(g.cat)+'</span>'
    +'<h1 style="font-size:clamp(28px,4.4vw,42px);margin:14px 0 12px">'+esc(g.title)+'</h1>'
-   +'<p class="muted" style="margin-bottom:24px">'+g.date+' · '+g.mins+' minute read · '+esc(CONFIG.brandName)+' editorial · <span class="badge badge-demo">Sample article (demo)</span></p>'
+   +'<p class="muted" style="margin-bottom:24px">'+g.date+' · '+g.mins+' minute read · '+esc(CONFIG.brandName)+' editorial</p>'
    +'<div style="border-radius:22px;overflow:hidden;margin-bottom:30px">'+guideThumb(g,idx)+'</div>'
    +g.body.map(function(p){return "<p>"+esc(p)+"</p>";}).join("")
-   +'<div class="callout mint"><b>Ready to hire?</b> Browse the curated demo catalog and compare services side by side before you continue to Fiverr.<p style="margin-top:14px"><a class="btn btn-primary btn-sm" href="#/explore">Explore services</a></p></div>'
+   +'<div class="callout mint"><b>Ready to hire?</b> Browse the curated catalog and compare services side by side before you continue to Fiverr.<p style="margin-top:14px"><a class="btn btn-primary btn-sm" href="#/explore">Explore services</a></p></div>'
    +'<h2>More guides</h2><ul>'+more.map(function(m){return '<li><a href="#/guide/'+m.id+'">'+esc(m.title)+'</a> <span class="muted">· '+m.mins+' min</span></li>';}).join("")+'</ul>'
    +'</article></div>';
 }
@@ -1031,7 +1021,7 @@ var FAQ_GROUPS=[
   ["What is FindFreelancer?","FindFreelancer is an independent discovery platform for freelance services offered on Fiverr. Instead of scrolling through thousands of near-identical gigs, you browse a focused catalog organized by the jobs people actually hire for, compare services side by side, and then continue to the original gig on Fiverr to message the seller and order."],
   ["Is FindFreelancer part of Fiverr?","No. FindFreelancer is not Fiverr and is not affiliated with or endorsed by Fiverr International Ltd. We do not sell services, take payments or manage orders — all of that happens on Fiverr, under Fiverr's terms and buyer protection."],
   ["Do I need an account to use FindFreelancer?","No account is needed to search, filter, save favorites or compare services here. You only need a Fiverr account when you decide to message a seller or place an order on Fiverr itself."],
-  ["Are the listings on this site real?","This preview runs on a clearly labeled demo catalog: the listings, sellers, ratings and prices are sample content so the design, search and comparison experience can be reviewed. Before production launch they are replaced with verified listings and approved affiliate links — see the <a href=\"#/setup\">setup &amp; launch guide</a> for exactly what that involves."]
+  ["Are the listings on this site real?","Yes — listings are added manually with seller details, ratings and prices checked against the original Fiverr gig, and each button uses an approved affiliate link for that specific gig. The catalog is being built category by category, so new listings appear regularly."]
  ]},
  {title:"Finding and comparing services",items:[
   ["How do I find the right service?","Start with the search bar on the homepage or browse one of the twelve categories — logo and branding, websites, video, SEO, AI services and more. On the <a href=\"#/explore\">Explore page</a> you can filter by category, starting-price range, minimum rating, featured and trending highlights, and sort by price, rating, reviews or popularity."],
@@ -1052,7 +1042,7 @@ var FAQ_GROUPS=[
   ["How do I report a listing or a broken link?","Use the <a href=\"#/contact\">contact page</a> and choose “Report a listing”. Tell us which service it is and what looks wrong — a dead link, an outdated price or a package that no longer matches. Listings that stop meeting the bar are removed."],
   ["How do you choose which services appear?","Manual selection, clear packages, honest starting prices and regular re-checks. If what is included is not obvious, or quality or availability slips, the listing does not stay in the catalog. More detail is on the <a href=\"#/about\">About page</a>."],
   ["How do I contact FindFreelancer?","Through the <a href=\"#/contact\">contact page</a> — questions about a listing, a suggestion for the catalog, a report or a partnership idea. For anything about an existing order, please contact the seller or Fiverr support directly, as we have no access to orders."],
-  ["Where can I read your privacy, terms and disclosure pages?","All three are linked in the footer of every page: <a href=\"#/privacy\">Privacy policy</a>, <a href=\"#/terms\">Terms of use</a> and <a href=\"#/disclosure\">Affiliate disclosure</a>. In this demo they describe the preview honestly and must be finalized with legal review before production launch."]
+  ["Where can I read your privacy, terms and disclosure pages?","All three are linked in the footer of every page: <a href=\"#/privacy\">Privacy policy</a>, <a href=\"#/terms\">Terms of use</a> and <a href=\"#/disclosure\">Affiliate disclosure</a>. They describe how the site works today."]
  ]}
 ];
 function faqItem(q,a,open){
@@ -1087,7 +1077,7 @@ function viewAbout(){
    +'<h2>How we make money</h2><p>When you order through a link on '+b+', we may earn a commission from Fiverr\'s affiliate program — at no extra cost to you. That is how the platform stays free for visitors. Full details are in our <a href="#/disclosure">affiliate disclosure</a>.</p>'
    +'<div class="callout"><b>Important:</b> '+b+' is not Fiverr and is not affiliated with or endorsed by Fiverr International Ltd. All orders, payments, messaging and delivery happen on Fiverr under its terms and buyer protection.</div>'
    +'<h2>What you will find here</h2><p>Twelve categories covering design, development, video, marketing, AI and business services; featured and trending picks on the <a href="#/explore">Explore page</a>; side-by-side comparison of up to three services; practical <a href="#/blog">buying guides</a>; and a full <a href="#/faq">FAQ</a> explaining how discovery and ordering work.</p>'
-   +'<h2>Current status</h2><p>This preview runs on a clearly labeled demo catalog so the design, search and comparison experience can be reviewed before real listings are connected. The <a href="#/setup">setup guide</a> lists exactly what is needed for production launch.</p>');
+   +'<h2>Current status</h2><p>The catalog is being built category by category: listings are added manually with details checked against the original Fiverr gig and approved affiliate links. The <a href="#/setup">setup guide</a> lists the remaining production steps.</p>');
 }
 function viewContact(){
   return '<div class="wrap"><div class="page-head" style="max-width:760px;margin:0 auto"><span class="eyebrow">Contact us</span><h1>Talk to '+esc(CONFIG.brandName)+'</h1>'
@@ -1099,7 +1089,7 @@ function viewContact(){
    +'<div class="field full"><label for="cMsg">Message</label><textarea id="cMsg" required placeholder="How can we help?"></textarea></div>'
    +'</div><div id="contactFeedback" aria-live="polite"></div><p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" type="submit">Validate &amp; prepare message</button>'
    +'<button class="btn btn-ghost" type="button" id="copyMsg">Copy message instead</button></p>'
-   +'<p class="disclosure-note">Messages go to <b>'+esc(CONFIG.contactEmail)+'</b> (placeholder — update it in the site configuration before launch). For order support, please contact the seller or Fiverr directly, as we cannot access orders.</p>'
+   +'<p class="disclosure-note">Messages go to <b>'+esc(CONFIG.contactEmail)+'</b>. For order support, please contact the seller or Fiverr directly, as we cannot access orders.</p>'
    +'</form></div></div>';
 }
 function bindContact(){
@@ -1116,7 +1106,7 @@ function bindContact(){
     var fb=document.getElementById("contactFeedback");
     if(errors.length){fb.innerHTML='<div class="form-error" role="alert"><b>Please fix the following:</b><ul style="margin:8px 0 0;padding-left:18px">'
       +errors.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul></div>";return;}
-    fb.innerHTML='<div class="form-success" role="status"><b>Your message is ready.</b> This demo has no mail server, so nothing was sent yet — real delivery needs a backend email service. Use the button below to send it from your own email app.'
+    fb.innerHTML='<div class="form-success" role="status"><b>Your message is ready.</b> This site has no mail server yet, so nothing was sent — real delivery needs a backend email service. Use the button below to send it from your own email app.'
       +'<p style="margin-top:14px"><button class="btn btn-primary btn-sm" type="button" id="sendMail">Open in email app</button></p></div>';
     document.getElementById("sendMail").addEventListener("click",function(){
       var a=document.createElement("a");
@@ -1131,17 +1121,17 @@ function bindContact(){
 }
 function viewPrivacy(){
   var b=esc(CONFIG.brandName);
-  return prosePage("Legal","Privacy policy","How "+b+" handles information. Last updated: demo version — have this reviewed before production launch.",
-   '<h2>What we collect</h2><p>'+b+' is a discovery platform. In this demo, no personal data is collected, stored or sent anywhere: search, filters, favorites and comparisons run entirely in your browser. Demo catalog edits, click events, settings and the admin password hash (never the password itself) are stored in localStorage so the admin demo survives reloads; Admin Settings can reset them. Nothing is sent to a server.</p>'
+  return prosePage("Legal","Privacy policy","How "+b+" handles information. Last updated: 16 December 2026.",
+   '<h2>What we collect</h2><p>'+b+' is a discovery platform. No personal data is collected, stored or sent anywhere by this site: search, filters, favorites and comparisons run entirely in your browser. Catalog edits, click events, settings and the admin password hash (never the password itself) are stored in localStorage in your browser so the admin panel survives reloads; Admin Settings can reset them. Nothing is sent to a server.</p>'
    +'<h2>Production version</h2><p>Before launch, this policy must be updated to cover, at minimum:</p><ul><li>Analytics tools used (for example privacy-friendly page-view analytics) and what they record.</li><li>Outbound click tracking on affiliate links, and how long click records are kept.</li><li>Cookies or similar technologies, with a consent mechanism where required.</li><li>Contact-form submissions: where they are stored, who can read them, and retention period.</li><li>Your rights to access, correct and delete personal data, and how to exercise them.</li></ul>'
    +'<h2>Third parties</h2><p>When you click through to Fiverr, Fiverr\'s own privacy policy applies to your activity there, including any affiliate attribution. We do not receive your Fiverr account details, messages or payment information.</p>'
    +'<h2>Contact</h2><p>Privacy questions can be sent via the <a href="#/contact">contact page</a>.</p>');
 }
 function viewTerms(){
   var b=esc(CONFIG.brandName);
-  return prosePage("Legal","Terms of use","The rules for using "+b+". Demo version — have this reviewed before production launch.",
+  return prosePage("Legal","Terms of use","The rules for using "+b+". Last updated: 16 December 2026.",
    '<h2>What '+b+' is</h2><p>'+b+' is an independent affiliate discovery platform. We present information about freelance services offered by third-party sellers on Fiverr and link to the original gig pages. We are not a marketplace, we do not sell services, and we are not a party to any contract between you and a seller.</p>'
-   +'<h2>Accuracy of listings</h2><p>Prices, ratings, delivery times and package details can change on Fiverr at any time. The original gig page is always the authoritative source — please confirm details there before ordering. Demo listings in this preview are sample content and do not represent real offers.</p>'
+   +'<h2>Accuracy of listings</h2><p>Prices, ratings, delivery times and package details can change on Fiverr at any time. The original gig page is always the authoritative source — please confirm details there before ordering.</p>'
    +'<h2>Orders and disputes</h2><p>All orders, payments, communication and disputes are handled on Fiverr under Fiverr\'s terms of service and buyer protection. '+b+' cannot access, modify or refund orders.</p>'
    +'<h2>Acceptable use</h2><ul><li>Do not scrape, copy or republish the catalog or guides without permission.</li><li>Do not misuse the site to misrepresent services or sellers.</li><li>Trademarks belong to their owners; Fiverr is a trademark of Fiverr International Ltd.</li></ul>'
    +'<h2>Liability</h2><p>The site is provided “as is”. To the extent permitted by law, '+b+' is not liable for losses arising from third-party services purchased through linked gigs.</p>');
@@ -1152,13 +1142,13 @@ function viewDisclosure(){
    '<div class="callout mint"><b>In short:</b> some links on '+b+' are affiliate links. If you order a service after clicking one, we may earn a commission from Fiverr — at no additional cost to you.</div>'
    +'<h2>How it works</h2><p>'+b+' participates (or will participate, at production launch) in the Fiverr Affiliates program. When you click a “View on Fiverr” button and go on to place an order within the program\'s attribution window, Fiverr pays us a percentage of the order value. Your price is exactly the same as if you had gone to Fiverr directly.</p>'
    +'<h2>Editorial independence</h2><p>Commissions never buy placement. Featured and trending positions are chosen on listing quality — clear packages, seller track record and buyer ratings — and a listing that stops meeting the bar is removed regardless of earnings.</p>'
-   +'<h2>Demo status</h2><p>Every listing in this preview is sample content and its button points to Fiverr\'s homepage as a placeholder. Before launch, each button must be replaced with the approved affiliate link for that specific gig, and this disclosure kept visible wherever affiliate links appear.</p>'
+   +'<h2>Listing status</h2><p>Every listing is added manually, and its button uses the approved affiliate link for that specific gig. A listing\'s button stays disabled until its affiliate link is set. This disclosure stays visible wherever affiliate links appear.</p>'
    +'<h2>Questions</h2><p>Ask us anything via the <a href="#/contact">contact page</a>.</p>');
 }
 </script>
 <script>
-/* ---------- Admin dashboard (frontend demo, localStorage persistence) ----------
-   The password gate below is a frontend demo lock only: the SHA-256 hash
+/* ---------- Admin dashboard (browser-local persistence until the backend phase) ----------
+   The password gate below is a browser-level lock only: the SHA-256 hash
    lives in the visitor's own browser, so it guards against casual access on
    the owner's device but is NOT production security. Production requires
    server-side authentication, role-based authorization, a database, cloud
@@ -1282,7 +1272,7 @@ function gateShell(inner){
   return '<div class="gate-wrap"><div class="gate-card">'
    +'<div class="gate-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6" fill="#35D6B0" stroke="none"/></svg></div>'
    +'<span class="eyebrow">Admin dashboard</span>'+inner
-   +'<p class="gate-note"><b>Please note:</b> the password and recovery code are stored only as SHA-256 hashes in this browser, so they protect the panel from casual access on your own device. This is a frontend demo gate, not production security — real protection and email-based password reset arrive with the backend phase (server-side authentication).</p>'
+   +'<p class="gate-note"><b>Please note:</b> the password and recovery code are stored only as SHA-256 hashes in this browser, so they protect the panel from casual access on your own device. This is a browser-level lock, not production security — real protection and email-based password reset arrive with the backend phase (server-side authentication).</p>'
    +'</div></div>';
 }
 function viewAdminGate(){
@@ -1445,11 +1435,11 @@ function viewAdmin(params){
   else if(adminSection==="clicks")body=adminClicks();
   else if(adminSection==="settings")body=adminSettings();
   else{adminSection="overview";body=adminOverview();}
-  return '<div class="wrap"><div class="page-head"><span class="eyebrow">Admin dashboard · Demo</span><h1>Catalog manager</h1>'
-   +'<p>Changes save in this browser via localStorage and apply across the site immediately. The password gate is a frontend demo lock (hash stored in this browser), not production security — server-side authentication arrives with the backend phase, as listed in <a href="#/setup">the setup guide</a>.</p></div>'
+  return '<div class="wrap admin-full"><div class="admin-topbar"><a class="admin-brand" href="#/admin">'+esc(CONFIG.brandName)+'<span>Admin Panel</span></a><button type="button" class="btn btn-ghost btn-sm" id="adminLogoutTop">Log out</button></div><div class="page-head"><span class="eyebrow">Admin dashboard</span><h1>Catalog manager</h1>'
+   +'<p>Changes save in this browser via localStorage and apply across the site immediately. The password gate is a browser-level lock (hash stored in this browser), not production security — server-side authentication arrives with the backend phase.</p></div>'
    +'<div class="admin"><nav class="admin-side" aria-label="Admin navigation"><h3>Dashboard</h3>'
    +ADMIN_NAV.map(function(n){return '<a href="#/admin?section='+n[0]+'" class="'+(adminSection===n[0]?"on":"")+'">'+n[1]+'</a>';}).join("")
-   +'<button type="button" class="admin-lock" id="adminLock"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Lock dashboard</button>'
+   +'<button type="button" class="admin-lock" id="adminLock"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Log out</button>'
    +'</nav><section class="admin-main">'+body+'</section></div></div>';
 }
 function statCard(v,l){return '<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>';}
@@ -1458,15 +1448,15 @@ function adminOverview(){
   var clickCounts={};state.clicks.forEach(function(c){clickCounts[c.id]=(clickCounts[c.id]||0)+1;});
   var popular=LISTINGS.slice().sort(function(a,b){
     return (clickCounts[b.id]||0)-(clickCounts[a.id]||0)||b.popular-a.popular;}).slice(0,5);
-  return '<h2>Overview</h2><p class="muted">Demo analytics from this browser only — not verified conversions or commissions.</p>'
+  return '<h2>Overview</h2><p class="muted">Analytics from this browser only — real outbound clicks recorded here; commissions are confirmed in Fiverr Affiliates reports.</p>'
    +'<div class="stat-grid">'+statCard(LISTINGS.length,"Total listings")+statCard(CATEGORIES.length,"Total categories")
-   +statCard(featured,"Featured listings")+statCard(state.clicks.length,"Outbound affiliate clicks (demo)")+'</div>'
+   +statCard(featured,"Featured listings")+statCard(state.clicks.length,"Outbound affiliate clicks")+'</div>'
    +'<div class="panel" style="margin-top:0"><h2 style="font-size:19px">Recent activity</h2>'
    +(state.activity.length?'<ul class="activity">'+state.activity.slice(0,8).map(function(a){
       return '<li><span>'+esc(a.text)+'</span><time>'+new Date(a.ts).toLocaleString()+'</time></li>';}).join("")+'</ul>'
      :'<p class="muted">No activity yet. Add a listing, toggle featured/trending, or click a “View on Fiverr” button and it will appear here.</p>')
    +'</div><div class="panel"><h2 style="font-size:19px">Popular services</h2><ul class="activity">'
-   +popular.map(function(i){return '<li><span><a href="#/service/'+i.id+'" style="color:var(--indigo);font-weight:700">'+esc(i.title)+'</a></span><time>'+(clickCounts[i.id]||0)+' demo clicks</time></li>';}).join("")
+   +popular.map(function(i){return '<li><span><a href="#/service/'+i.id+'" style="color:var(--indigo);font-weight:700">'+esc(i.title)+'</a></span><time>'+(clickCounts[i.id]||0)+' clicks</time></li>';}).join("")
    +'</ul></div>';
 }
 function adminRow(i){
@@ -1517,7 +1507,7 @@ function adminForm(){
    +'<label class="check"><input type="checkbox" id="aTrending"'+(i&&i.trending?" checked":"")+'> Trending listing</label>'
    +'<p style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" type="submit">'+(i?"Save changes":"Add listing")+'</button>'
    +(i?'<button class="btn btn-ghost" type="button" id="cancelEdit">Cancel editing</button>':"")+'</p>'
-   +'<p class="disclosure-note">Uploaded images are stored as data in localStorage for this demo. Production needs cloud image storage with resizing and CDN delivery.</p></form>';
+   +'<p class="disclosure-note">Uploaded images are stored in this browser for now. Cloud image storage with resizing and CDN delivery arrives with the backend phase.</p></form>';
 }
 function adminCategories(){
   return '<h2>Categories</h2><p class="muted">Add, rename or delete categories. A category with listings cannot be deleted until they are moved.</p>'
@@ -1552,7 +1542,7 @@ function adminClicks(){
   var top=Object.keys(counts).map(function(id){return {id:id,n:counts[id],
     title:(byId(id)||{}).title||(state.clicks.filter(function(c){return c.id===+id;})[0]||{}).title||"Deleted listing"};})
     .sort(function(a,b){return b.n-a.n;}).slice(0,5);
-  return '<h2>Click Analytics</h2><p class="muted">Local demo analytics only — recorded in this browser when a “View on Fiverr” button is clicked. These are <b>not</b> verified conversions or commissions. Production needs server-side recording, attribution and privacy compliance.</p>'
+  return '<h2>Click Analytics</h2><p class="muted">Recorded in this browser when a “View on Fiverr” button is clicked. These are real outbound clicks, <b>not</b> verified conversions or commissions — those are confirmed in Fiverr Affiliates reports. Server-side recording arrives with the backend phase.</p>'
    +'<div class="stat-grid" style="grid-template-columns:repeat(3,1fr)">'+statCard(state.clicks.length,"Total outbound clicks")
    +statCard(top.length,"Listings clicked")+statCard(state.clicks.length?new Date(state.clicks[0].ts).toLocaleDateString():"—","Most recent click")+'</div>'
    +'<div class="panel" style="margin-top:0"><h2 style="font-size:19px">Most clicked</h2>'
@@ -1580,11 +1570,11 @@ function adminSettings(){
    +'<button class="btn btn-ghost" type="button" id="regenRecovery">Regenerate recovery code</button>'
    +'<button class="del-btn" type="button" id="removePassword" style="min-height:44px;padding:10px 18px">Remove admin password</button></p>'
    +'<p class="muted" style="font-size:13.5px;margin-top:12px">Forgot your password later? Use “Forgot password?” on the login screen with your recovery code. Regenerating shows a new code once and cancels the old one.</p></form>'
-   +'<div class="panel"><h2 style="font-size:19px">Demo data</h2>'
+   +'<div class="panel"><h2 style="font-size:19px">Catalog data</h2>'
    +'<p class="muted">Export the current catalog as JSON, or reset everything — listings, categories, clicks, activity, settings and the admin password — back to the original sample data and first-run password setup.</p>'
    +'<p style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-ghost" id="exportData">Export catalog JSON</button>'
-   +'<button class="del-btn" id="resetDemo" style="min-height:44px;padding:10px 18px">Reset demo data</button></p></div>'
-   +'<div class="callout"><b>Security note:</b> the admin password is a frontend demo gate — its hash lives in this browser, so it protects against casual access on your own device but is not production security. Before production, put the admin behind secure server-side authentication with role-based authorization, a real database, cloud image storage and server-side click tracking. Automated imports must use officially authorized Fiverr APIs or approved feeds only — never scraping.</div>';
+   +'<button class="del-btn" id="resetData" style="min-height:44px;padding:10px 18px">Reset catalog data</button></p></div>'
+   +'<div class="callout"><b>Security note:</b> the admin password is a browser-level lock — its hash lives in this browser, so it protects against casual access on your own device but is not production security. Before production, put the admin behind secure server-side authentication with role-based authorization, a real database, cloud image storage and server-side click tracking. Automated imports must use officially authorized Fiverr APIs or approved feeds only — never scraping.</div>';
 }
 function confirmDialog(title,message,confirmLabel,onConfirm){
   document.getElementById("modalTitle").textContent=title;
@@ -1598,12 +1588,15 @@ function confirmDialog(title,message,confirmLabel,onConfirm){
 }
 function bindAdmin(){
   if(pendingRecovery||!isAdminUnlocked()){bindAdminGate();return;}
-  var lock=document.getElementById("adminLock");
-  if(lock)lock.addEventListener("click",function(){
+  function doLogout(){
     setAdminUnlocked(false);gateView=null;recoveryVerified=false;
-    toast("Dashboard locked");
+    toast("Logged out");
     route();
-  });
+  }
+  var lock=document.getElementById("adminLock");
+  if(lock)lock.addEventListener("click",doLogout);
+  var logoutTop=document.getElementById("adminLogoutTop");
+  if(logoutTop)logoutTop.addEventListener("click",doLogout);
   if(adminSection==="manage"){
     var search=document.getElementById("adminSearch");
     search.addEventListener("input",function(){adminQuery=search.value.trim();renderAdminRows();});
@@ -1621,7 +1614,7 @@ function bindAdmin(){
   if(adminSection==="clicks"){
     var cc=document.getElementById("clearClicks");
     if(cc)cc.addEventListener("click",function(){
-      confirmDialog("Clear click history?","All demo click events in this browser will be deleted.","Clear history",function(){
+      confirmDialog("Clear click history?","All click events recorded in this browser will be deleted.","Clear history",function(){
         state.clicks=[];state.outboundClicks=0;logActivity("Click history cleared");route();toast("Click history cleared");});});
   }
   if(adminSection==="settings")bindSettings();
@@ -1643,7 +1636,7 @@ function bindAdminRows(){
   document.querySelectorAll("[data-del]").forEach(function(b){
     b.addEventListener("click",function(){
       var item=byId(b.getAttribute("data-del"));
-      confirmDialog("Delete this listing?","“"+item.title+"” will be removed from the catalog, search and homepage sections. This affects the demo data in this browser.","Delete listing",function(){
+      confirmDialog("Delete this listing?","“"+item.title+"” will be removed from the catalog, search and homepage sections. This affects the catalog data in this browser.","Delete listing",function(){
         LISTINGS=LISTINGS.filter(function(i){return i.id!==item.id;});
         state.compare=state.compare.filter(function(x){return x!==item.id;});updateCompareBar();
         logActivity("Deleted listing: "+item.title);renderAdminRows();toast("Listing deleted");});
@@ -1784,11 +1777,11 @@ function bindSettings(){
     var a=document.createElement("a");a.href=URL.createObjectURL(blob);
     a.download="findfreelancer-catalog.json";document.body.appendChild(a);a.click();a.remove();
     toast("Catalog JSON downloaded");});
-  document.getElementById("resetDemo").addEventListener("click",function(){
-    confirmDialog("Reset demo data?","Listings, categories, clicks, activity and settings in this browser return to the original sample data, and the admin password is cleared back to first-run setup.","Reset demo data",function(){
+  document.getElementById("resetData").addEventListener("click",function(){
+    confirmDialog("Reset catalog data?","Listings, categories, clicks, activity and settings in this browser return to the starting state (empty catalog, default categories), and the admin password is cleared back to first-run setup.","Reset catalog data",function(){
       try{localStorage.removeItem(STORE_KEY);localStorage.removeItem(ADMIN_PW_KEY);}catch(e){}
       setAdminUnlocked(false);
-      toast("Demo data reset — reloading…");
+      toast("Catalog data reset — reloading…");
       setTimeout(function(){location.hash="#/admin";location.reload();},600);});});
 }
 function applyBrand(){
@@ -1797,37 +1790,37 @@ function applyBrand(){
 
 /* ---------- Setup & launch guide ---------- */
 function viewSetup(){
-  return prosePage("Setup guide","From demo to production",
+  return prosePage("Setup guide","From setup to production",
    "Everything needed to brand, populate and launch this platform — plus the backend work that must exist before real listings go live.",
    '<h2>1 · Brand: FindFreelancer (findfreelancer.com)</h2><p>The brand is set in the <code>CONFIG</code> object at the top of the first script and appears in the navigation, footer, headings, page titles and legal pages. The domain findfreelancer.com is still to be purchased and pointed at this site; create the <code>hello@findfreelancer.com</code> mailbox at the same time so the contact form reaches a real inbox.</p>'
    +'<pre><code>var CONFIG = {\n  brandName: "FindFreelancer",\n  domain: "findfreelancer.com",\n  contactEmail: "hello@findfreelancer.com",\n  tagline: "Discover freelance services…"\n};</code></pre>'
-   +'<h2>2 · Replace the demo catalog</h2><p>Listings live in the <code>LISTINGS</code> array in the same script. For each real gig: copy an existing item, then set its title, category, seller, rating, reviews, starting price, delivery time, description, included items — and paste your approved affiliate link into <code>affiliateUrl</code>. Set <code>featured: true</code> or <code>trending: true</code> to place it in those homepage sections. Delete the demo items and remove the demo strip at the top of the page when the real catalog is in.</p>'
+   +'<h2>2 · Add real listings</h2><p>Listings are managed in the Admin Panel (Admin → Add New Service). For each real gig, set its title, category, seller, rating, reviews, starting price, delivery time, description and included items — and paste your approved affiliate link into the Fiverr affiliate URL field. Mark a listing Featured or Trending to place it in those homepage sections.</p>'
    +'<div class="callout"><b>Compliance:</b> only list gigs you have permission to promote through the Fiverr Affiliates program, keep ratings and prices accurate, and never scrape Fiverr. Automated imports are only acceptable through officially authorized Fiverr APIs or approved data feeds.</div>'
    +'<h2>3 · Colors and typography</h2><p>All brand colors are CSS variables at the top of the stylesheet (<code>--indigo</code>, <code>--violet</code>, <code>--mint</code> and supporting tones). Change them in one place to re-skin the whole site. The typeface is Manrope, loaded from Google Fonts.</p>'
    +'<h2>4 · Backend required before production launch</h2><p>This deliverable is a complete frontend. The following need a server and database, and are intentionally not faked here:</p>'
-   +'<ul><li><b>Secure admin login</b> — the demo dashboard now has a password gate (owner-set password, SHA-256 hash in the browser, session unlock, change/remove in Settings), but that is only a frontend lock against casual access on the owner’s device. Production still needs server-side authentication, sessions and role-based access.</li>'
-   +'<li><b>Listing database</b> — create, edit and delete services and categories, with the admin preview in this demo as the interface blueprint.</li>'
+   +'<ul><li><b>Secure admin login</b> — the dashboard has a password gate (owner-set password, SHA-256 hash in the browser, session unlock, change/remove in Settings), but that is only a frontend lock against casual access on the owner’s device. Production still needs server-side authentication, sessions and role-based access.</li>'
+   +'<li><b>Listing database</b> — create, edit and delete services and categories, with this admin panel as the interface blueprint.</li>'
    +'<li><b>Image uploads &amp; storage</b> — service thumbnails hosted on your own storage/CDN, with resizing.</li>'
    +'<li><b>Affiliate link management</b> — store and validate each gig\'s affiliate URL; check links periodically for dead gigs.</li>'
-   +'<li><b>Outbound click tracking</b> — record clicks per listing (the demo counts them for the session only) for real analytics.</li>'
+   +'<li><b>Outbound click tracking</b> — record clicks per listing (this panel counts them in the browser for now) for real analytics.</li>'
    +'<li><b>Analytics</b> — privacy-respecting page-view and conversion reporting in the dashboard.</li>'
-   +'<li><b>Contact form handling</b> — server-side delivery with spam protection (the demo composes an email instead).</li>'
+   +'<li><b>Contact form handling</b> — server-side delivery with spam protection (the form composes an email in the meantime).</li>'
    +'<li><b>SEO plumbing</b> — server-rendered pages or pre-rendering, sitemap, structured data and per-listing meta tags.</li>'
    +'<li><b>Legal review</b> — finalize the privacy policy, terms and affiliate disclosure with qualified advice for your jurisdiction.</li></ul>'
    +'<h2>5 · README — running and editing this site</h2><ul>'
    +'<li><b>Open/run:</b> this is a single self-contained HTML file. Open it in any modern browser, or serve the folder with any static host. No build step, no dependencies to install.</li>'
    +'<li><b>Change the brand name:</b> edit <code>CONFIG.brandName</code> in the first script — or use Admin → Settings, which applies and persists it in the browser.</li>'
    +'<li><b>Change colors:</b> edit the CSS variables (<code>--indigo</code>, <code>--violet</code>, <code>--mint</code>, supporting tones) at the top of the stylesheet.</li>'
-   +'<li><b>Add listings:</b> Admin → Add New Service, or edit the <code>LISTINGS</code> array in code. Demo changes persist in localStorage.</li>'
+   +'<li><b>Add listings:</b> Admin → Add New Service, or edit the <code>LISTINGS</code> array in code. Changes persist in this browser (localStorage) until the backend phase.</li>'
    +'<li><b>Configure affiliate URLs:</b> set each listing\'s <code>affiliateUrl</code> field (admin form or code). Invalid or empty URLs disable the button with a clear message; links are never fabricated.</li>'
    +'<li><b>Manage categories:</b> Admin → Categories (add, rename, delete when empty).</li>'
    +'<li><b>Admin password &amp; recovery:</b> the first visit to Admin asks you to set a password (minimum 8 characters; tip: use the same strong password you saved for this project) and shows a one-time recovery code — save it somewhere safe. After that, each new browser session asks for the password before showing the dashboard; “Forgot password?” on the login screen resets it with the recovery code and issues a new one. Change the password, regenerate the recovery code, or remove the password in Admin → Settings; use Lock dashboard in the admin navigation to lock it again. Only SHA-256 hashes are kept in this browser; email-based reset arrives with the backend phase.</li>'
-   +'<li><b>Reset demo data:</b> Admin → Settings → Reset demo data restores the original sample catalog and clears the admin password back to first-run setup.</li>'
+   +'<li><b>Reset catalog data:</b> Admin → Settings → Reset catalog data restores the starting state (empty catalog, default categories) and clears the admin password back to first-run setup.</li>'
    +'<li><b>Social links:</b> paste profile URLs into <code>CONFIG.social</code>; until then the footer buttons explain they are not configured.</li></ul>'
-   +'<h2>6 · QA report (honest summary)</h2><p>Checked during the build: homepage, explore, detail, blog, FAQ, legal, contact, 404 and admin views render at desktop and mobile widths with no horizontal overflow and no console errors; search and combined filters, sorting, empty state, compare tray, favorites, category navigation and mobile menu were exercised in a live browser audit. Admin create/edit/delete, category management, featured/trending toggles, image-upload preview, localStorage persistence and click tracking are implemented and code-reviewed; the mailto handoff, clipboard copy and the outbound Fiverr navigation depend on the visitor\'s device and the live network, so they cannot be fully verified inside the sandboxed preview — test them once on the production domain. Affiliate destinations in the demo point to Fiverr\'s homepage as placeholders, not real gig links.</p>'
-   +'<h2>7 · Production deployment preparation</h2><ul><li>Move listings, categories, clicks and settings from localStorage to a database behind secure admin authentication with role-based authorization.</li><li>Host uploaded images in cloud storage with resizing and CDN delivery.</li><li>Record affiliate clicks server-side with attribution and privacy compliance; connect real analytics.</li><li>Replace the demo catalog with verified listings and approved affiliate URLs; remove demo labels and the demo strip.</li><li>Set the canonical URL, sitemap and per-listing meta/structured data; add a contact-form mail service with spam protection.</li><li>Use only officially authorized Fiverr APIs or approved data feeds for any automation — never scraping.</li></ul>'
-   +'<h2>8 · Launch checklist</h2><ul><li>Final brand name and logo in place; demo strip removed.</li><li>Every listing verified: real gig, correct affiliate link, accurate price and rating.</li><li>Affiliate disclosure visible wherever affiliate links appear.</li><li>Contact email tested end to end.</li><li>Mobile check: search, filters, compare and detail pages on a real phone.</li></ul>'
-   +'<p style="margin-top:20px"><a class="btn btn-primary" href="#/admin">Open the admin preview</a> <a class="btn btn-ghost" href="#/explore">Browse the demo catalog</a></p>');
+   +'<h2>6 · QA report (honest summary)</h2><p>Checked during the build: homepage, explore, detail, blog, FAQ, legal, contact, 404 and admin views render at desktop and mobile widths with no horizontal overflow and no console errors; search and combined filters, sorting, empty state, compare tray, favorites, category navigation and mobile menu were exercised in a live browser audit. Admin create/edit/delete, category management, featured/trending toggles, image-upload preview, localStorage persistence and click tracking are implemented and code-reviewed; the mailto handoff, clipboard copy and the outbound Fiverr navigation depend on the visitor\'s device and the live network, so they cannot be fully verified inside the sandboxed preview — test them once on the production domain. Listings are added through the Admin Panel with real, approved Fiverr affiliate URLs; a listing\'s button stays disabled until a valid affiliate URL is set.</p>'
+   +'<h2>7 · Production deployment preparation</h2><ul><li>Move listings, categories, clicks and settings from localStorage to a database behind secure admin authentication with role-based authorization.</li><li>Host uploaded images in cloud storage with resizing and CDN delivery.</li><li>Record affiliate clicks server-side with attribution and privacy compliance; connect real analytics.</li><li>Keep every listing verified with its approved affiliate URL; remove listings that go stale.</li><li>Set the canonical URL, sitemap and per-listing meta/structured data; add a contact-form mail service with spam protection.</li><li>Use only officially authorized Fiverr APIs or approved data feeds for any automation — never scraping.</li></ul>'
+   +'<h2>8 · Launch checklist</h2><ul><li>Final brand name and logo in place.</li><li>Every listing verified: real gig, correct affiliate link, accurate price and rating.</li><li>Affiliate disclosure visible wherever affiliate links appear.</li><li>Contact email tested end to end.</li><li>Mobile check: search, filters, compare and detail pages on a real phone.</li></ul>'
+   +'<p style="margin-top:20px"><a class="btn btn-primary" href="#/admin">Open the admin panel</a> <a class="btn btn-ghost" href="#/explore">Browse the catalog</a></p>');
 }
 
 /* ---------- Router ---------- */
@@ -1857,6 +1850,7 @@ function route(){
   else if(path==="/setup"){name="setup";html=viewSetup();}
   else{name="notfound";html=viewNotFound();}
   app.innerHTML=html;
+  document.body.classList.toggle("admin-mode",name==="admin");
   if(TITLES[name]&&path.indexOf("/service/")!==0&&path.indexOf("/guide/")!==0)
     document.title=CONFIG.brandName+" — "+TITLES[name];
   document.querySelectorAll("#navLinks a").forEach(function(a){
